@@ -1,0 +1,48 @@
+{
+  "styles": [
+    "styles/base.css",
+    "styles/validation.css",
+    "styles/panels.css",
+    "styles/radar.css",
+    "styles/equipment.css",
+    "styles/character.css",
+    "styles/interview.css",
+    "styles/interview-grid.css",
+    "styles/studio.css",
+    "styles/mentor.css",
+    "styles/business.css",
+    "styles/dialog.css",
+    "styles/evidence.css"
+  ],
+  "core": [
+    "core/bayes.js",
+    "core/catalog.js",
+    "core/validation.js",
+    "legacy/briefings.js",
+    "profile/analysis.js",
+    "core/storage.js",
+    "legacy/forms.js",
+    "core/evidence.js",
+    "legacy/lab.js",
+    "legacy/handlers.js",
+    "avatar/renderer.js",
+    "avatar/face-model.js"
+  ],
+  "app": [
+    "ui/common.js",
+    "legacy/quests.js",
+    "avatar/equipment.js",
+    "avatar/studio.js",
+    "profile/interview.js",
+    "profile/registration.js",
+    "profile/screens.js",
+    "avatar/editor.js",
+    "mentor/decision.js",
+    "mentor/views.js",
+    "mentor/actions.js",
+    "ui/navigation.js",
+    "legacy/challenges.js",
+    "ui/statistics.js",
+    "ui/events.js"
+  ]
+}

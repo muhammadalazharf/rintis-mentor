@@ -1,0 +1,165 @@
+.warn7 {
+  color: #ffb2a0 !important;
+  display: block;
+  line-height: 1.55;
+  margin: 6px 0 12px;
+}
+#arrival5 [aria-invalid="true"] {
+  border-color: #ff997d !important;
+}
+.guide7,
+.risk7,
+.riskmeta7,
+.history7,
+.todo7,
+.receipt7 {
+  overflow-wrap: anywhere;
+  min-width: 0;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.guide7,
+.risk7 {
+  padding: 18px 21px;
+  border-radius: 13px;
+  margin: 0 0 16px;
+  background: linear-gradient(108deg, #0c2134, #0c1527);
+  color: #e2f2ff;
+  border: 1px solid #23506d;
+}
+#qh .guide7,
+#qh .risk7 {
+  margin: 0;
+}
+.guide7 h3,
+.risk7 h3 {
+  font-size: 19px !important;
+  color: #f0fbff !important;
+  margin: 4px 0 !important;
+}
+.guide7 p,
+.risk7 p {
+  font-size: 15px !important;
+  color: #bfd1e4 !important;
+  margin: 6px 0 !important;
+  line-height: 1.55 !important;
+}
+.guide7 summary,
+.history7 summary {
+  cursor: pointer;
+  color: #7edcff;
+  padding: 5px 0;
+  font-weight: 650;
+  line-height: 1.55;
+}
+.guide7 ol,
+.todo7 {
+  padding-left: 23px;
+  margin: 10px 0 14px;
+}
+.guide7 li,
+.todo7 li {
+  padding-left: 4px;
+  margin: 7px 0;
+}
+.guide7 li::marker,
+.todo7 li::marker {
+  color: #74e6ff;
+  font-weight: bold;
+}
+.receipt7 {
+  border-left: 2px solid #47d4d0;
+  background: #113042;
+  padding: 10px 14px;
+  color: #e3f9ff;
+  margin: 8px 0;
+}
+.guide7 small {
+  color: #9fbad4 !important;
+  font-size: 13px;
+}
+.tag7 {
+  font-size: 12px;
+  font-weight: 700;
+  color: #79dcfd;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.tag7 svg {
+  height: 17px;
+  width: 17px;
+}
+.risk7 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  background: linear-gradient(115deg, #361827, #161624);
+  border-color: #93434b;
+}
+.risk7 > div {
+  flex: 1 1 250px;
+  min-width: 0;
+}
+.risk7 button {
+  background: #ffba72 !important;
+  color: #291609 !important;
+  font-weight: 750;
+  padding: 10px 15px;
+  border: 0;
+  border-radius: 8px;
+}
+.risk7 b,
+.risk7 .tag7,
+.riskmeta7 b {
+  color: #ffd09b;
+}
+.riskmeta7 {
+  margin-top: 16px;
+}
+.report7 label {
+  display: block;
+  margin: 14px 0;
+}
+.report7 textarea,
+.report7 select {
+  width: 100%;
+  display: block;
+  margin-top: 6px;
+  font: inherit;
+  padding: 10px;
+  color: #e6f8ff;
+  background: #071320;
+  border: 1px solid #32526d;
+  border-radius: 8px;
+}
+.report7 textarea {
+  min-height: 86px;
+}
+#qd .report7 .consent7 input {
+  display: inline;
+  width: auto;
+  margin-right: 9px;
+}
+.history7 {
+  padding: 8px 0;
+  border-top: 1px solid #213b54;
+}
+@media (max-width: 600px) {
+  .guide7,
+  .risk7 {
+    padding: 14px;
+  }
+  .risk7 button {
+    width: 100%;
+  }
+  .qline {
+    flex-wrap: wrap;
+  }
+  .qline .qgrow {
+    min-width: 60%;
+  }
+}

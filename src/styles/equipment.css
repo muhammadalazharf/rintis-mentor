@@ -1,0 +1,356 @@
+#qh .qavatar {
+  height: 302px;
+  background: #0a1730;
+}
+#qh .qavatar canvas,
+#qh .qheroart canvas,
+#forgeview {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  cursor: grab;
+}
+#qh .qheroart canvas {
+  pointer-events: none;
+}
+.qavatar canvas:active,
+#forgeview:active {
+  cursor: grabbing;
+}
+#qh .qavatar:after {
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(0deg, #0b192e 0%, #0a1a2a77 15%, transparent 37%);
+}
+#qh .qavatar :is(.qname, .qrank, button) {
+  z-index: 2;
+}
+#qh .qavatar .qname,
+#qh .qavatar .qrank {
+  pointer-events: none;
+}
+#qh .qhero {
+  min-height: 329px;
+  padding: 26px 28px;
+}
+#qh .qheroart {
+  width: 64%;
+  background: #06162c;
+}
+#qh .qheroart:before {
+  display: none;
+}
+#qh .qhero:after {
+  background:
+    linear-gradient(
+      90deg,
+      #09172e 0%,
+      #09172e 36%,
+      #09172edb 43%,
+      #07152538 58%,
+      transparent 70%
+    ),
+    linear-gradient(0deg, #02091191, transparent 28%);
+}
+#qh .qherotext {
+  width: 51%;
+}
+#qh .qhero p {
+  max-width: 360px;
+  font-size: 14px;
+}
+#qh .qhero h2 {
+  font-size: clamp(26px, 3vw, 39px);
+  max-width: 405px;
+}
+#qh .qcta button.cta {
+  min-width: 148px;
+}
+.scene3 {
+  position: absolute;
+  right: 15px;
+  bottom: 12px;
+  color: #c4eeff;
+  background: #041121b8;
+  border: 1px solid #83b6dc51;
+  padding: 4px 9px;
+  letter-spacing: 0.06em;
+  font:
+    12px Consolas,
+    monospace;
+  text-transform: uppercase;
+}
+#qh .playerbuttons {
+  display: flex;
+  gap: 6px;
+  padding: 10px 12px 0;
+  background: #0b192e;
+}
+#qh .playerbuttons button {
+  padding: 8px;
+  flex: 1;
+  font-size: 13px;
+  min-height: 36px;
+}
+#qh .lootbar {
+  --edge: #fdd990;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: space-between;
+  padding: 15px 20px;
+  border-color: #67573f;
+  background: linear-gradient(102deg, #252335, #101b31 80%);
+}
+.lootlogo {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  border: 1px solid #b79255;
+  transform: rotate(45deg);
+  margin: 0 14px 0 7px;
+  flex-shrink: 0;
+  background: #46393080;
+}
+#qh .lootlogo svg {
+  transform: rotate(-45deg);
+  width: 22px;
+  height: 22px;
+}
+#qh .lootbar .qey {
+  color: var(--gold);
+  font-size: 10px;
+}
+#qh .lootbar p {
+  font-size: 13px;
+}
+#qh .lootbar button {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+#qd.ward3[open] {
+  width: min(795px, 96vw);
+}
+#qd .forgegrid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 18px;
+  margin-top: 18px;
+}
+.forgestage {
+  overflow: hidden;
+  height: 396px;
+  border: 1px solid #3e678b;
+  position: relative;
+  border-radius: 7px;
+  background: #071a30;
+}
+.forgestage span {
+  position: absolute;
+  bottom: 5px;
+  width: max-content;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #051426e8;
+  padding: 2px 8px;
+  border-radius: 4px;
+  text-align: center;
+  font-size: 12px;
+  color: #b9eaff;
+  pointer-events: none;
+}
+.rotate3 {
+  margin-top: 8px;
+}
+#qd .rotate3 button {
+  min-height: 33px;
+  flex: 1;
+  padding: 6px;
+}
+#qd .forgeopts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  align-content: start;
+}
+#qd .forgeopts label {
+  margin: 0;
+  min-width: 0;
+  font-size: 13px;
+}
+#qd .forgeopts select {
+  font-size: 14px;
+  padding: 8px;
+  width: 100%;
+}
+.forgeopts label:nth-child(7),
+.forgeopts #lockhint,
+.forgeopts .qoutline {
+  grid-column: 1/-1;
+}
+#qd .forgeopts .qoutline,
+#qd .forgeopts .qnote {
+  margin: 3px 0;
+}
+#qd .aicard {
+  border: 1px solid #456285;
+  background: #091729;
+  border-radius: 6px;
+  padding: 14px;
+  margin: 13px 0;
+}
+#qd .aicard small {
+  display: block;
+  font-size: 12px;
+  color: #66deff;
+}
+#qd .aicard p {
+  margin: 7px 0;
+}
+#qd .itemrow {
+  margin-top: 10px;
+  border-top: 1px solid #2f4a61;
+  padding-top: 10px;
+  font-size: 13px;
+}
+#qd .itemrow span:last-child {
+  text-align: right;
+}
+#qd .agree3 {
+  display: flex;
+  gap: 12px;
+  align-items: start;
+}
+#qd .agree3 input {
+  width: auto;
+  flex-shrink: 0;
+}
+#qh details,
+#qd details {
+  margin: 10px 0;
+}
+#qh summary,
+#qd summary {
+  color: #87e3ff;
+  cursor: pointer;
+}
+#qh .qstats {
+  padding-top: 14px;
+}
+@media (max-width: 1020px) {
+  #qh .qhero .qcta {
+    gap: 4px;
+  }
+  #qh .qhero .qcta button {
+    font-size: 13px;
+    padding: 9px;
+  }
+  #qh .qhero {
+    padding: 18px;
+  }
+  #qh .qheroart {
+    width: 68%;
+  }
+  #qh .qhero:after {
+    background: linear-gradient(
+      90deg,
+      #09172e 32%,
+      #09172edd 42%,
+      transparent 69%
+    );
+  }
+}
+@media (max-width: 790px) {
+  #qh .qavatar {
+    height: 219px;
+  }
+  #qh .qplayer {
+    grid-template-rows: auto auto;
+  }
+  #qh .playerbuttons {
+    grid-row: 2;
+    grid-column: 1/-1;
+    padding: 7px 12px 12px;
+  }
+  #qh .qstats {
+    display: grid;
+    align-content: center;
+    gap: 6px;
+  }
+}
+@media (max-width: 610px) {
+  #qd .forgegrid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .forgestage {
+    height: 248px;
+  }
+  #qd.ward3 .qinside {
+    padding: 12px;
+  }
+  #qh .qavatar {
+    height: 183px;
+  }
+  #qh .qstats {
+    gap: 2px;
+  }
+  #qh .qhero {
+    align-items: end;
+    min-height: 390px;
+    padding: 18px;
+  }
+  #qh .qhero .qherotext {
+    width: 100%;
+  }
+  #qh .qhero h2 {
+    max-width: none;
+    font-size: 27px;
+    margin: 9px 0 5px;
+  }
+  #qh .qhero p {
+    max-width: 100%;
+  }
+  #qh .qhero .qloot {
+    margin: 10px 0;
+  }
+  #qh .qheroart {
+    width: 100%;
+    height: 214px;
+    right: 0;
+    top: 0;
+  }
+  #qh .qhero:after {
+    background: linear-gradient(
+      180deg,
+      transparent 91px,
+      #09172e26 136px,
+      #09172e 211px
+    );
+  }
+  #qh .scene3 {
+    top: 10px;
+    bottom: auto;
+    right: 10px;
+    font-size: 10px;
+  }
+  #qh .qhero .qherotext {
+    padding-top: 139px;
+  }
+  #qh .lootbar {
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 14px;
+  }
+  #qh .lootbar button {
+    width: 100%;
+  }
+  .lootlogo {
+    width: 30px;
+    height: 30px;
+    margin-right: 8px;
+  }
+}

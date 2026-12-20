@@ -1,0 +1,436 @@
+#qh {
+  background:
+    radial-gradient(ellipse at 82% 0%, #123047, transparent 52%), #080f19;
+}
+#mentor8 {
+  color: #eaf2fa;
+  font:
+    16px/1.55 "Segoe UI",
+    sans-serif;
+  --teal: #79e2d4;
+  --pale: #abc0d0;
+  --edge: #274057;
+  overflow-wrap: anywhere;
+}
+#mentor8 * {
+  box-sizing: border-box;
+}
+#mentor8 button {
+  font:
+    600 14px/1.35 "Segoe UI",
+    sans-serif;
+  border: 1px solid #38556c;
+  background: #132940;
+  border-radius: 9px;
+  color: #d6e8fb;
+  padding: 11px 16px;
+  min-height: 43px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  cursor: pointer;
+  transition: background 0.17s;
+}
+#mentor8 button:hover {
+  border-color: var(--teal);
+  background: #1e384e;
+}
+#mentor8 button svg {
+  width: 17px;
+  height: 17px;
+}
+#mentor8 .prime8 {
+  background: #82ebd8;
+  color: #062026;
+  border: 1px solid #88f1db;
+  padding: 13px 20px;
+}
+#mentor8 .prime8:hover {
+  background: #aaf7ea;
+}
+#mentor8 .flat8,
+#mentor8 nav button {
+  background: none;
+  border-color: transparent;
+  color: #acbfd3;
+}
+#mentor8 nav .active8,
+#mentor8 .on8 {
+  background: #123a40;
+  border-color: #397877;
+  color: #99ffec;
+}
+#mentor8 .wrap8 {
+  width: min(1100px, 92%);
+  margin: auto;
+}
+#mentor8 header {
+  background: #080f19d9;
+  border-bottom: 1px solid #203249;
+}
+#mentor8 header .wrap8,
+.brand8,
+#mentor8 nav,
+.actions8 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#mentor8 header .wrap8 {
+  justify-content: space-between;
+  min-height: 74px;
+  padding: 10px 0;
+}
+#mentor8 .brand8 {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+.brand8 svg {
+  width: 30px;
+  height: 36px;
+}
+#mentor8 .brand8 small {
+  font-size: 10px;
+  color: var(--teal);
+  letter-spacing: 2px;
+  padding-left: 12px;
+  border-left: 1px solid var(--edge);
+}
+#mentor8 .main8 {
+  padding: 34px 0 28px;
+}
+#mentor8 .one8 {
+  max-width: 820px;
+  margin: auto;
+}
+#mentor8 .panel8 {
+  background: linear-gradient(125deg, #102235, #0b1929 88%);
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+  padding: 26px 28px;
+  margin-bottom: 18px;
+  min-width: 0;
+  box-shadow: 0 14px 28px #030b1426;
+}
+#mentor8 .form8 {
+  padding: 24px 30px 28px;
+}
+#mentor8 .intro8 {
+  position: relative;
+  padding: 22px 175px 20px 0;
+}
+#mentor8 .rad8 {
+  position: absolute;
+  width: 155px;
+  right: 8px;
+  top: 0;
+}
+#mentor8 .tag8 {
+  font:
+    700 11.5px/1.45 "Segoe UI",
+    sans-serif;
+  letter-spacing: 1.8px;
+  color: var(--teal);
+  text-transform: uppercase;
+}
+#mentor8 h1,
+#mentor8 h2,
+#mentor8 h3 {
+  line-height: 1.2;
+  color: #f0f7ff;
+  text-align: left;
+  letter-spacing: -0.7px;
+  margin: 10px 0 12px;
+  overflow-wrap: anywhere;
+}
+#mentor8 h1 {
+  font-size: clamp(28px, 3.3vw, 40px);
+}
+#mentor8 h2 {
+  font-size: clamp(24px, 2.5vw, 31px);
+}
+#mentor8 h3 {
+  font-size: 21px;
+}
+#mentor8 p {
+  margin: 6px 0 16px;
+  color: #c0d1df;
+  font:
+    16px/1.55 "Segoe UI",
+    sans-serif;
+  white-space: pre-line;
+}
+#mentor8 .muted8,
+#mentor8 small,
+#mentor8 footer {
+  font:
+    13px/1.5 "Segoe UI",
+    sans-serif;
+  color: #a2b7cd;
+}
+#mentor8 footer {
+  margin: 24px 0;
+  text-align: center;
+}
+#mentor8 .segments8 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  padding-bottom: 19px;
+  border-bottom: 1px solid var(--edge);
+  margin-bottom: 18px;
+}
+#mentor8 .fields8 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+#mentor8 label {
+  font:
+    600 14px/1.5 "Segoe UI",
+    sans-serif;
+  display: block;
+  margin: 0 0 16px;
+  color: #dceafa;
+}
+#mentor8 :is(input, select, textarea) {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #2d465e;
+  background: #071420;
+  color: #f1f8ff;
+  border-radius: 9px;
+  min-height: 46px;
+  line-height: 1.4;
+  font-size: 15px;
+  font-family: inherit;
+  font-weight: 400;
+  margin: 6px 0 0;
+}
+#mentor8 :is(input, textarea)::placeholder {
+  color: #869fb5;
+}
+#mentor8 textarea {
+  resize: vertical;
+}
+#mentor8 :focus-visible {
+  outline: 2px solid #87ecd9;
+  outline-offset: 3px;
+}
+#mentor8 form > button {
+  margin: 3px 8px 0 0;
+}
+#mentor8 .cols8 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(300px, 1fr);
+  gap: 20px;
+}
+#mentor8 .head8 {
+  margin-bottom: 23px;
+}
+#mentor8 .memory8 {
+  display: flex;
+  border-left: 2px solid #507697;
+  padding-left: 15px;
+  margin: 20px 0;
+}
+#mentor8 .memory8 p {
+  margin: 5px 0;
+  font-size: 15px;
+}
+#mentor8 .memory8 .tag8 {
+  color: #91acca;
+  font-size: 10px;
+}
+#mentor8 .steps8 {
+  padding: 0;
+  margin: 20px 0;
+  list-style: none;
+}
+#mentor8 .steps8 li {
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  border-top: 1px solid #294055;
+  padding: 12px 0;
+}
+#mentor8 .steps8 span {
+  color: var(--teal);
+  font: bold 14px monospace;
+}
+#mentor8 .proof8,
+#mentor8 .flash8 {
+  background: #113237;
+  color: #80ebd6;
+  padding: 15px 18px;
+  border-radius: 11px;
+  margin: 10px 0 18px;
+}
+#mentor8 .proof8 p {
+  margin: 4px 0;
+  color: #dcf1ed;
+  font-size: 15px;
+}
+#mentor8 .actions8 {
+  margin-top: 16px;
+}
+#mentor8 .e8 {
+  color: #ffb199;
+  font-size: 14px;
+  margin: 9px 0;
+}
+#mentor8 .gate8 {
+  display: flex;
+  gap: 12px;
+  padding: 8px 0;
+  color: #b1c6db;
+  font-size: 14px;
+}
+#mentor8 .yes8,
+#mentor8 .next8 {
+  color: var(--teal);
+}
+#mentor8 .entry8,
+#mentor8 .period8,
+#mentor8 details {
+  margin: 20px 0 10px;
+  border-top: 1px solid #2e485f;
+  padding-top: 16px;
+}
+#mentor8 .op8 {
+  border-color: #a37c49;
+  background: linear-gradient(125deg, #35282a, #171e2e);
+}
+#mentor8 .op8 .tag8,
+#mentor8 .op8 b {
+  color: #ffcd84;
+}
+#mentor8 .tick8 {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+#mentor8 .tick8 input {
+  width: 18px;
+  min-height: 18px;
+  min-width: 18px;
+}
+#mentor8 summary {
+  cursor: pointer;
+  color: var(--teal);
+}
+#mentor8 details form {
+  margin-top: 15px;
+}
+#mentor8 aside button {
+  margin: 5px 4px 0 0;
+}
+#mentor8 form > small {
+  display: block;
+  margin-bottom: 16px;
+}
+@media (max-width: 790px) {
+  #mentor8 .cols8,
+  #mentor8 .fields8 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  #mentor8 .panel8 {
+    padding: 20px;
+  }
+  #mentor8 .main8 {
+    padding-top: 18px;
+  }
+  #mentor8 .rad8 {
+    width: 78px;
+    top: 10px;
+    right: 0;
+  }
+  #mentor8 .intro8 {
+    padding: 12px 0;
+  }
+  #mentor8 .intro8 h1 {
+    padding-right: 65px;
+  }
+  #mentor8 nav {
+    gap: 2px;
+    flex-wrap: wrap;
+  }
+  #mentor8 nav button {
+    padding: 7px;
+    font-size: 13px;
+  }
+  #mentor8 .segments8 {
+    gap: 6px;
+  }
+  #mentor8 .segments8 button {
+    font-size: 13px;
+    padding: 8px 6px;
+  }
+  #mentor8 .head8 h1 {
+    font-size: 27px;
+  }
+  #mentor8 .brand8 {
+    font-size: 18px;
+  }
+  #mentor8 p {
+    font-size: 15px;
+  }
+  #mentor8 form > button {
+    margin-bottom: 6px;
+  }
+}
+
+#qh #mentor8 header {
+  max-width: none;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  display: block;
+  position: static;
+}
+#qh #mentor8 footer {
+  padding: 16px 0;
+  width: 100%;
+  margin: 0;
+  max-width: none;
+  display: block;
+}
+#qh #mentor8 .brand8 svg {
+  width: 32px;
+  height: 40px;
+}
+#qh #mentor8 .rad8 {
+  height: auto;
+  width: 142px;
+}
+#qh #mentor8 .steps8 span {
+  white-space: nowrap;
+  flex: 0 0 20px;
+}
+#qh #mentor8 .steps8 li div {
+  min-width: 0;
+}
+#qh #mentor8 .suggest8 {
+  margin: 20px 0;
+  padding: 18px;
+  border: 1px solid #366270;
+  background: #0b2535;
+  border-radius: 12px;
+}
+#qh #mentor8 .suggest8 p:last-child {
+  margin-bottom: 0;
+}
+@media (max-width: 790px) {
+  #qh #mentor8 .rad8 {
+    width: 64px;
+  }
+  #qh #mentor8 .brand8 svg {
+    width: 24px;
+    height: 30px;
+  }
+}

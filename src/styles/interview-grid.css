@@ -1,0 +1,186 @@
+#arrival5 .duo5 {
+  align-items: stretch;
+}
+#arrival5 aside {
+  justify-content: flex-start;
+}
+#arrival5 .duo5 aside .ey5 {
+  margin-top: 12px;
+}
+#arrival5 :is(.story6, .mb6, .rate6 label, .sug6 label) {
+  display: block;
+  color: #e7f0fa;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.45;
+  margin: 18px 0 0;
+}
+#arrival5 :is(.story6 textarea, .inputs5 select) {
+  display: block;
+  background: #081830;
+  color: #ebf4ff;
+  width: 100%;
+  border: 1px solid #385982;
+  border-radius: 7px;
+  margin: 7px 0 3px;
+  padding: 11px 13px;
+  font:
+    15px/1.5 "Segoe UI",
+    sans-serif;
+  resize: vertical;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+#arrival5 .story6 textarea:focus,
+#arrival5 .inputs5 select:focus {
+  outline: 2px solid #67dbff;
+}
+#arrival5 small {
+  font-weight: 400;
+  font-size: 12px;
+  color: #98b3d4;
+}
+#arrival5 textarea::placeholder {
+  color: #869ebb;
+}
+#arrival5 .hint6,
+.extra6,
+.ai6 {
+  margin-top: 16px;
+}
+#arrival5 .hint6 {
+  border-left: 3px solid #57cdf1;
+  background: #123353;
+  color: #ccedff;
+  padding: 13px 16px;
+  font-size: 14px;
+}
+#arrival5 .extra6 summary,
+#qd .extra6 summary {
+  color: #77d8ff;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+#arrival5 .rate6 > div,
+.sug6 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+#arrival5 .rate6 {
+  border-top: 1px solid #2a4566;
+  padding-top: 14px;
+  margin: 17px 0;
+  font-size: 14px;
+}
+#arrival5 .rate6 label {
+  font-size: 12px;
+  color: #a9bdd6;
+  margin-top: 7px;
+}
+#arrival5 .rate6 select {
+  font-size: 13px;
+  padding: 9px 6px;
+}
+#arrival5 .inputs5 h3 {
+  margin: 25px 0 6px;
+  color: #85dffb;
+}
+#arrival5 .inputs5 {
+  min-width: 0;
+}
+.read6 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+  margin: 17px 0;
+}
+.read6 > div {
+  padding: 15px;
+  background: #07182b;
+  border-radius: 8px;
+}
+.read6 b {
+  color: #8cdeef;
+  display: block;
+  margin-bottom: 6px;
+}
+.review5 {
+  overflow-wrap: anywhere;
+}
+.paper6 {
+  border: 1px solid #d3dce8;
+  background:
+    radial-gradient(#dbe2ee 0.7px, transparent 0.8px) 0 0/12px 12px,
+    #fbfcff;
+  border-radius: 11px;
+  margin: 12px auto 14px;
+  max-width: 590px;
+  color: #263b54;
+  padding: 6px 0 13px;
+}
+.paper6 svg.spider6,
+#qh .qradar .spider6 {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-width: none;
+  margin: 0;
+}
+.keys6 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+  font:
+    600 12px "Segoe UI",
+    sans-serif;
+}
+.keys6 span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.keys6 span:before {
+  content: "";
+  display: block;
+  background: var(--c);
+  border-radius: 50%;
+  width: 9px;
+  height: 9px;
+}
+.extra6 table {
+  font-size: 12px;
+  width: 100%;
+  text-align: right;
+  border-collapse: collapse;
+  margin: 12px 0;
+}
+.extra6 :is(th, td) {
+  background: none;
+  color: #dcecff;
+  padding: 7px 2px;
+  border-bottom: 1px solid #264563;
+}
+.extra6 :is(th, td):first-child {
+  text-align: left;
+}
+@media (max-width: 760px) {
+  .read6 {
+    grid-template-columns: 1fr;
+  }
+  #arrival5 .rate6 > div,
+  .sug6 {
+    grid-template-columns: 1fr;
+  }
+  .keys6 {
+    font-size: 11px;
+    gap: 5px 9px;
+  }
+  .spider6 text[font-size="15"] {
+    font-size: 16px;
+  }
+}

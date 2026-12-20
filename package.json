@@ -1,0 +1,24 @@
+{
+  "name": "rintis-mentor",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Pendamping usaha berbasis profil, laporan lapangan, dan avatar 3D",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "npm run build && node scripts/serve.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "format": "prettier --write src scripts tests"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "@vladmandic/face-api": "1.7.15",
+    "three": "0.160.0"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.0",
+    "prettier": "3.5.3"
+  }
+}

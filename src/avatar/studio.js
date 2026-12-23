@@ -128,7 +128,7 @@ function choices4(key, label) {
     list
       .map(
         (n, i) =>
-          '<button data-pick4="' +
+          '<button type="button" data-pick4="' +
           key +
           '" data-val4="' +
           i +
@@ -282,7 +282,7 @@ function side6() {
     faces6
       .map(
         (a, i) =>
-          '<button aria-pressed="' +
+          '<button type="button" aria-pressed="' +
           (selected6 === i) +
           '" data-preset6="' +
           i +
@@ -297,7 +297,7 @@ function side6() {
     panels6
       .map(
         (t, i) =>
-          '<button data-pane4="' +
+          '<button type="button" data-pane4="' +
           i +
           '" aria-pressed="' +
           (i === pane4) +
@@ -348,7 +348,7 @@ function control6() {
         : pane4 === 3
           ? choices4("cut", "Gaya rambut") + choices4("shade", "Warna rambut")
           : choices4("face", "Warna kulit")) +
-    '<button class="ghost4" data-do4="reset">↺ &nbsp; Atur ulang bagian ini</button></div>'
+    '<button type="button" class="ghost4" data-do4="reset">↺ &nbsp; Atur ulang bagian ini</button></div>'
   );
 }
 function sync6() {
@@ -368,7 +368,7 @@ function sync6() {
 }
 
 function manual4() {
-  return control6();
+  return side6() + control6();
 }
 function stop4() {
   seq4++;
@@ -381,7 +381,7 @@ function stop4() {
   result4 = null;
 }
 function aiPanel4() {
-  return '<p>Gunakan satu foto wajahmu dari depan. Pilih cahaya merata dan lepaskan masker.</p><div class="choice4"><button data-do4="upload">↑ &nbsp; Pilih foto</button><button data-do4="camera">◎ &nbsp; Kamera</button></div><input hidden type="file" id="upload4" accept="image/jpeg,image/png,image/webp"><video id="cam4" muted playsinline hidden></video><div class="choice4" id="snaprow4" hidden><button data-do4="stopcam">Batal</button><button data-do4="snap">Ambil foto</button></div><div id="scan4" role="status">JPG, PNG, atau WebP hingga 10 MB.</div><div id="applyrow4" hidden class="choice4"><button data-do4="discard">Abaikan</button><button data-do4="applyPhoto" class="main4">Terapkan ke wajah</button></div><p class="note4">Foto diproses di perangkat ini dan tidak disimpan. AI memperkirakan proporsi wajah dari 68 titik. Pilih sendiri warna kulit, gaya rambut, dan bentuk tubuh. Hasilnya berupa karakter bergaya RPG.</p>';
+  return '<p>Gunakan satu foto wajahmu dari depan. Pilih cahaya merata dan lepaskan masker.</p><div class="choice4"><button type="button" data-do4="upload">↑ &nbsp; Pilih foto</button><button type="button" data-do4="camera">◎ &nbsp; Kamera</button></div><input hidden type="file" id="upload4" accept="image/jpeg,image/png,image/webp"><video id="cam4" muted playsinline hidden></video><div class="choice4" id="snaprow4" hidden><button type="button" data-do4="stopcam">Batal</button><button type="button" data-do4="snap">Ambil foto</button></div><div id="scan4" role="status">JPG, PNG, atau WebP hingga 10 MB.</div><div id="applyrow4" hidden class="choice4"><button type="button" data-do4="discard">Abaikan</button><button type="button" data-do4="applyPhoto" class="main4">Terapkan ke wajah</button></div><p class="note4">Foto diproses di perangkat ini dan tidak disimpan. AI memperkirakan proporsi wajah dari 68 titik. Pilih sendiri warna kulit, gaya rambut, dan bentuk tubuh. Hasilnya berupa karakter bergaya RPG.</p>';
 }
 function form4() {
   sync6();
@@ -390,11 +390,11 @@ function form4() {
   if (!el) return;
   el.innerHTML =
     step4 === 0
-      ? '<div class="choice4 modes4"><button data-do4="manual" aria-pressed="' +
+      ? '<div class="choice4 modes4"><button type="button" data-do4="manual" aria-pressed="' +
         !ai4 +
         '">' +
         ic("settings") +
-        ' Manual</button><button data-do4="photo" aria-pressed="' +
+        ' Manual</button><button type="button" data-do4="photo" aria-pressed="' +
         ai4 +
         '">' +
         ic("xp") +
@@ -446,6 +446,7 @@ function form4() {
               : "Kamu membuat profil lokal di peramban ini. Pilih nama samaran. Tahap berikutnya adalah memilih usaha bersama mentor.") +
             '</div><label class="agree4"><input type="checkbox" id="seal4">Saya paham nama, wajah, tubuh, kulit, rambut, dan aura akan terkunci setelah akun dibuat.</label>';
   $("err4").textContent = "";
+  if (step4 === 0 && !ai4) thumbs6();
 }
 function visit4(i) {
   step4 = i;

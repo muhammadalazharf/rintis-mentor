@@ -1,29 +1,35 @@
 function head5() {
   return (
     (transient9
-      ? '<p role="status" style="padding:12px 6%;color:#ffdca5">' +
+      ? '<p role="status" style="padding:10px 3%;background:rgba(52,34,14,.82);color:#ffdca5;margin:0;font-size:13.5px;text-align:center">' +
         message9 +
         "</p>"
       : "") +
-    '<header><div class="mark4">' +
-    art +
-    '<span>RINTIS<small>MENTOR USAHA</small></span></div><div class="phase5">' +
-    ["Wawancara", "Profil awal", "Avatar 3D", "Pilih usaha"]
-      .map(
-        (n, i) =>
-          '<span class="' +
-          (i === (at5 === 5 ? 1 : 0) ? "here5" : "") +
-          '"><i>0' +
-          (i + 1) +
-          "</i>" +
-          n +
-          "</span>",
-      )
-      .join("") +
-    "</div>" +
-    (identified9() ? '<button data-step5="exit">Batal</button>' : "") +
-    "</header>"
+    sysTop(
+      at5 === 5 ? 1 : 0,
+      identified9()
+        ? '<button type="button" data-step5="exit">Batal</button>'
+        : "",
+    )
   );
+}
+function liveScan5() {
+  const d = entry5 ? engineering6.run(entry5) : null,
+    c = d?.context;
+  const rows = [
+    ["Lingkungan", entry5?.akses ? opts.akses[entry5.akses] : "Belum dipilih"],
+    ["Masalah", c?.masalah ? opts.masalah[c.masalah] : "Menunggu cerita"],
+    ["Kegiatan", c?.kemampuan ? opts.kemampuan[c.kemampuan] : "Menunggu cerita"],
+    [
+      "Batas uji",
+      entry5?.menit
+        ? entry5.menit + " mnt · " + money(+(entry5.biaya_rp || 0))
+        : "Belum diatur",
+    ],
+  ];
+  return rows
+    .map(([k, v]) => "<div><span>" + k + "</span><b>" + esc(v) + "</b></div>")
+    .join("");
 }
 const signs5 = [
   "M2 9 12 4 22 9 12 14Z M6 11v6q6 5 12 0v-6 M22 9v7",
@@ -113,15 +119,19 @@ function screen5() {
     origin5 = analyze5(entry5);
     enter.innerHTML =
       head5() +
-      '<div class="page5 review5"><div class="summary5"><div><div class="ey5">02 / 04 · PROFIL AWAL</div><h1 tabindex="-1">' +
+      '<div class="page5 review5"><div class="summary5"><div>' +
+      sysTag("02 / 04 · Profil awal") +
+      '<h1 tabindex="-1">' +
       origin5.role +
       "</h1><p>" +
       esc(origin5.why) +
-      '</p></div><div class="links5"><button data-step5="back">Tinjau jawaban</button><button class="next5" data-step5="avatar">Buat avatar 3D ' +
+      '</p></div><div class="links5"><button type="button" data-step5="back">Tinjau jawaban</button><button type="button" class="next5" data-step5="avatar">Buat avatar 3D ' +
       ic("arrow") +
       "</button></div></div>" +
       report5(origin5) +
-      '<div class="foot9"><span>Selanjutnya, buat identitasmu sebelum memilih usaha.</span><button data-step5="studio9">Lanjut ke avatar 3D →</button></div></div>';
+      '<div class="foot9"><span>Selanjutnya, buat identitas 3D sebelum memilih lingkup usaha.</span><button type="button" class="next5" data-step5="studio9">Lanjut ke avatar 3D ' +
+      ic("arrow") +
+      "</button></div></div>";
   } else {
     origin5 = null;
     const title = [
@@ -136,13 +146,16 @@ function screen5() {
       "Gunakan bahasamu sendiri. Sistem akan mencari kaitan antara masalah dan kegiatanmu.",
       "Tentukan waktu dan biaya yang nyaman untukmu.",
       "Ingat 30 hari terakhir, termasuk tugas kuliah atau kegiatan di rumah.",
-      "Gunakan pengalaman 30 hari terakhir. Jawaban ini menjadi titik awal statistikmu.",
+      "Gunakan pengalaman 30 hari terakhir. Jawaban ini menjadi titik awal profilmu.",
     ][at5];
     enter.innerHTML =
       head5() +
-      '<div class="page5"><div class="duo5"><aside><div class="ey5">01 / 04 &nbsp; · &nbsp; WAWANCARA</div>' +
+      '<div class="page5"><div class="duo5"><aside class="sysWin scanRail5">' +
+      sysTag("Pemindaian awal") +
       constellation5() +
-      '<h2>Kenali potensimu</h2><p>Jawab lima bagian untuk mengenali kekuatanmu. Setelah meninjau profil, buat avatar dan pilih usaha bersama mentor.</p><div class="trace5">' +
+      '<h2>Ringkasan bekal</h2><p class="railDesc5">Parameter terbaca otomatis seiring jawabanmu terisi.</p><div class="liveScan5" id="liveScan5">' +
+      liveScan5() +
+      '</div><div class="trace5">' +
       chapter5
         .map(
           (v, i) =>
@@ -155,9 +168,9 @@ function screen5() {
             "</span>",
         )
         .join("") +
-      '</div></aside><section><div class="heading5"><div class="ey5">' +
-      chapter5[at5] +
-      '</div><div class="count5">0' +
+      '</div></aside><section class="sysWin formWin5"><div class="heading5">' +
+      sysTag(chapter5[at5]) +
+      '<div class="count5">0' +
       (at5 + 1) +
       ' / 05</div></div><div class="meter5">' +
       chapter5
@@ -165,19 +178,19 @@ function screen5() {
         .join("") +
       '</div><h1 tabindex="-1">' +
       title +
-      "</h1><p>" +
+      '</h1><p class="help5">' +
       help +
       '</p><div class="inputs5">' +
       questions5() +
       '</div><div id="error5" role="alert"></div><div class="actions5">' +
       (at5
-        ? '<button data-step5="back">Kembali</button>'
+        ? '<button type="button" data-step5="back">Kembali</button>'
         : "<span>± 6–10 menit</span>") +
-      '<button class="next5" data-step5="next">' +
+      '<button type="button" class="next5" data-step5="next">' +
       (at5 === 4 ? "Lihat hasil analisis" : "Lanjutkan") +
       " " +
       ic("arrow") +
-      '</button></div></section></div><p class="caption5">Wawancara pemain &nbsp; · &nbsp; Draf disimpan selama tab ini terbuka.</p></div>';
+      '</button></div></section></div><p class="caption5">Wawancara awal · Draf disimpan selama tab ini terbuka.</p></div>';
   }
   keep5();
   enter.querySelector("h1").focus({ preventScroll: true });
@@ -186,7 +199,7 @@ function screen5() {
 function report5(a) {
   let p = a.p;
   return (
-    '<div class="pair5"><section class="rpanel5"><div class="rhead5"><h2>Statistik awal</h2><span>0 XP</span></div>' +
+    '<div class="pair5"><section class="rpanel5"><div class="rhead5"><h2>Profil 8 atribut</h2><span>SKALA 0–100</span></div>' +
     profileChart6(a) +
     "</section>" +
     '<section class="rpanel5"><h2>Analisis SWOT</h2><div class="swot5">' +
@@ -198,40 +211,24 @@ function report5(a) {
           "</b>" +
           ["Kekuatan", "Kelemahan", "Peluang", "Ancaman"][i] +
           "</h3><p>" +
-          esc(
-            at5 === 5 && starting4
-              ? i === 0
-                ? t
-                : i === 1
-                  ? "Area dengan pengalaman terbatas · " + labels5[a.focus]
-                  : i === 2
-                    ? opts.akses[p.akses] + " · " + opts.masalah[p.masalah]
-                    : a.details.risk || barriers5[a.barrier]
-              : t,
-          ) +
+          esc(t) +
           "</p></div>",
       )
       .join("") +
-    "</div>" +
-    (starting4
-      ? ""
-      : '<div class="tows5"><strong>Strategi awal · TOWS</strong><p>' +
-        esc(a.strategy[0]) +
-        "</p><details><summary>Lihat empat strategi</summary>" +
-        a.strategy
-          .map(
-            (s, i) =>
-              "<p><b>" +
-              ["SO", "WO", "ST", "WT"][i] +
-              "</b> · " +
-              esc(s) +
-              "</p>",
-          )
-          .join("") +
-        "</details></div>") +
-    "</section></div>" +
+    '</div><div class="tows5"><strong>Strategi awal · TOWS</strong><p>' +
+    esc(a.strategy[0]) +
+    "</p><details><summary>Lihat empat strategi</summary>" +
+    a.strategy
+      .map(
+        (s, i) =>
+          "<p><b>" + ["SO", "WO", "ST", "WT"][i] + "</b> · " + esc(s) + "</p>",
+      )
+      .join("") +
+    "</details></div></section></div>" +
     insights6(a) +
-    '<div class="lead5"><div><div class="ey5">FOKUS PENGEMBANGAN</div><h2>' +
+    '<div class="lead5"><div>' +
+    sysTag("Fokus pengembangan") +
+    "<h2>" +
     esc(labels5[a.focus]) +
     "</h2><p>Ini bagian yang bisa kamu kembangkan. Arahan usaha muncul setelah identitas dan pilihan usaha tersimpan.</p></div><div><b>Bekal awal</b><p>" +
     esc(opts.akses[p.akses]) +
@@ -293,11 +290,15 @@ enter.addEventListener("input", (e) => {
       cur.setSelectionRange(pos, pos);
     }
   }
-  if (/^sk[0-7]$/.test(k))
+  if (/^sk[0-7]$/.test(k)) {
     entry5.skills[+k.slice(2)] = val === "" ? null : +val;
-  else if (/^int[0-7]$/.test(k))
+    let bar = enter.querySelector('[data-bar6="' + k + '"]');
+    if (bar) bar.style.width = ((val === "" ? 0 : +val) * 100) / 3 + "%";
+  } else if (/^int[0-7]$/.test(k)) {
     entry5.interests[+k.slice(3)] = val === "" ? null : +val;
-  else if (
+    let bar = enter.querySelector('[data-bar6="' + k + '"]');
+    if (bar) bar.style.width = ((val === "" ? 0 : +val) * 100) / 3 + "%";
+  } else if (
     [
       "akses",
       "issue",
@@ -324,6 +325,7 @@ enter.addEventListener("input", (e) => {
     entry5[k === "issue" ? "mOverride" : "kOverride"] = "";
     $("suggest6").innerHTML = suggest6();
   }
+  if ($("liveScan5")) $("liveScan5").innerHTML = liveScan5();
   if ($("error5")) $("error5").textContent = "";
   keep5();
 });
@@ -346,7 +348,6 @@ enter.addEventListener("click", (e) => {
       sessionStorage.removeItem(draftKey5() + ":avatar");
     } catch {}
   if (k === "next" && !valid5(at5)) {
-    enter.querySelectorAll(".warn7").forEach((x) => x.remove());
     let fail = problem7(at5, entry5);
     if (fail) {
       let [key, msg] = fail,
@@ -359,15 +360,10 @@ enter.addEventListener("click", (e) => {
         field.setAttribute("aria-invalid", "true");
         field.setAttribute("aria-describedby", "error5");
         field.focus();
-        field.insertAdjacentHTML(
-          "afterend",
-          '<small class="warn7" role="alert">' + esc(msg) + "</small>",
-        );
         field.addEventListener(
           "input",
           () => {
             field.removeAttribute("aria-invalid");
-            enter.querySelectorAll(".warn7").forEach((x) => x.remove());
             $("error5").textContent = "";
           },
           { once: true },
@@ -389,7 +385,7 @@ enter.addEventListener("click", (e) => {
       (x) =>
         x.offsetWidth &&
         x.value.trim().length <
-          (x.tagName === "SELECT" ? 1 : x.name === "custom" ? 3 : 12),
+          (x.tagName === "SELECT" ? 1 : x.name === "custom" ? 3 : 8),
     );
     (f?.querySelector("input") || missing || $("m5menit"))?.focus();
     return;

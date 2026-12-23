@@ -1,436 +1,698 @@
+/* Phase 04 & Active Mentor Workspace */
 #qh {
-  background:
-    radial-gradient(ellipse at 82% 0%, #123047, transparent 52%), #080f19;
+  min-height: 100vh;
 }
+
 #mentor8 {
-  color: #eaf2fa;
-  font:
-    16px/1.55 "Segoe UI",
-    sans-serif;
-  --teal: #79e2d4;
-  --pale: #abc0d0;
-  --edge: #274057;
-  overflow-wrap: anywhere;
+  color: var(--txt);
+  font: 15px/1.55 var(--font-sans);
 }
-#mentor8 * {
-  box-sizing: border-box;
+
+#mentor8 nav.mentorNav8 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
 }
-#mentor8 button {
-  font:
-    600 14px/1.35 "Segoe UI",
-    sans-serif;
-  border: 1px solid #38556c;
-  background: #132940;
-  border-radius: 9px;
-  color: #d6e8fb;
-  padding: 11px 16px;
-  min-height: 43px;
+
+#mentor8 nav.mentorNav8 button {
+  min-height: 42px;
+  padding: 8px 14px;
+  background: transparent;
+  border-color: transparent;
+  color: var(--txt-sub);
+  font-size: 13.5px;
+}
+
+#mentor8 nav.mentorNav8 button:hover {
+  color: var(--txt);
+  background: rgba(16, 42, 74, 0.55);
+  border-color: var(--line);
+}
+
+#mentor8 nav.mentorNav8 button.active8,
+#mentor8 .on8 {
+  background: var(--cyan-dim);
+  border-color: var(--cyan);
+  color: var(--cyan-bright);
+}
+
+#mentor8 nav.mentorNav8 button[data-m="profile"]:not(.active8) {
+  border-color: var(--line);
+  background: rgba(10, 26, 50, 0.65);
+  color: var(--txt);
+}
+
+#mentor8 .scopePill8 {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 9px;
-  cursor: pointer;
-  transition: background 0.17s;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: rgba(7, 20, 40, 0.85);
+  font: 600 12px/1.2 var(--font-mono);
+  color: var(--txt-sub);
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
-#mentor8 button:hover {
-  border-color: var(--teal);
-  background: #1e384e;
-}
-#mentor8 button svg {
-  width: 17px;
-  height: 17px;
-}
-#mentor8 .prime8 {
-  background: #82ebd8;
-  color: #062026;
-  border: 1px solid #88f1db;
-  padding: 13px 20px;
-}
-#mentor8 .prime8:hover {
-  background: #aaf7ea;
-}
-#mentor8 .flat8,
-#mentor8 nav button {
-  background: none;
-  border-color: transparent;
-  color: #acbfd3;
-}
-#mentor8 nav .active8,
-#mentor8 .on8 {
-  background: #123a40;
-  border-color: #397877;
-  color: #99ffec;
-}
+
 #mentor8 .wrap8 {
-  width: min(1100px, 92%);
-  margin: auto;
+  width: min(1160px, 94%);
+  margin: 0 auto;
 }
-#mentor8 header {
-  background: #080f19d9;
-  border-bottom: 1px solid #203249;
+
+#mentor8 .main8 {
+  padding: 28px 0 36px;
 }
-#mentor8 header .wrap8,
-.brand8,
-#mentor8 nav,
-.actions8 {
+
+#mentor8 .one8 {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+#mentor8 .panel8 {
+  padding: 24px 26px;
+  margin-bottom: 18px;
+}
+
+#mentor8 .flash8 {
+  padding: 13px 16px;
+  margin-bottom: 18px;
+  border: 1px solid var(--clear-line);
+  border-left: 3px solid var(--clear);
+  border-radius: var(--r-sm);
+  background: var(--clear-bg);
+  color: #dffef4;
+  font-size: 14px;
+}
+
+#mentor8 h1 {
+  font-size: clamp(25px, 3vw, 35px);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  margin: 8px 0 8px;
+}
+
+#mentor8 h2 {
+  font-size: clamp(21px, 2.3vw, 27px);
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  margin: 10px 0 12px;
+}
+
+#mentor8 h3 {
+  font-size: 18px;
+  line-height: 1.3;
+  margin: 8px 0 10px;
+}
+
+#mentor8 p {
+  margin: 6px 0 14px;
+  color: var(--txt-sub);
+  white-space: pre-line;
+}
+
+#mentor8 .muted8,
+#mentor8 small,
+#mentor8 footer {
+  display: block;
+  font-size: 13px;
+  color: var(--txt-mut);
+}
+
+#mentor8 footer {
+  margin-top: 26px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-soft);
+  text-align: center;
+}
+
+#mentor8 .head8 {
+  margin-bottom: 20px;
+}
+
+#mentor8 .cols8 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+/* Phase 04: Business Selection & Confirmation */
+#mentor8 .intro9 {
+  margin-bottom: 18px;
+}
+
+#mentor8 .id9 {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px;
+  margin-bottom: 18px;
+}
+
+#mentor8 .portrait9 {
+  width: 140px;
+  height: 160px;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--bg-deep);
+  overflow: hidden;
+}
+
+#mentor8 .portrait9 canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#mentor8 .segments8 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding-bottom: 18px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+#mentor8 .picks9 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+#mentor8 .picks9 button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 8px;
+  padding: 16px;
+  min-height: 168px;
+  background: rgba(6, 17, 36, 0.85);
+}
+
+#mentor8 .picks9 button[aria-pressed="true"] {
+  border-color: var(--cyan);
+  background: rgba(16, 52, 86, 0.82);
+  box-shadow: inset 0 0 0 1px rgba(92, 225, 255, 0.35);
+}
+
+#mentor8 .picks9 button.customCard9 {
+  border-style: dashed;
+  border-color: var(--line-strong);
+  background: rgba(10, 26, 50, 0.55);
+}
+
+#mentor8 .picks9 b {
+  font-size: 16px;
+  color: var(--txt);
+}
+
+#mentor8 .picks9 span {
+  font-size: 13.5px;
+  color: var(--txt-sub);
+  font-weight: 400;
+}
+
+#mentor8 .picks9 strong {
+  margin-top: auto;
+  font: 700 12.5px/1.2 var(--font-mono);
+  color: var(--cyan-bright);
+}
+
+#mentor8 #intake8 {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-soft);
+}
+
+/* State-Reactive Directive Window (.focus8) */
+#mentor8 .focus8.urgent8 {
+  border-color: var(--urgent-line);
+  background: linear-gradient(
+    145deg,
+    rgba(42, 16, 30, 0.88),
+    rgba(9, 18, 34, 0.95)
+  );
+}
+
+#mentor8 .focus8.urgent8::before {
+  --br: var(--urgent);
+}
+
+#mentor8 .focus8.urgent8 .tag8 {
+  color: var(--urgent);
+}
+
+#mentor8 .focus8.clear8 {
+  border-color: var(--clear-line);
+}
+
+#mentor8 .focus8.clear8::before {
+  --br: var(--clear);
+}
+
+#mentor8 .memory8 {
+  margin: 14px 0 16px;
+  padding: 12px 15px;
+  border-left: 3px solid var(--line-strong);
+  background: rgba(6, 17, 36, 0.72);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+}
+
+#mentor8 .memory8 p {
+  margin: 4px 0 0;
+  font-size: 14.5px;
+  color: var(--txt);
+}
+
+#mentor8 .suggest8 {
+  margin: 16px 0;
+  padding: 15px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: rgba(11, 34, 62, 0.65);
+}
+
+#mentor8 .suggest8 p:last-child {
+  margin-bottom: 0;
+}
+
+#mentor8 .steps8 {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+}
+
+#mentor8 .steps8 li {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 11px 0;
+  border-top: 1px solid var(--line-soft);
+}
+
+#mentor8 .steps8 span {
+  font: 700 13px/1 var(--font-mono);
+  color: var(--cyan);
+  flex: none;
+}
+
+#mentor8 .proof8 {
+  margin: 14px 0 18px;
+  padding: 13px 16px;
+  border: 1px solid var(--clear-line);
+  border-left: 3px solid var(--clear);
+  border-radius: var(--r-sm);
+  background: var(--clear-bg);
+}
+
+#mentor8 .proof8 b {
+  color: var(--clear);
+  font-size: 13.5px;
+}
+
+#mentor8 .proof8 p {
+  margin: 4px 0 0;
+  color: #e4fff6;
+  font-size: 14px;
+}
+
+#mentor8 .actions8 {
   display: flex;
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
-}
-#mentor8 header .wrap8 {
-  justify-content: space-between;
-  min-height: 74px;
-  padding: 10px 0;
-}
-#mentor8 .brand8 {
-  font-size: 21px;
-  font-weight: 800;
-  letter-spacing: 2.5px;
-}
-.brand8 svg {
-  width: 30px;
-  height: 36px;
-}
-#mentor8 .brand8 small {
-  font-size: 10px;
-  color: var(--teal);
-  letter-spacing: 2px;
-  padding-left: 12px;
-  border-left: 1px solid var(--edge);
-}
-#mentor8 .main8 {
-  padding: 34px 0 28px;
-}
-#mentor8 .one8 {
-  max-width: 820px;
-  margin: auto;
-}
-#mentor8 .panel8 {
-  background: linear-gradient(125deg, #102235, #0b1929 88%);
-  border: 1px solid var(--edge);
-  border-radius: 18px;
-  padding: 26px 28px;
-  margin-bottom: 18px;
-  min-width: 0;
-  box-shadow: 0 14px 28px #030b1426;
-}
-#mentor8 .form8 {
-  padding: 24px 30px 28px;
-}
-#mentor8 .intro8 {
-  position: relative;
-  padding: 22px 175px 20px 0;
-}
-#mentor8 .rad8 {
-  position: absolute;
-  width: 155px;
-  right: 8px;
-  top: 0;
-}
-#mentor8 .tag8 {
-  font:
-    700 11.5px/1.45 "Segoe UI",
-    sans-serif;
-  letter-spacing: 1.8px;
-  color: var(--teal);
-  text-transform: uppercase;
-}
-#mentor8 h1,
-#mentor8 h2,
-#mentor8 h3 {
-  line-height: 1.2;
-  color: #f0f7ff;
-  text-align: left;
-  letter-spacing: -0.7px;
-  margin: 10px 0 12px;
-  overflow-wrap: anywhere;
-}
-#mentor8 h1 {
-  font-size: clamp(28px, 3.3vw, 40px);
-}
-#mentor8 h2 {
-  font-size: clamp(24px, 2.5vw, 31px);
-}
-#mentor8 h3 {
-  font-size: 21px;
-}
-#mentor8 p {
-  margin: 6px 0 16px;
-  color: #c0d1df;
-  font:
-    16px/1.55 "Segoe UI",
-    sans-serif;
-  white-space: pre-line;
-}
-#mentor8 .muted8,
-#mentor8 small,
-#mentor8 footer {
-  font:
-    13px/1.5 "Segoe UI",
-    sans-serif;
-  color: #a2b7cd;
-}
-#mentor8 footer {
-  margin: 24px 0;
-  text-align: center;
-}
-#mentor8 .segments8 {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 9px;
-  padding-bottom: 19px;
-  border-bottom: 1px solid var(--edge);
-  margin-bottom: 18px;
-}
-#mentor8 .fields8 {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
-#mentor8 label {
-  font:
-    600 14px/1.5 "Segoe UI",
-    sans-serif;
-  display: block;
-  margin: 0 0 16px;
-  color: #dceafa;
-}
-#mentor8 :is(input, select, textarea) {
-  display: block;
-  width: 100%;
-  padding: 12px 14px;
-  border: 1px solid #2d465e;
-  background: #071420;
-  color: #f1f8ff;
-  border-radius: 9px;
-  min-height: 46px;
-  line-height: 1.4;
-  font-size: 15px;
-  font-family: inherit;
-  font-weight: 400;
-  margin: 6px 0 0;
-}
-#mentor8 :is(input, textarea)::placeholder {
-  color: #869fb5;
-}
-#mentor8 textarea {
-  resize: vertical;
-}
-#mentor8 :focus-visible {
-  outline: 2px solid #87ecd9;
-  outline-offset: 3px;
-}
-#mentor8 form > button {
-  margin: 3px 8px 0 0;
-}
-#mentor8 .cols8 {
-  display: grid;
-  grid-template-columns: minmax(0, 1.9fr) minmax(300px, 1fr);
-  gap: 20px;
-}
-#mentor8 .head8 {
-  margin-bottom: 23px;
-}
-#mentor8 .memory8 {
-  display: flex;
-  border-left: 2px solid #507697;
-  padding-left: 15px;
-  margin: 20px 0;
-}
-#mentor8 .memory8 p {
-  margin: 5px 0;
-  font-size: 15px;
-}
-#mentor8 .memory8 .tag8 {
-  color: #91acca;
-  font-size: 10px;
-}
-#mentor8 .steps8 {
-  padding: 0;
-  margin: 20px 0;
-  list-style: none;
-}
-#mentor8 .steps8 li {
-  display: flex;
-  gap: 16px;
-  align-items: baseline;
-  border-top: 1px solid #294055;
-  padding: 12px 0;
-}
-#mentor8 .steps8 span {
-  color: var(--teal);
-  font: bold 14px monospace;
-}
-#mentor8 .proof8,
-#mentor8 .flash8 {
-  background: #113237;
-  color: #80ebd6;
-  padding: 15px 18px;
-  border-radius: 11px;
-  margin: 10px 0 18px;
-}
-#mentor8 .proof8 p {
-  margin: 4px 0;
-  color: #dcf1ed;
-  font-size: 15px;
-}
-#mentor8 .actions8 {
   margin-top: 16px;
 }
-#mentor8 .e8 {
-  color: #ffb199;
-  font-size: 14px;
-  margin: 9px 0;
-}
-#mentor8 .gate8 {
-  display: flex;
-  gap: 12px;
-  padding: 8px 0;
-  color: #b1c6db;
-  font-size: 14px;
-}
-#mentor8 .yes8,
-#mentor8 .next8 {
-  color: var(--teal);
-}
-#mentor8 .entry8,
-#mentor8 .period8,
-#mentor8 details {
-  margin: 20px 0 10px;
-  border-top: 1px solid #2e485f;
-  padding-top: 16px;
-}
+
+/* Risk Quest Optional Card */
 #mentor8 .op8 {
-  border-color: #a37c49;
-  background: linear-gradient(125deg, #35282a, #171e2e);
+  border-color: var(--amber-line);
+  background: linear-gradient(
+    145deg,
+    rgba(46, 30, 14, 0.85),
+    rgba(9, 18, 34, 0.94)
+  );
 }
+
+#mentor8 .op8::before {
+  --br: var(--urgent-amber);
+}
+
 #mentor8 .op8 .tag8,
 #mentor8 .op8 b {
-  color: #ffcd84;
+  color: var(--urgent-amber);
 }
+
+/* Communication Template Card */
+#mentor8 .tool8 label {
+  margin-bottom: 6px;
+  font-size: 13.5px;
+  color: var(--txt-sub);
+}
+
+#mentor8 #copied8 {
+  margin-top: 8px;
+  color: var(--clear);
+}
+
+/* Sidebar Avatar & Expansion Gate */
+#mentor8 .sideAvatar8 {
+  position: relative;
+  height: 210px;
+  margin: -24px -26px 18px;
+  border-bottom: 1px solid var(--line-soft);
+  border-radius: var(--r-md) var(--r-md) 0 0;
+  background:
+    radial-gradient(
+      circle at 50% 42%,
+      rgba(32, 102, 168, 0.25),
+      var(--bg-deep) 74%
+    );
+  overflow: hidden;
+}
+
+#mentor8 .sideAvatar8 canvas,
+#mentor8 .profileAvatar8 canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#mentor8 .profileAvatar8 {
+  height: 280px;
+  margin: 12px 0 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--bg-deep);
+  overflow: hidden;
+}
+
+#mentor8 .readyHead8 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#mentor8 .readyHead8 b {
+  font: 700 13px/1 var(--font-mono);
+  color: var(--cyan-bright);
+  white-space: nowrap;
+}
+
+#mentor8 .readyMeter8 {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5px;
+  margin: 10px 0 14px;
+}
+
+#mentor8 .readyMeter8 i {
+  display: block;
+  height: 5px;
+  border-radius: 2px;
+  background: rgba(88, 198, 248, 0.16);
+}
+
+#mentor8 .readyMeter8 i.lit {
+  background: var(--clear);
+  box-shadow: 0 0 8px rgba(94, 242, 198, 0.45);
+}
+
+#mentor8 .gate8 {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 7px 0;
+  font-size: 13.5px;
+  color: var(--txt-sub);
+}
+
+#mentor8 .gate8 b {
+  font: 700 13px/1.3 var(--font-mono);
+  color: var(--txt-mut);
+  flex: none;
+}
+
+#mentor8 .gate8 b.yes8 {
+  color: var(--clear);
+}
+
+/* Forms & 7-Day Metrics */
+#mentor8 .fields8 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+#mentor8 label {
+  display: block;
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--txt);
+}
+
+#mentor8 label small {
+  display: inline;
+  font-weight: 400;
+  color: var(--txt-mut);
+}
+
+#mentor8 .group8 {
+  margin: 16px 0;
+  padding: 14px 16px 4px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-sm);
+  background: rgba(5, 14, 30, 0.62);
+}
+
+#mentor8 .groupTitle8 {
+  margin-bottom: 12px;
+  font: 700 12px/1.2 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+#mentor8 .e8 {
+  margin: 8px 0 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--urgent);
+}
+
 #mentor8 .tick8 {
   display: flex;
-  gap: 12px;
-  align-items: center;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 500;
+  color: var(--txt-sub);
 }
+
 #mentor8 .tick8 input {
-  width: 18px;
-  min-height: 18px;
-  min-width: 18px;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  flex: none;
+  accent-color: var(--cyan);
 }
+
+/* 2-Week Comparison Card (v -> w) */
+#mentor8 .compare8 {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+#mentor8 .compareRow8 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 9px 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-sm);
+  background: rgba(5, 14, 30, 0.72);
+  font-size: 13.5px;
+}
+
+#mentor8 .compareRow8 b {
+  font: 700 13px/1.2 var(--font-mono);
+  color: var(--cyan-bright);
+  text-align: right;
+}
+
+#mentor8 .compareRow8 b.ok {
+  color: var(--clear);
+}
+
+#mentor8 .compareRow8 b.bad {
+  color: var(--urgent);
+}
+
+#mentor8 .period8 {
+  padding: 12px 0;
+  border-top: 1px solid var(--line-soft);
+  font-size: 13.5px;
+}
+
+#mentor8 .period8 b {
+  font: 700 13px/1.3 var(--font-mono);
+  color: var(--cyan-bright);
+}
+
+#mentor8 .period8 p {
+  margin: 4px 0 0;
+  font-size: 13px;
+}
+
+/* Decision Log Vertical Timeline */
+#mentor8 .timeline8 {
+  position: relative;
+  margin-top: 20px;
+  padding-left: 22px;
+  border-left: 2px solid var(--line);
+}
+
+#mentor8 .entry8 {
+  position: relative;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-sm);
+  background: rgba(5, 14, 30, 0.74);
+}
+
+#mentor8 .entry8::before {
+  content: "";
+  position: absolute;
+  left: -29px;
+  top: 20px;
+  width: 10px;
+  height: 10px;
+  transform: rotate(45deg);
+  background: var(--cyan);
+  border: 2px solid var(--bg-void);
+}
+
+#mentor8 .entryHead8 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+#mentor8 .badge8 {
+  padding: 2px 7px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  font: 700 11px/1.3 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cyan-bright);
+  background: var(--cyan-dim);
+}
+
+#mentor8 .badge8.warn {
+  color: var(--urgent-amber);
+  border-color: var(--amber-line);
+  background: var(--amber-bg);
+}
+
+#mentor8 .badge8.clear {
+  color: var(--clear);
+  border-color: var(--clear-line);
+  background: var(--clear-bg);
+}
+
+#mentor8 .entry8 h3 {
+  margin: 4px 0 6px;
+  font-size: 16.5px;
+}
+
+#mentor8 .entry8 p {
+  margin: 4px 0;
+  font-size: 14px;
+}
+
+#mentor8 .next8 {
+  margin-top: 8px !important;
+  color: var(--clear) !important;
+  font-size: 13.5px !important;
+  font-weight: 600;
+}
+
+#mentor8 hr {
+  border: 0;
+  border-top: 1px solid var(--line-soft);
+  margin: 16px 0;
+}
+
+#mentor8 details {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-soft);
+}
+
 #mentor8 summary {
   cursor: pointer;
-  color: var(--teal);
+  color: var(--cyan-bright);
+  font-weight: 600;
+  font-size: 14px;
 }
-#mentor8 details form {
-  margin-top: 15px;
-}
-#mentor8 aside button {
-  margin: 5px 4px 0 0;
-}
-#mentor8 form > small {
-  display: block;
-  margin-bottom: 16px;
-}
-@media (max-width: 790px) {
+
+@media (max-width: 860px) {
   #mentor8 .cols8,
   #mentor8 .fields8 {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
+    grid-template-columns: 1fr;
   }
+
   #mentor8 .panel8 {
-    padding: 20px;
+    padding: 20px 18px;
   }
-  #mentor8 .main8 {
-    padding-top: 18px;
+
+  #mentor8 .sideAvatar8 {
+    margin: -20px -18px 16px;
   }
-  #mentor8 .rad8 {
-    width: 78px;
-    top: 10px;
-    right: 0;
-  }
-  #mentor8 .intro8 {
-    padding: 12px 0;
-  }
-  #mentor8 .intro8 h1 {
-    padding-right: 65px;
-  }
-  #mentor8 nav {
-    gap: 2px;
-    flex-wrap: wrap;
-  }
-  #mentor8 nav button {
-    padding: 7px;
-    font-size: 13px;
-  }
-  #mentor8 .segments8 {
-    gap: 6px;
-  }
-  #mentor8 .segments8 button {
-    font-size: 13px;
-    padding: 8px 6px;
-  }
-  #mentor8 .head8 h1 {
-    font-size: 27px;
-  }
-  #mentor8 .brand8 {
-    font-size: 18px;
-  }
-  #mentor8 p {
-    font-size: 15px;
-  }
-  #mentor8 form > button {
-    margin-bottom: 6px;
+
+  #mentor8 .scopePill8 {
+    display: none;
   }
 }
 
-#qh #mentor8 header {
-  max-width: none;
-  width: 100%;
-  padding: 0;
-  margin: 0;
-  display: block;
-  position: static;
-}
-#qh #mentor8 footer {
-  padding: 16px 0;
-  width: 100%;
-  margin: 0;
-  max-width: none;
-  display: block;
-}
-#qh #mentor8 .brand8 svg {
-  width: 32px;
-  height: 40px;
-}
-#qh #mentor8 .rad8 {
-  height: auto;
-  width: 142px;
-}
-#qh #mentor8 .steps8 span {
-  white-space: nowrap;
-  flex: 0 0 20px;
-}
-#qh #mentor8 .steps8 li div {
-  min-width: 0;
-}
-#qh #mentor8 .suggest8 {
-  margin: 20px 0;
-  padding: 18px;
-  border: 1px solid #366270;
-  background: #0b2535;
-  border-radius: 12px;
-}
-#qh #mentor8 .suggest8 p:last-child {
-  margin-bottom: 0;
-}
-@media (max-width: 790px) {
-  #qh #mentor8 .rad8 {
-    width: 64px;
+@media (max-width: 600px) {
+  #mentor8 .id9 {
+    gap: 12px;
+    padding: 12px;
   }
-  #qh #mentor8 .brand8 svg {
-    width: 24px;
-    height: 30px;
+
+  #mentor8 .portrait9 {
+    width: 96px;
+    height: 126px;
+  }
+
+  #mentor8 .segments8 {
+    grid-template-columns: 1fr;
+  }
+
+  #mentor8 nav.mentorNav8 button {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+
+  #mentor8 .actions8 button {
+    flex: 1 1 140px;
   }
 }

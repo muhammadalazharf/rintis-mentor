@@ -1,0 +1,160 @@
+:root {
+  color-scheme: dark;
+  --bg-void: #030813;
+  --bg-deep: #061022;
+  --bg-win: rgba(9, 22, 44, 0.86);
+  --bg-win-alt: rgba(13, 31, 59, 0.78);
+  --bg-input: #050e1f;
+  --bg-elev: #0d203d;
+
+  --cyan: #5ce1ff;
+  --cyan-bright: #9beeff;
+  --cyan-dim: rgba(92, 225, 255, 0.14);
+  --line: rgba(88, 198, 248, 0.26);
+  --line-soft: rgba(88, 198, 248, 0.15);
+  --line-strong: rgba(102, 224, 255, 0.6);
+
+  --urgent: #ff647c;
+  --urgent-amber: #ffb454;
+  --urgent-bg: rgba(58, 18, 32, 0.82);
+  --urgent-line: rgba(255, 100, 124, 0.56);
+
+  --amber-bg: rgba(52, 34, 14, 0.76);
+  --amber-line: rgba(255, 180, 84, 0.55);
+
+  --clear: #5ef2c6;
+  --clear-bg: rgba(11, 48, 52, 0.76);
+  --clear-line: rgba(94, 242, 198, 0.5);
+  --gold: #ffd479;
+
+  --txt: #eef7ff;
+  --txt-sub: #b5cae3;
+  --txt-mut: #8aa5c4;
+
+  --font-sans: "Plus Jakarta Sans", "Inter", "SF Pro Display", "Segoe UI",
+    system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", "SF Mono", "Consolas",
+    ui-monospace, monospace;
+
+  --r-sm: 3px;
+  --r-md: 6px;
+  --r-lg: 10px;
+  --chamfer: polygon(
+    0 0,
+    calc(100% - 10px) 0,
+    100% 10px,
+    100% 100%,
+    10px 100%,
+    0 calc(100% - 10px)
+  );
+  --chamfer-sm: polygon(
+    0 0,
+    calc(100% - 8px) 0,
+    100% 8px,
+    100% 100%,
+    8px 100%,
+    0 calc(100% - 8px)
+  );
+  --shadow-win: 0 20px 56px rgba(1, 6, 18, 0.58),
+    inset 0 1px 0 rgba(155, 238, 255, 0.14);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg-void);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      960px 520px at 78% -6%,
+      rgba(26, 98, 168, 0.28),
+      transparent 62%
+    ),
+    radial-gradient(
+      760px 440px at 14% 22%,
+      rgba(16, 66, 122, 0.22),
+      transparent 64%
+    ),
+    radial-gradient(
+      ellipse at 50% 100%,
+      rgba(4, 16, 36, 0.9),
+      transparent 60%
+    ),
+    var(--bg-void);
+  color: var(--txt);
+  font: 15px/1.55 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  max-width: 100%;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: var(--cyan-bright);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1:focus,
+h2:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.tabular,
+output,
+input[inputmode="numeric"] {
+  font-variant-numeric: tabular-nums;
+}
+
+section,
+aside,
+article,
+div,
+label,
+button {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

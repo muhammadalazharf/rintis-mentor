@@ -5,6 +5,7 @@ function backReport5() {
   stop4();
   cancelAnimationFrame(queue4);
   Worlds.clear();
+  starting4 = false;
   area.hidden = true;
   area.innerHTML = "";
   enter.hidden = false;
@@ -28,13 +29,12 @@ function newPlayer4() {
     applied4 = false;
   }
   area.innerHTML =
-    '<header><div class="mark4">' +
-    art +
-    '<span>RINTIS<small>MENTOR USAHA</small></span></div><span class="mono4">03 / 04 · AVATAR 3D</span></header><div class="wrap4"><nav>' +
+    sysTop(2) +
+    '<div class="wrap4"><nav class="studioTabs4">' +
     tabs4
       .map(
         (v, i) =>
-          '<button data-step4="' +
+          '<button type="button" data-step4="' +
           i +
           '"><em>0' +
           (i + 1) +
@@ -44,11 +44,9 @@ function newPlayer4() {
       )
       .join("") +
     '</nav><div class="shell4">' +
-    side6() +
-    '<section class="show4"><canvas id="studio3" aria-label="Avatar 3D yang dapat diputar"></canvas><div class="viewer4"><button data-zoom4="face">Wajah</button><button data-zoom4="body">Tubuh</button></div><div class="spin4"><button data-do4="left" aria-label="Putar kiri">↶</button><button data-do4="zoomOut" aria-label="Perkecil">−</button><span>Putar 360°</span><button data-do4="zoomIn" aria-label="Perbesar">+</button><button data-do4="right" aria-label="Putar kanan">↷</button></div></section><section class="controls4"><div class="head4"><h1 id="title4"></h1><div id="step4" class="mono4"></div></div><div id="form4"></div><div id="err4" role="alert"></div><div class="foot4"><button id="prev4" data-do4="prev"></button><button id="forward4" class="main4" data-do4="next"></button></div></section></div><div class="small4">Setelah identitas disimpan, mentor akan membantumu menentukan usaha. Perlengkapan bisa diganti nanti.</div></div>';
+    '<section class="show4 sysWin"><canvas id="studio3" aria-label="Avatar 3D yang dapat diputar"></canvas><div class="viewer4"><button type="button" data-zoom4="face">Wajah</button><button type="button" data-zoom4="body">Tubuh</button></div><div class="spin4"><button type="button" data-do4="left" aria-label="Putar kiri">↶</button><button type="button" data-do4="zoomOut" aria-label="Perkecil">−</button><span>Putar 360°</span><button type="button" data-do4="zoomIn" aria-label="Perbesar">+</button><button type="button" data-do4="right" aria-label="Putar kanan">↷</button></div></section><section class="controls4 sysWin"><div class="head4"><h1 id="title4"></h1><div id="step4" class="mono4"></div></div><div id="form4"></div><div id="err4" role="alert"></div><div class="foot4"><button type="button" id="prev4" data-do4="prev"></button><button type="button" id="forward4" class="main4" data-do4="next"></button></div></section></div><div class="small4">Setelah identitas disimpan, mentor akan membantumu menentukan usaha. Perlengkapan bisa diganti nanti.</div></div>';
   visit4(0);
   remember9();
-  thumbs6();
 }
 function exit4() {
   stop4();

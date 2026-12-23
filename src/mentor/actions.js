@@ -16,25 +16,42 @@ function paint8() {
             : screen === "today"
               ? today8(d)
               : report8(d, screen);
+  const navHtml = active9(d)
+    ? '<header class="sysTop"><div class="sysTopIn"><div class="sysBrand">' +
+      art +
+      '<span>RINTIS<small>MENTOR USAHA</small></span></div>' +
+      '<span class="scopePill8" title="' +
+      esc(d.p.thing + " · " + d.p.who) +
+      '">' +
+      esc(short8(d.p.thing + " · " + d.p.who, 34)) +
+      '</span><div class="sysTopRight"><nav class="mentorNav8" aria-label="Menu mentor">' +
+      [
+        ["today", "Arahan"],
+        ["weeks", "Angka usaha"],
+        ["history", "Jurnal"],
+      ]
+        .map(([k, l]) => b8(k, l, k === screen ? "active8" : ""))
+        .join("") +
+      b8(
+        "profile",
+        pid ? esc(playerName()) : "Profil & avatar",
+        screen === "profile" ? "active8" : "",
+      ) +
+      "</nav></div></div></header>"
+    : sysTop(
+        3,
+        '<nav class="mentorNav8" aria-label="Profil">' +
+          b8(
+            "profile",
+            pid ? esc(playerName()) : "Profil & avatar",
+            screen === "profile" ? "active8" : "",
+          ) +
+          "</nav>",
+      );
   h.innerHTML =
-    '<div id="mentor8"><header><div class="wrap8"><div class="brand8">' +
-    art +
-    " RINTIS <small>MENTOR USAHA</small></div><nav>" +
-    (active9(d)
-      ? [
-          ["today", "Arahan"],
-          ["weeks", "Angka usaha"],
-          ["history", "Jurnal"],
-        ]
-          .map(([k, l]) => b8(k, l, k === screen ? "active8" : ""))
-          .join("")
-      : "") +
-    b8(
-      "profile",
-      pid ? esc(playerName()) : "Profil & avatar",
-      screen === "profile" ? "active8" : "",
-    ) +
-    '</nav></div></header><div class="wrap8 main8">' +
+    '<div id="mentor8">' +
+    navHtml +
+    '<div class="wrap8 main8">' +
     (transient9 ? '<div class="flash8">' + message9 + "</div>" : "") +
     (flash8 || notice
       ? '<div class="flash8" role="status">' + esc(notice || flash8) + "</div>"
@@ -73,6 +90,7 @@ function navigate8(next, msg = "") {
   flash8 = msg;
   screen8 = next;
   paint8();
+  h.querySelector("h1")?.focus({ preventScroll: true });
   window.scrollTo(0, 0);
 }
 function log8(d, title, obs, outcome = "", follow = true) {
@@ -177,16 +195,29 @@ h.addEventListener("click", (e) => {
     return;
   }
   if (k === "copy") {
-    let ta = $("temp8");
-    ta.focus();
-    ta.select();
-    try {
-      let ok = document.execCommand("copy");
-      $("copied8").textContent = ok
-        ? "Teks disalin. Sesuaikan sebelum digunakan."
-        : "Tekan Ctrl+C untuk menyalin.";
-    } catch {
-      $("copied8").textContent = "Tekan Ctrl+C untuk menyalin.";
+    let ta = $("temp8"),
+      status = $("copied8"),
+      fallbackCopy = () => {
+        ta.focus();
+        ta.select();
+        try {
+          let ok = document.execCommand("copy");
+          status.textContent = ok
+            ? "Teks disalin. Sesuaikan sebelum digunakan."
+            : "Tekan Ctrl+C untuk menyalin.";
+        } catch {
+          status.textContent = "Tekan Ctrl+C untuk menyalin.";
+        }
+      };
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard
+        .writeText(ta.value)
+        .then(() => {
+          status.textContent = "Teks disalin. Sesuaikan sebelum digunakan.";
+        })
+        .catch(fallbackCopy);
+    } else {
+      fallbackCopy();
     }
     return;
   }
@@ -198,17 +229,41 @@ h.addEventListener("input", (e) => {
   let el = e.target;
   if (!el.closest("#mentor8")) return;
   if (el.dataset.num) {
-    let v = el.value.replace(/\./g, "");
-    if (/^\d+$/.test(v)) el.value = Number(v).toLocaleString("id-ID");
+    let raw = el.value.replace(/\./g, ""),
+      pos = el.selectionStart ?? el.value.length,
+      digitsBefore = el.value.slice(0, pos).replace(/\D/g, "").length;
+    if (/^\d+$/.test(raw)) {
+      let formatted = Number(raw).toLocaleString("id-ID");
+      el.value = formatted;
+      if (document.activeElement === el && el.setSelectionRange) {
+        let seen = 0,
+          nextPos = 0;
+        while (nextPos < formatted.length && seen < digitsBefore) {
+          if (/\d/.test(formatted[nextPos])) seen++;
+          nextPos++;
+        }
+        el.setSelectionRange(nextPos, nextPos);
+      }
+    }
   }
   if (el.form?.id === "week8") {
     let f = el.form.elements,
-      p = f.price.value,
-      c = f.cost.value;
-    if (p && c)
+      pv = f.price.value.replaceAll(".", "").trim(),
+      cv = f.cost.value.replaceAll(".", "").trim();
+    if (
+      /^\d+$/.test(pv) &&
+      /^\d+$/.test(cv) &&
+      Number.isSafeInteger(+pv) &&
+      Number.isSafeInteger(+cv)
+    ) {
       $("margin8").textContent =
-        money(+p.replaceAll(".", "") - +c.replaceAll(".", "")) +
-        " kontribusi per pesanan sebelum biaya tetap.";
+        money(+pv - +cv) + " kontribusi per pesanan sebelum biaya tetap.";
+    } else {
+      $("margin8").textContent =
+        pv || cv
+          ? "Isi harga dan biaya dalam angka bulat untuk melihat kontribusi."
+          : "Isi harga dan biaya untuk memeriksa kontribusi per pesanan.";
+    }
   }
 });
 function smaller8(kind, obs, t, p) {

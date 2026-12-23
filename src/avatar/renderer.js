@@ -1612,11 +1612,11 @@ function initWorlds5() {
       if (creator) {
         let cy = closeUp ? 2.175 * ht : 1.33 * ht;
         hero3.root.rotation.y = -0.34;
-        island.visible = false;
+        island.visible = !closeUp;
         scene.children
           .filter((m) => m.isSprite)
-          .forEach((m) => (m.visible = false));
-        scene.background = new T.Color(0x111722);
+          .forEach((m) => (m.visible = !closeUp));
+        scene.background = new T.Color(0x061022);
         cam.position.set(
           0,
           cy + (closeUp ? 0.045 : 0.24),
@@ -1624,8 +1624,8 @@ function initWorlds5() {
         );
         cam.lookAt(0, cy, 0);
         if (closeUp) {
-          glow(scene, 0x5a7187, 0, cy, -1.12, 3.7, 0.72);
-          glow(scene, 0xac8558, -0.68, cy - 0.18, -1.44, 3.5, 0.23);
+          glow(scene, 0x246ca8, 0, cy, -1.12, 3.7, 0.68);
+          glow(scene, 0x46b8e8, -0.68, cy - 0.18, -1.44, 3.5, 0.22);
         }
       }
     }
@@ -1710,7 +1710,7 @@ function initWorlds5() {
       r = new T.Vector3(),
       base = new T.Color(),
       lamp = V(-0.4, 0.8, 1).normalize();
-    ctx.fillStyle = "#0b1d3d";
+    ctx.fillStyle = "#061022";
     ctx.fillRect(0, 0, w, h);
     v.scene.updateMatrixWorld();
     v.cam.updateMatrixWorld();

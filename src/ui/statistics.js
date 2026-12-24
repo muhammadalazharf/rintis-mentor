@@ -61,8 +61,8 @@ function snapshot(name) {
 function polygon(v, names, prev, cap) {
   return radar6(
     [
-      { name: "Sekarang", color: "#5ce1ff", v },
-      { name: "Pembanding", color: "#ffb454", v: prev },
+      { name: "Sekarang", color: "#38a3f1", v },
+      { name: "Pembanding", color: "#62d256", v: prev },
     ],
     names,
     cap,

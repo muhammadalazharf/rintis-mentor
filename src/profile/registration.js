@@ -261,7 +261,7 @@ function resume9() {
   try {
     let old = JSON.parse(sessionStorage.getItem(draftKey5() + ":avatar"));
     if (!old?.look || ![0, 1, 2, 3].includes(old.step)) return;
-    let base = fresh4();
+    let base = fresh4(old.look?.gender === 1 ? 1 : 0);
     if (Object.keys(base).some((k) => !Number.isFinite(old.look[k]))) return;
     for (let k of Object.keys(base)) base[k] = old.look[k];
     draft4 = base;

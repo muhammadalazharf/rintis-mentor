@@ -24,7 +24,7 @@ function newPlayer4() {
   area.hidden = false;
   if (!draft4) {
     selected6 = 0;
-    draft4 = fresh4();
+    draft4 = fresh4(1);
     name4 = "";
     applied4 = false;
   }
@@ -232,7 +232,14 @@ area.addEventListener("click", (e) => {
     if (pick === "detail" && zoom4 !== "face") changeView4("face");
     for (let b of area.querySelectorAll('[data-pick4="' + pick + '"]'))
       b.setAttribute("aria-pressed", String(b === btn));
-    $("value4" + pick).textContent = pick4[pick][+index];
+    const g = draft4.gender === 1 ? 1 : 0,
+      names =
+        pick === "cut"
+          ? cutNames4(g)
+          : pick === "lipTint"
+            ? lipNames4(g)
+            : pick4[pick];
+    $("value4" + pick).textContent = names[+index];
     return paint4();
   }
   if (pane !== undefined) {
@@ -243,9 +250,31 @@ area.addEventListener("click", (e) => {
     if (zoom4 !== "face") changeView4("face");
     return;
   }
+  if (btn.dataset.gender4 !== undefined && step4 === 0) {
+    const g = +btn.dataset.gender4;
+    if (draft4.gender === g) return;
+    selected6 = 0;
+    let d = { ...fresh4(g), ...facesFor4(g)[0] };
+    for (let k of [
+      "body",
+      "height",
+      "shoulders",
+      "stance",
+      "gear",
+      "weap",
+      "aura",
+    ])
+      d[k] = draft4[k];
+    draft4 = d;
+    applied4 = false;
+    form4();
+    changeView4("face");
+    return;
+  }
   if (btn.dataset.preset6 !== undefined && step4 === 0) {
+    const g = draft4.gender === 1 ? 1 : 0;
     selected6 = +btn.dataset.preset6;
-    let d = { ...fresh4(), ...faces6[selected6] };
+    let d = { ...fresh4(g), ...facesFor4(g)[selected6] };
     for (let k of [
       "body",
       "height",
@@ -282,7 +311,7 @@ area.addEventListener("click", (e) => {
   if (cmd === "left" || cmd === "right")
     return Worlds.rotate(cmd === "left" ? -0.53 : 0.53);
   if (cmd === "reset") {
-    let orig = fresh4();
+    let orig = fresh4(draft4.gender === 1 ? 1 : 0);
     for (let b of area.querySelectorAll("[data-dim4],[data-pick4]")) {
       let k = b.dataset.dim4 || b.dataset.pick4;
       draft4[k] = orig[k];

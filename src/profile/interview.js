@@ -222,9 +222,10 @@ function confirm6() {
 }
 
 function radar6(series, names, cap, id) {
-  const cx = 256,
-    cy = 196,
-    rad = 122;
+  const cx = 294,
+    cy = 190,
+    rad = 128,
+    steps = cap === 100 || cap % 4 === 0 ? 4 : 5;
   const point = (i, r) => [
     cx + Math.sin((i * Math.PI) / 4) * r,
     cy - Math.cos((i * Math.PI) / 4) * r,
@@ -232,9 +233,22 @@ function radar6(series, names, cap, id) {
   const vertices = (v) =>
     v.map((n, i) => point(i, (rad * n) / cap).join(",")).join(" ");
   let svg =
-    '<svg viewBox="0 0 512 392" class="spider6" role="img" aria-label="Grafik radar delapan atribut. Angka tersedia di tabel.">';
+    '<svg viewBox="0 0 520 380" class="spider6" role="img" aria-label="Grafik radar delapan atribut. Angka tersedia di tabel.">';
+  for (let i = 1; i <= steps; i++) {
+    let r = (rad * i) / steps;
+    svg +=
+      '<circle cx="' +
+      cx +
+      '" cy="' +
+      cy +
+      '" r="' +
+      r +
+      '" fill="none" stroke="' +
+      (i === steps ? "rgba(195,218,244,0.46)" : "rgba(195,218,244,0.34)") +
+      '" stroke-width="1.25"/>';
+  }
   for (let i = 0; i < 8; i++) {
-    let [x, y] = point(i, rad);
+    let [x, y] = point(i, rad + 10);
     svg +=
       '<path d="M' +
       cx +
@@ -244,39 +258,37 @@ function radar6(series, names, cap, id) {
       x +
       " " +
       y +
-      '" stroke="rgba(92,225,255,0.2)" stroke-width="1"/>';
+      '" stroke="rgba(195,218,244,0.26)" stroke-width="1.15"/>';
   }
-  for (let i = 1; i <= 5; i++) {
-    let r = (rad * i) / 5;
+  for (let i = 0; i <= steps; i++) {
+    let y = cy - (rad * i) / steps,
+      val = Math.round((cap * i) / steps);
     svg +=
-      '<polygon points="' +
-      vertices(Array(8).fill((cap * i) / 5)) +
-      '" stroke="' +
-      (i === 5 ? "rgba(92,225,255,0.48)" : "rgba(92,225,255,0.18)") +
-      '" fill="' +
-      (i === 5 ? "rgba(18,58,102,0.16)" : "none") +
-      '" stroke-width="1.2"/><text x="' +
-      (cx + 6) +
-      '" y="' +
-      (cy + 4 - r) +
-      '" font-size="11" fill="#8aa5c4" font-family="monospace">' +
-      (i * cap) / 5 +
+      '<line x1="41" y1="' +
+      y +
+      '" x2="47" y2="' +
+      y +
+      '" stroke="rgba(195,218,244,0.55)" stroke-width="1.4"/><text x="37" y="' +
+      (y + 5) +
+      '" text-anchor="end" font-size="14" font-weight="600" fill="#c7dcf2" font-family="var(--font-mono), monospace">' +
+      val +
       "</text>";
   }
   names.forEach((n, i) => {
-    let [x, y] = point(i, rad + 26);
+    let [x, y] = point(i, rad + 20);
     let anchor =
       i === 0 || i === 4 ? "middle" : i > 0 && i < 4 ? "start" : "end";
-    if (i === 0) y -= 4;
-    if (i === 4) y += 8;
+    if (i === 0) y -= 5;
+    else if (i === 4) y += 11;
+    else y += 5;
     svg +=
       '<text x="' +
       x +
       '" y="' +
-      (y + 4) +
+      y +
       '" text-anchor="' +
       anchor +
-      '" fill="#dceeff" font-size="14" font-weight="600">' +
+      '" fill="#edf6ff" font-size="15" font-weight="700">' +
       n +
       "</text>";
   });
@@ -284,14 +296,15 @@ function radar6(series, names, cap, id) {
     .slice()
     .reverse()
     .forEach(({ color, name, v }, ix) => {
+      let rDot = Math.max(4.6, 7.0 - ix * 1.1);
       svg +=
         '<g><polygon points="' +
         vertices(v) +
         '" fill="' +
         color +
-        '" fill-opacity=".14" stroke="' +
+        '" fill-opacity="0.13" stroke="' +
         color +
-        '" stroke-width="2.4" stroke-linejoin="round"/>' +
+        '" stroke-width="2.8" stroke-linejoin="round"/>' +
         v
           .map((n, i) => {
             let [x, y] = point(i, (n * rad) / cap);
@@ -301,10 +314,10 @@ function radar6(series, names, cap, id) {
               '" cy="' +
               y +
               '" r="' +
-              (3.8 + ix * 1.1) +
+              rDot +
               '" fill="' +
               color +
-              '" stroke="#061022" stroke-width="1.5"><title>' +
+              '" stroke="#061122" stroke-width="1.3"><title>' +
               names[i] +
               " · " +
               name +
@@ -317,13 +330,13 @@ function radar6(series, names, cap, id) {
         "</g>";
     });
   return (
-    '<div class="paper6">' +
+    '<div class="paper6"><div class="radarWrap6">' +
     svg +
     '</svg><div class="keys6">' +
     series
       .map((s) => '<span style="--c:' + s.color + '">' + s.name + "</span>")
       .join("") +
-    "</div></div>"
+    "</div></div></div>"
   );
 }
 function profileChart6(a) {
@@ -333,9 +346,9 @@ function profileChart6(a) {
   return (
     radar6(
       [
-        { name: "Pengalaman", color: "#5ce1ff", v },
-        { name: "Minat", color: "#ffb454", v: b },
-        { name: "Selisih positif", color: "#5ef2c6", v: c },
+        { name: "Pengalaman", color: "#38a3f1", v },
+        { name: "Minat", color: "#62d256", v: b },
+        { name: "Selisih positif", color: "#e8637a", v: c },
       ],
       labels5,
       100,

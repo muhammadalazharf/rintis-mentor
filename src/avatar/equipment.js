@@ -58,7 +58,8 @@ function usable4(k, n) {
   return i < 0 ? n === identity()?.[k] : owned(i);
 }
 function getLook() {
-  let x = { ...fresh4(), ...identity() };
+  let id = identity(),
+    x = { ...fresh4(id?.gender === 1 ? 1 : 0), ...id };
   for (let k of ["gear", "weap"]) {
     let n = data().look?.[k];
     if (Number.isInteger(n) && usable4(k, n)) x[k] = n;

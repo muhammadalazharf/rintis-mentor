@@ -18,21 +18,36 @@ const dims4 = {
   shoulders: "Lebar bahu",
   stance: "Kemiringan badan",
 };
-const fresh4 = () => ({
+const fresh4 = (g = 1) => ({
   ...lookBase(),
+  gender: g,
+  beard: 0,
   eyeTint: 0,
   lipTint: 0,
   weap: 1,
   detail: 0,
   ...Object.fromEntries(Object.keys(dims4).map((k) => [k, 50])),
-  ...faces6[0],
+  ...facesFor4(g)[0],
 });
+const cutNames4 = (g) =>
+  g === 1
+    ? ["Undercut", "Cepak", "Belah tengah", "Sisir samping", "Gondrong"]
+    : ["Poni", "Bob pendek", "Kuncir", "Samping", "Panjang"];
+const lipNames4 = (g) =>
+  g === 1
+    ? ["Natural", "Hangat", "Pucat", "Gelap"]
+    : ["Mawar", "Beri", "Nude", "Delima"];
+const lipPal4 = (g) =>
+  g === 1
+    ? ["8b564e", "9c6758", "7c534d", "613b36"]
+    : ["a54653", "923043", "a86964", "732137"];
 const pick4 = {
+  beard: ["Polos", "Tipis", "Kumis & janggut", "Penuh"],
   detail: ["Polos", "Bintik", "Gurat", "Rune"],
   body: ["Atletis", "Ramping", "Kekar"],
-  cut: ["Poni", "Cepak", "Kuncir", "Samping", "Panjang"],
+  cut: cutNames4(1),
   eyeTint: ["Ambra", "Laut", "Zaitun", "Ungu", "Baja"],
-  lipTint: ["Mawar", "Beri", "Nude", "Delima"],
+  lipTint: lipNames4(1),
   face: [
     "Gading",
     "Madu muda",
@@ -59,7 +74,7 @@ const pick4 = {
 };
 const palette4 = {
   eyeTint: ["784833", "327681", "648057", "70639c", "435376"],
-  lipTint: ["a54653", "923043", "a86964", "732137"],
+  lipTint: lipPal4(1),
   face: [
     "ffd8ba",
     "efbc98",
@@ -111,8 +126,14 @@ function changeView4(k) {
   paint4();
 }
 function choices4(key, label) {
-  const list = pick4[key],
-    pal = palette4[key],
+  const g = draft4?.gender === 1 ? 1 : 0,
+    list =
+      key === "cut"
+        ? cutNames4(g)
+        : key === "lipTint"
+          ? lipNames4(g)
+          : pick4[key],
+    pal = key === "lipTint" ? lipPal4(g) : palette4[key],
     sw = pal && key !== "gear";
   return (
     '<div class="block4"><div class="lab4">' +
@@ -120,7 +141,7 @@ function choices4(key, label) {
     '<span id="value4' +
     key +
     '">' +
-    list[draft4[key]] +
+    list[draft4[key] ?? 0] +
     '</span></div><div class="options4 ' +
     (sw ? "sw4 " : "") +
     key +
@@ -133,7 +154,7 @@ function choices4(key, label) {
           '" data-val4="' +
           i +
           '" aria-pressed="' +
-          (draft4[key] === i) +
+          ((draft4[key] ?? 0) === i) +
           '" aria-label="' +
           n +
           '" title="' +
@@ -169,7 +190,98 @@ function sliders4(keys) {
     )
     .join("");
 }
-const faces6 = [
+const facesMale6 = [
+  {
+    cut: 0,
+    shade: 1,
+    face: 2,
+    beard: 0,
+    jaw: 72,
+    chin: 64,
+    width: 58,
+    brow: 38,
+    browWidth: 72,
+    eyes: 44,
+    eyeTint: 0,
+    lipTint: 0,
+  },
+  {
+    cut: 2,
+    shade: 1,
+    face: 1,
+    beard: 0,
+    jaw: 56,
+    chin: 52,
+    width: 48,
+    length: 56,
+    brow: 42,
+    browWidth: 58,
+    eyes: 50,
+    eyeTint: 4,
+    lipTint: 0,
+  },
+  {
+    cut: 1,
+    shade: 2,
+    face: 4,
+    beard: 2,
+    jaw: 80,
+    chin: 72,
+    width: 66,
+    nose: 62,
+    brow: 30,
+    browWidth: 80,
+    eyes: 40,
+    eyeTint: 0,
+    lipTint: 1,
+  },
+  {
+    cut: 3,
+    shade: 1,
+    face: 3,
+    beard: 1,
+    jaw: 68,
+    chin: 60,
+    width: 55,
+    length: 54,
+    brow: 36,
+    browWidth: 68,
+    eyes: 46,
+    eyeTint: 2,
+    lipTint: 0,
+  },
+  {
+    cut: 0,
+    shade: 0,
+    face: 0,
+    beard: 0,
+    jaw: 64,
+    chin: 58,
+    width: 52,
+    brow: 34,
+    arch: 32,
+    browWidth: 65,
+    eyes: 48,
+    eyeTint: 1,
+    lipTint: 2,
+  },
+  {
+    cut: 4,
+    shade: 2,
+    face: 5,
+    beard: 3,
+    jaw: 76,
+    chin: 68,
+    width: 60,
+    nose: 58,
+    brow: 32,
+    browWidth: 78,
+    eyes: 42,
+    eyeTint: 0,
+    lipTint: 3,
+  },
+];
+const facesFemale6 = [
   {
     cut: 2,
     shade: 1,
@@ -181,6 +293,7 @@ const faces6 = [
     nose: 31,
     brow: 35,
     eyeTint: 0,
+    lipTint: 0,
   },
   {
     cut: 0,
@@ -205,19 +318,7 @@ const faces6 = [
     lip: 63,
     browWidth: 71,
     eyeTint: 0,
-  },
-  {
-    cut: 1,
-    shade: 1,
-    face: 3,
-    width: 66,
-    jaw: 80,
-    chin: 72,
-    eyes: 39,
-    brow: 22,
-    browWidth: 83,
-    lipTint: 2,
-    eyeTint: 2,
+    lipTint: 3,
   },
   {
     cut: 4,
@@ -240,16 +341,7 @@ const faces6 = [
     lip: 64,
     brow: 49,
     eyeTint: 0,
-  },
-  {
-    cut: 4,
-    shade: 2,
-    face: 2,
-    lipTint: 3,
-    eyeTint: 2,
-    length: 63,
-    eyes: 31,
-    arch: 65,
+    lipTint: 0,
   },
   {
     cut: 3,
@@ -261,25 +353,20 @@ const faces6 = [
     arch: 33,
     eyes: 72,
   },
-  {
-    cut: 1,
-    shade: 6,
-    face: 4,
-    width: 71,
-    jaw: 71,
-    nose: 43,
-    eyes: 39,
-    eyeTint: 4,
-    lipTint: 2,
-  },
 ];
+const facesFor4 = (g) => (g === 1 ? facesMale6 : facesFemale6);
+const faces6 = facesFemale6;
 const panels6 = ["Bentuk wajah", "Mata & alis", "Hidung & bibir", "Rambut"];
-let thumbCache6 = [],
+let thumbCache6 = {},
   selected6 = 0;
 function side6() {
+  const g = draft4?.gender === 1 ? 1 : 0,
+    list = facesFor4(g);
   return (
-    '<div class="side6"><b>Preset wajah</b><div class="tiles6">' +
-    faces6
+    '<div class="side6"><b>Preset wajah ' +
+    (g === 1 ? "pria" : "wanita") +
+    '</b><div class="tiles6">' +
+    list
       .map(
         (a, i) =>
           '<button type="button" aria-pressed="' +
@@ -287,6 +374,7 @@ function side6() {
           '" data-preset6="' +
           i +
           '" aria-label="Preset ' +
+          (g === 1 ? "pria " : "wanita ") +
           (i + 1) +
           '"><canvas data-portrait="' +
           i +
@@ -310,26 +398,30 @@ function side6() {
   );
 }
 async function thumbs6() {
+  const g = draft4?.gender === 1 ? 1 : 0,
+    list = facesFor4(g);
   for (let cv of area.querySelectorAll("[data-portrait]")) {
-    let i = +cv.dataset.portrait;
+    let i = +cv.dataset.portrait,
+      cacheKey = g + ":" + i;
     await new Promise((r) => requestAnimationFrame(r));
-    if (!cv.isConnected) return;
-    if (thumbCache6[i]) {
-      cv.width = thumbCache6[i].width;
-      cv.height = thumbCache6[i].height;
-      cv.getContext("2d").drawImage(thumbCache6[i], 0, 0);
+    if (!cv.isConnected || (draft4?.gender === 1 ? 1 : 0) !== g) return;
+    if (thumbCache6[cacheKey]) {
+      cv.width = thumbCache6[cacheKey].width;
+      cv.height = thumbCache6[cacheKey].height;
+      cv.getContext("2d").drawImage(thumbCache6[cacheKey], 0, 0);
       continue;
     }
     if (!viewer5) continue;
-    viewer5.preview(cv, { ...fresh4(), ...faces6[i] });
+    viewer5.preview(cv, { ...fresh4(g), ...list[i] });
     let copy = document.createElement("canvas");
     copy.width = cv.width;
     copy.height = cv.height;
     copy.getContext("2d").drawImage(cv, 0, 0);
-    thumbCache6[i] = copy;
+    thumbCache6[cacheKey] = copy;
   }
 }
 function control6() {
+  const g = draft4?.gender === 1 ? 1 : 0;
   const fields = [
     ["width", "length", "jaw", "chin"],
     ["eyes", "gap", "brow", "arch", "browWidth"],
@@ -344,10 +436,11 @@ function control6() {
     (pane4 === 1
       ? choices4("eyeTint", "Warna mata")
       : pane4 === 2
-        ? choices4("lipTint", "Warna bibir")
+        ? choices4("lipTint", g === 1 ? "Rona bibir" : "Warna bibir")
         : pane4 === 3
           ? choices4("cut", "Gaya rambut") + choices4("shade", "Warna rambut")
-          : choices4("face", "Warna kulit")) +
+          : choices4("face", "Warna kulit") +
+            (g === 1 ? choices4("beard", "Kumis & janggut") : "")) +
     '<button type="button" class="ghost4" data-do4="reset">↺ &nbsp; Atur ulang bagian ini</button></div>'
   );
 }
@@ -384,13 +477,20 @@ function aiPanel4() {
   return '<p>Gunakan satu foto wajahmu dari depan. Pilih cahaya merata dan lepaskan masker.</p><div class="choice4"><button type="button" data-do4="upload">↑ &nbsp; Pilih foto</button><button type="button" data-do4="camera">◎ &nbsp; Kamera</button></div><input hidden type="file" id="upload4" accept="image/jpeg,image/png,image/webp"><video id="cam4" muted playsinline hidden></video><div class="choice4" id="snaprow4" hidden><button type="button" data-do4="stopcam">Batal</button><button type="button" data-do4="snap">Ambil foto</button></div><div id="scan4" role="status">JPG, PNG, atau WebP hingga 10 MB.</div><div id="applyrow4" hidden class="choice4"><button type="button" data-do4="discard">Abaikan</button><button type="button" data-do4="applyPhoto" class="main4">Terapkan ke wajah</button></div><p class="note4">Foto diproses di perangkat ini dan tidak disimpan. AI memperkirakan proporsi wajah dari 68 titik. Pilih sendiri warna kulit, gaya rambut, dan bentuk tubuh. Hasilnya berupa karakter bergaya RPG.</p>';
 }
 function form4() {
+  const g = draft4?.gender === 1 ? 1 : 0;
   sync6();
   stop4();
   let el = $("form4");
   if (!el) return;
   el.innerHTML =
     step4 === 0
-      ? '<div class="choice4 modes4"><button type="button" data-do4="manual" aria-pressed="' +
+      ? '<div class="genderBlock4"><div class="lab4">Model karakter<span>' +
+        (g === 1 ? "Pria" : "Wanita") +
+        '</span></div><div class="choice4"><button type="button" data-gender4="1" aria-pressed="' +
+        (g === 1) +
+        '">Pria</button><button type="button" data-gender4="0" aria-pressed="' +
+        (g === 0) +
+        '">Wanita</button></div></div><div class="choice4 modes4"><button type="button" data-do4="manual" aria-pressed="' +
         !ai4 +
         '">' +
         ic("settings") +
@@ -420,11 +520,15 @@ function form4() {
             esc(name4) +
             '" placeholder="Nama karakter"><div class="review4">' +
             [
+              ["Model", g === 1 ? "Pria" : "Wanita"],
               ["Wajah", applied4 ? "AI + penyesuaian" : "Manual"],
               [
                 "Rambut",
-                pick4.cut[draft4.cut] + " · " + pick4.shade[draft4.shade],
+                cutNames4(g)[draft4.cut] + " · " + pick4.shade[draft4.shade],
               ],
+              ...(g === 1
+                ? [["Kumis & janggut", pick4.beard[draft4.beard || 0]]]
+                : []),
               [
                 "Postur & kulit",
                 pick4.body[draft4.body] + " · " + pick4.face[draft4.face],

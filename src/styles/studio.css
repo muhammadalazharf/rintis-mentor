@@ -160,6 +160,12 @@
   gap: 8px;
 }
 
+.genderBlock4 {
+  margin: 0 0 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
 #studio .modes4 {
   margin-bottom: 16px;
 }
@@ -188,7 +194,7 @@
 
 #studio .tiles6 {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
   margin-bottom: 12px;
 }

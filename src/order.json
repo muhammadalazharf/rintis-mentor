@@ -1,18 +1,10 @@
 {
   "styles": [
-    "styles/base.css",
-    "styles/validation.css",
-    "styles/panels.css",
-    "styles/radar.css",
-    "styles/equipment.css",
-    "styles/character.css",
+    "styles/tokens.css",
+    "styles/shell.css",
     "styles/interview.css",
-    "styles/interview-grid.css",
     "styles/studio.css",
-    "styles/mentor.css",
-    "styles/business.css",
-    "styles/dialog.css",
-    "styles/evidence.css"
+    "styles/mentor.css"
   ],
   "core": [
     "core/bayes.js",

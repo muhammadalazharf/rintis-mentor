@@ -226,3 +226,32 @@ const txt = [
   ["log", "Riwayat"],
   ["chart", "Statistik"],
 ];
+const sysPhases = ["Wawancara", "Profil awal", "Avatar 3D", "Pilih usaha"];
+const sysTag = (label, tone = "") =>
+  '<div class="sysTag' + (tone ? " " + tone : "") + '">' + esc(label) + "</div>";
+function sysTop(phaseIdx, extraHtml = "") {
+  return (
+    '<header class="sysTop"><div class="sysTopIn"><div class="sysBrand">' +
+    art +
+    "<span>RINTIS<small>MENTOR USAHA</small></span></div>" +
+    '<nav class="phase5" aria-label="Tahap awal">' +
+    sysPhases
+      .map(
+        (n, i) =>
+          '<span class="' +
+          (i < phaseIdx ? "done5" : i === phaseIdx ? "here5" : "") +
+          '"' +
+          (i === phaseIdx ? ' aria-current="step"' : "") +
+          "><i>" +
+          (i < phaseIdx ? "✓" : "0" + (i + 1)) +
+          '</i><b class="phaseLabel">' +
+          n +
+          "</b></span>",
+      )
+      .join("") +
+    "</nav>" +
+    (extraHtml ? '<div class="sysTopRight">' + extraHtml + "</div>" : "") +
+    "</div></header>"
+  );
+}
+

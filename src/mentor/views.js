@@ -96,7 +96,7 @@ function funnel8(d, t) {
 
 const tag8 = (t) => '<div class="tag8">' + esc(t) + "</div>",
   panel8 = (t, c = "") =>
-    '<section class="panel8 ' + c + '">' + t + "</section>";
+    '<section class="panel8 sysWin' + (c ? " " + c : "") + '">' + t + "</section>";
 function intake8() {
   return choose9();
 }
@@ -128,9 +128,20 @@ function ready8(d) {
     ["Ada kapasitas tersisa", fits],
     ["Tidak ada keluhan terbuka", !d.complaint],
   ];
+  let met = list.filter(([, b]) => b).length;
   return panel8(
-    tag8("TINJAUAN EKSPANSI") +
-      "<h3>" +
+    '<div class="readyHead8">' +
+      tag8("TINJAUAN EKSPANSI") +
+      "<b>" +
+      met +
+      " / " +
+      list.length +
+      " terpenuhi</b></div>" +
+      '<div class="readyMeter8" aria-hidden="true">' +
+      list
+        .map(([, b]) => '<i class="' + (b ? "lit" : "") + '"></i>')
+        .join("") +
+      "</div><h3>" +
       (stable && !d.complaint
         ? "Bisa meninjau uji kecil"
         : "Yang perlu diperiksa dulu") +
@@ -156,7 +167,7 @@ function headline8(d) {
   return (
     '<div class="head8">' +
     tag8(modes8[p.stage]) +
-    "<h1>" +
+    '<h1 tabindex="-1">' +
     esc(p.thing || "Dari masalah ke ide usaha") +
     "</h1><p>" +
     esc(p.who) +
@@ -189,23 +200,17 @@ function today8(d) {
   let last = d.log.at(-1),
     e = d.entry,
     sp = validRisk && specials7[r.type];
+  let tone =
+    !stop && ["service", "deliver", "process", "price"].includes(t.k)
+      ? " urgent8"
+      : !stop && t.k === "expand"
+        ? " clear8"
+        : "";
   let focus = panel8(
-    tag8("ARAHAN HARI INI   /   " + em) +
+    tag8("ARAHAN HARI INI · " + em) +
       "<h2>" +
       esc(stop ? stop.title : t.title) +
       "</h2>" +
-      actions8(
-        b8(
-          stop ? "unblock" : sample ? "weeks" : "report",
-          stop
-            ? "Laporkan perubahan"
-            : sample
-              ? "Catat angka usaha"
-              : "Laporkan hasil " + ic("arrow"),
-          "prime8",
-        ),
-        stop ? b8("block", "Ganti hambatan") : b8("block", "Saya terhambat"),
-      ) +
       why8(d, t) +
       "<p>" +
       esc(stop ? stop.why : t.why) +
@@ -232,14 +237,26 @@ function today8(d) {
           ? "Ceritakan apa yang berhasil dicoba dan hambatan yang tersisa."
           : t.proof,
       ) +
-      "</p></div>",
-    "focus8",
+      "</p></div>" +
+      actions8(
+        b8(
+          stop ? "unblock" : sample ? "weeks" : "report",
+          stop
+            ? "Laporkan perubahan"
+            : sample
+              ? "Catat angka usaha"
+              : "Laporkan hasil " + ic("arrow"),
+          "prime8",
+        ),
+        stop ? b8("block", "Ganti hambatan") : b8("block", "Saya terhambat"),
+      ),
+    "focus8" + tone,
   );
   let fit = panel8(
     tag8("ALAT KERJA") +
       "<h3>" +
       (stop ? "Catatan singkat" : "Draf untuk disesuaikan") +
-      '</h3><textarea id="temp8" rows="4">' +
+      '</h3><label for="temp8">Draf pesan atau catatan kerja</label><textarea id="temp8" rows="4">' +
       esc(
         stop
           ? "Hambatan saya …, langkah kecil yang dicoba …, hasilnya …"
@@ -248,10 +265,11 @@ function today8(d) {
       "</textarea>" +
       actions8(b8("copy", "Salin teks"), b8("keep", "Simpan ke jurnal")) +
       '<small id="copied8" aria-live="polite"></small>',
+    "tool8",
   );
   let mini = panel8(
     (pid
-      ? '<div class="qavatar" style="margin:-16px -12px 20px;height:210px;border-radius:12px"><canvas id="avpreview" aria-label="Avatar 3D pemilik usaha"></canvas></div>'
+      ? '<div class="sideAvatar8"><canvas id="avpreview" aria-label="Avatar 3D pemilik usaha"></canvas></div>'
       : "") +
       tag8("CATATAN USAHA") +
       "<h3>" +
@@ -274,12 +292,12 @@ function today8(d) {
         ? "<hr><small>Fokus pengembangan diri · " +
           esc(labels5[records5().focus]) +
           "</small>" +
-          b8("profile", "Profil & avatar", "flat8")
+          b8("profile", "Profil & avatar")
         : ""),
   );
   let risk = validRisk
     ? panel8(
-        tag8("PELUANG OPSIONAL   /   RISK QUEST") +
+        tag8("PELUANG OPSIONAL · UJI TERBATAS") +
           "<h3>" +
           (r.type ? "Satu slot untuk mitra baru" : "Bandingkan dua pilihan") +
           "</h3><p>" +
@@ -294,12 +312,10 @@ function today8(d) {
               ? "Waktu layanan pelanggan lama bisa terganggu. Batalkan bila kapasitas berubah."
               : "Waktu membuat variasi bisa terbuang. Hentikan jika izin dicabut.",
           ) +
-          "</p><b>" +
-          sp.gift +
-          " · +" +
-          sp.gain +
-          " XP</b>" +
-          actions8(b8("risk", "Lihat syarat"), b8("skip", "Lewati", "flat8")),
+          "</p><b>Relik opsional · " +
+          esc(sp.gift) +
+          "</b>" +
+          actions8(b8("risk", "Lihat syarat"), b8("skip", "Lewati")),
         "op8",
       )
     : "";
@@ -321,19 +337,53 @@ function today8(d) {
 function numbers8(d) {
   let a = pulse8(d),
     w = a.w,
+    v = a.v,
     last = w
       ? new Date(Date.parse(w.end) + 6048e5).toISOString().slice(0, 10)
       : day8();
-  let y = [
-    ["paid", "Pesanan dibayar"],
-    ["repeat", "Di antaranya pesanan ulang"],
-    ["done", "Pesanan selesai"],
-    ["late", "Di antaranya selesai terlambat"],
-    ["pending", "Belum selesai dan lewat tenggat"],
-    ["cap", "Kapasitas normal per minggu"],
-    ["price", "Harga rata-rata per pesanan (Rp)"],
-    ["cost", "Biaya variabel rata-rata per pesanan (Rp)"],
-  ];
+  let compareBox =
+    d.weeks.length >= 2 && v && w
+      ? (() => {
+          let delta = w.paid - v.paid,
+            contrib = w.price - w.cost;
+          return panel8(
+            tag8("PERBANDINGAN 2 PERIODE TERAKHIR") +
+              "<h3>" +
+              esc(v.end) +
+              " → " +
+              esc(w.end) +
+              '</h3><div class="compare8">' +
+              '<div class="compareRow8"><span>Δ Pesanan dibayar</span><b class="' +
+              (delta >= 0 ? "ok" : "bad") +
+              '">' +
+              (delta > 0 ? "+" : "") +
+              delta +
+              "</b></div>" +
+              '<div class="compareRow8"><span>Beban minggu lalu</span><b>' +
+              v.done +
+              " / " +
+              v.cap +
+              "</b></div>" +
+              '<div class="compareRow8"><span>Beban minggu ini</span><b class="' +
+              (w.done < w.cap ? "ok" : "bad") +
+              '">' +
+              w.done +
+              " / " +
+              w.cap +
+              "</b></div>" +
+              '<div class="compareRow8"><span>Kontribusi unit terbaru</span><b class="' +
+              (contrib > 0 ? "ok" : "bad") +
+              '">' +
+              esc(money(contrib)) +
+              "</b></div>" +
+              '<div class="compareRow8"><span>Jarak antar periode</span><b class="' +
+              (a.pair ? "ok" : "bad") +
+              '">' +
+              (a.pair ? "Berurutan (7 hari)" : "Jeda > 7 hari") +
+              "</b></div></div>",
+          );
+        })()
+      : "";
   if (!d.p.thing)
     return (
       headline8(d) +
@@ -351,6 +401,7 @@ function numbers8(d) {
     panel8(
       tag8("SATU PRODUK · SATU KELOMPOK") +
         '<h2>Angka usaha selama 7 hari</h2><p>Gunakan periode yang sudah selesai. Jika tidak punya catatan lengkap, kumpulkan dulu. Angka nol berarti benar-benar tidak ada.</p><form id="week8">' +
+        '<div class="group8"><div class="groupTitle8">Periode Laporan</div>' +
         input8(
           "end",
           "Hari terakhir periode",
@@ -358,14 +409,29 @@ function numbers8(d) {
           last <= day8() ? last : day8(),
           "date",
         ) +
-        "<small>Untuk memperbaiki periode terakhir, pilih tanggal akhir yang sama dan masukkan kembali semua angka.</small>" +
-        fields8(...y.map(([k, l]) => input8(k, l, "", undefined, "num"))) +
+        '<small style="margin:-6px 0 10px">Untuk memperbaiki periode terakhir, pilih tanggal akhir yang sama dan masukkan kembali semua angka.</small></div>' +
+        '<div class="group8"><div class="groupTitle8">Permintaan &amp; Pembelian Ulang</div>' +
+        fields8(
+          input8("paid", "Pesanan dibayar", "", undefined, "num"),
+          input8("repeat", "Di antaranya pesanan ulang", "", undefined, "num"),
+        ) +
+        '</div><div class="group8"><div class="groupTitle8">Penyelesaian, Kapasitas &amp; Ekonomi Unit</div>' +
+        fields8(
+          input8("done", "Pesanan selesai", "", undefined, "num"),
+          input8("late", "Di antaranya selesai terlambat", "", undefined, "num"),
+          input8("pending", "Belum selesai dan lewat tenggat", "", undefined, "num"),
+          input8("cap", "Kapasitas normal per minggu", "", undefined, "num"),
+          input8("price", "Harga rata-rata per pesanan (Rp)", "", undefined, "num"),
+          input8("cost", "Biaya variabel rata-rata per pesanan (Rp)", "", undefined, "num"),
+        ) +
+        "</div>" +
         '<div id="margin8" class="proof8">Isi harga dan biaya untuk memeriksa kontribusi per pesanan.</div>' +
         submit8("Tinjau bersama mentor") +
         "</form>",
     ) +
     "</div><aside>" +
     ready8(d) +
+    compareBox +
     panel8(
       tag8("RIWAYAT ANGKA") +
         (w
@@ -373,19 +439,19 @@ function numbers8(d) {
               .slice()
               .reverse()
               .map(
-                (v) =>
+                (item) =>
                   '<div class="period8"><b>' +
-                  v.end +
+                  item.end +
                   "</b><p>" +
-                  v.paid +
+                  item.paid +
                   " dibayar · " +
-                  v.repeat +
+                  item.repeat +
                   " ulang · " +
-                  v.done +
+                  item.done +
                   " selesai · " +
-                  v.late +
+                  item.late +
                   " terlambat</p><p>Kontribusi " +
-                  money(v.price - v.cost) +
+                  money(item.price - item.cost) +
                   " per pesanan</p></div>",
               )
               .join("")
@@ -393,6 +459,16 @@ function numbers8(d) {
     ) +
     "</aside></div>"
   );
+}
+function badge8(title) {
+  let t = String(title || "").toLowerCase();
+  if (/kondisi usaha/.test(t)) return ["Kondisi", ""];
+  if (/tinjauan mingguan|koreksi angka/.test(t)) return ["Metrik 7 hari", ""];
+  if (/hambatan|tinjau hambatan/.test(t)) return ["Hambatan", "warn"];
+  if (/draf kerja/.test(t)) return ["Draf", ""];
+  if (/uji lapangan|permintaan calon mitra|peluang/.test(t))
+    return ["Uji opsional", "warn"];
+  return ["Laporan", "clear"];
 }
 function history8(d) {
   return (
@@ -404,27 +480,35 @@ function history8(d) {
           b8("export", "Unduh jurnal (.md)"),
           b8("today", "Kembali ke arahan"),
         ) +
+        '<div class="timeline8">' +
         d.log
           .slice()
           .reverse()
-          .map(
-            (v) =>
-              '<article class="entry8"><small>' +
-              esc(dt8(v.at)) +
+          .map((item) => {
+            let [bLabel, bTone] = badge8(item.title);
+            return (
+              '<article class="entry8"><div class="entryHead8"><span class="badge8' +
+              (bTone ? " " + bTone : "") +
+              '">' +
+              bLabel +
+              "</span><small>" +
+              esc(dt8(item.at)) +
               " · " +
-              esc(v.scope) +
-              "</small><h3>" +
-              esc(v.title) +
+              esc(item.scope) +
+              "</small></div><h3>" +
+              esc(item.title) +
               "</h3><p>" +
-              esc(v.obs) +
+              esc(item.obs) +
               "</p>" +
-              (v.outcome ? "<b>" + esc(v.outcome) + "</b>" : "") +
-              (v.next
-                ? '<p class="next8">Arahan berikutnya · ' + esc(v.next) + "</p>"
+              (item.outcome ? "<b>" + esc(item.outcome) + "</b>" : "") +
+              (item.next
+                ? '<p class="next8">Arahan berikutnya → ' + esc(item.next) + "</p>"
                 : "") +
-              "</article>",
-          )
-          .join(""),
+              "</article>"
+            );
+          })
+          .join("") +
+        "</div>",
     )
   );
 }
@@ -526,14 +610,16 @@ function report8(d, kind) {
             ? "PELUANG OPSIONAL"
             : "LAPORAN LAPANGAN",
       ) +
-        "<h1>" +
+        '<h1 tabindex="-1">' +
         esc(title) +
         '</h1><form id="' +
         kind +
         '8">' +
         f +
-        submit8(block ? "Cari langkah yang lebih kecil" : "Simpan dan tinjau") +
-        b8("today", "Kembali", "flat8") +
+        actions8(
+          submit8(block ? "Cari langkah yang lebih kecil" : "Simpan dan tinjau"),
+          b8("today", "Kembali"),
+        ) +
         "</form>",
     ) +
     "</div>"
@@ -544,22 +630,25 @@ function profile8(d) {
     '<div class="one8">' +
     panel8(
       tag8(transient9 ? "IDENTITAS SEMENTARA" : "IDENTITAS TERSIMPAN") +
-        "<h1>" +
+        '<h1 tabindex="-1">' +
         esc(playerName()) +
-        '</h1><div class="qavatar"><canvas id="avpreview" aria-label="Avatar 3D"></canvas></div><p>Wajah dan identitas dikunci saat akun dibuat. Kamu dapat memakai perlengkapan yang sudah terbuka.</p>' +
+        '</h1><div class="profileAvatar8"><canvas id="avpreview" aria-label="Avatar 3D"></canvas></div><p>Wajah dan identitas dikunci saat akun dibuat. Kamu dapat memakai perlengkapan yang sudah terbuka.</p>' +
         actions8(bt("origin", "Profil & SWOT"), bt("ward", "Perlengkapan")) +
         (active9(d)
           ? specials7
               .map(
                 (sp, i) =>
-                  '<div class="gate8">' +
-                  (done("r" + i) ? "✓ " : "○ ") +
-                  sp.gift +
+                  '<div class="gate8"><b class="' +
+                  (done("r" + i) ? "yes8" : "") +
+                  '">' +
+                  (done("r" + i) ? "[✓]" : "[ ]") +
+                  "</b><span>" +
+                  esc(sp.gift) +
                   " · " +
                   (i ? "Uji mitra baru" : "Bandingkan dua versi") +
                   " · " +
-                  sp.gain +
-                  " XP</div>",
+                  (done("r" + i) ? "Terbuka" : "Belum terbuka") +
+                  "</span></div>",
               )
               .join("")
           : "") +

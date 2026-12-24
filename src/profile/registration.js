@@ -53,7 +53,7 @@ function choose9() {
       ? "Konfirmasi usaha yang ingin dilanjutkan"
       : "Usaha apa yang cocok untukmu?";
   let info =
-    '<div class="id9"><div class="portrait9"><canvas id="avpreview" aria-label="Avatar 3D milik ' +
+    '<div class="id9 sysWin"><div class="portrait9"><canvas id="avpreview" aria-label="Avatar 3D milik ' +
     esc(playerName()) +
     '"></canvas></div><div>' +
     tag8(transient9 ? "PROFIL SEMENTARA" : "PROFIL TERSIMPAN") +
@@ -106,14 +106,22 @@ function choose9() {
       );
     })
     .join("");
+  let customCard =
+    '<button type="button" class="customCard9" data-m="pick9:custom" aria-pressed="' +
+    custom +
+    '"><small>Kustom</small><b>Susun ide sendiri</b><span>Tulis produk atau jasa serta kelompok pelangganmu secara bebas</span><strong>' +
+    (custom ? "✓ Dipilih" : "Pilih opsi") +
+    "</strong></button>";
   let list =
     stage === "seek"
       ? cards
         ? '<div class="picks9">' +
           cards +
-          '</div><p class="muted8">Durasi adalah perkiraan membuat contoh awal. Pilihan ini masih berupa dugaan yang perlu diuji.</p>' +
-          b8("pick9:custom", "Susun ide sendiri", custom ? "on8" : "flat8")
-        : '<div class="proof8">Belum ada contoh katalog yang sesuai dengan akses dan waktu saat ini. Gunakan kemampuan yang kamu ceritakan untuk merumuskan satu jasa kecil bersama mentor.</div>'
+          customCard +
+          '</div><p class="muted8">Durasi adalah perkiraan membuat contoh awal. Pilihan ini masih berupa dugaan yang perlu diuji.</p>'
+        : '<div class="proof8">Belum ada contoh katalog yang sesuai dengan akses dan waktu saat ini. Gunakan kemampuan yang kamu ceritakan untuk merumuskan satu jasa kecil bersama mentor.</div><div class="picks9">' +
+          customCard +
+          "</div>"
       : "";
   let prior = stage === "seek" ? {} : old || {},
     prompt = a.details?.issue9 || "",
@@ -198,8 +206,8 @@ function choose9() {
     : "";
   return (
     '<div class="intro9">' +
-    tag8("04 / 04   ·   MENTOR USAHA") +
-    "<h1>" +
+    tag8("04 / 04 · Pilih usaha") +
+    '<h1 tabindex="-1">' +
     title +
     "</h1></div>" +
     info +
@@ -213,7 +221,7 @@ function choose9() {
         "</p>" +
         list +
         form +
-        (active9() ? b8("today", "Batal", "flat8") : ""),
+        (active9() ? b8("today", "Batal") : ""),
       "form8",
     )
   );

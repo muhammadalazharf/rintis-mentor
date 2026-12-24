@@ -78,9 +78,11 @@ function habits6() {
       "Kegiatan apa yang sering kamu lakukan tanpa diminta?",
       "Contoh kegiatan, cara kamu mengerjakannya, dan bagian yang kamu sukai.",
     ) +
-    '<details class="extra6"><summary>Tinjau kategori yang terbaca</summary><p>Koreksi bila perlu. Kategori dipakai untuk memilih ide usaha.</p><div class="sug6" id="suggest6">' +
+    '<div class="classifyBox6">' +
+    sysTag("Klasifikasi otomatis") +
+    '<p>Sistem membaca masalah dan kegiatan dari tulisanmu. Koreksi bila perlu sebelum melanjutkan.</p><div class="sug6" id="suggest6">' +
     suggest6() +
-    "</div></details>"
+    "</div></div>"
   );
 }
 function talent6() {
@@ -203,7 +205,14 @@ function confirm6() {
                       "</option>",
                   )
                   .join("") +
-                "</select></label>",
+                '</select><div class="statBar6' +
+                (j ? " int" : "") +
+                '"><i data-bar6="' +
+                (j ? "int" : "sk") +
+                i +
+                '" style="width:' +
+                (((j ? entry5.interests : entry5.skills)[i] ?? 0) * 100) / 3 +
+                '%"></i></div></label>',
             )
             .join("") +
           "</div></div>",
@@ -213,46 +222,61 @@ function confirm6() {
 }
 
 function radar6(series, names, cap, id) {
+  const cx = 256,
+    cy = 196,
+    rad = 122;
   const point = (i, r) => [
-    236 + Math.sin((i * Math.PI) / 4) * r,
-    191 - Math.cos((i * Math.PI) / 4) * r,
+    cx + Math.sin((i * Math.PI) / 4) * r,
+    cy - Math.cos((i * Math.PI) / 4) * r,
   ];
   const vertices = (v) =>
-    v.map((n, i) => point(i, (129 * n) / cap).join(",")).join(" ");
+    v.map((n, i) => point(i, (rad * n) / cap).join(",")).join(" ");
   let svg =
-    '<svg viewBox="0 0 472 384" class="spider6" role="img" aria-label="Grafik radar delapan atribut. Angka tersedia di tabel.">';
+    '<svg viewBox="0 0 512 392" class="spider6" role="img" aria-label="Grafik radar delapan atribut. Angka tersedia di tabel.">';
   for (let i = 0; i < 8; i++) {
-    let [x, y] = point(i, 129);
+    let [x, y] = point(i, rad);
     svg +=
-      '<path d="M236 191L' +
+      '<path d="M' +
+      cx +
+      " " +
+      cy +
+      "L" +
       x +
       " " +
       y +
-      '" stroke="#cbd2df" stroke-width="1"/>';
+      '" stroke="rgba(92,225,255,0.2)" stroke-width="1"/>';
   }
   for (let i = 1; i <= 5; i++) {
-    let r = (129 * i) / 5;
+    let r = (rad * i) / 5;
     svg +=
       '<polygon points="' +
       vertices(Array(8).fill((cap * i) / 5)) +
       '" stroke="' +
-      (i === 5 ? "#929eaf" : "#c5cfdb") +
-      '" fill="none" stroke-width="1.2"/><text x="244" y="' +
-      (194 - r) +
-      '" font-size="11" fill="#596579" paint-order="stroke" stroke="#fafcff" stroke-width="3">' +
+      (i === 5 ? "rgba(92,225,255,0.48)" : "rgba(92,225,255,0.18)") +
+      '" fill="' +
+      (i === 5 ? "rgba(18,58,102,0.16)" : "none") +
+      '" stroke-width="1.2"/><text x="' +
+      (cx + 6) +
+      '" y="' +
+      (cy + 4 - r) +
+      '" font-size="11" fill="#8aa5c4" font-family="monospace">' +
       (i * cap) / 5 +
       "</text>";
   }
   names.forEach((n, i) => {
-    let [x, y] = point(i, 154);
-    if (i === 2) x += 8;
-    if (i === 6) x -= 8;
+    let [x, y] = point(i, rad + 26);
+    let anchor =
+      i === 0 || i === 4 ? "middle" : i > 0 && i < 4 ? "start" : "end";
+    if (i === 0) y -= 4;
+    if (i === 4) y += 8;
     svg +=
       '<text x="' +
       x +
       '" y="' +
-      (y + 5) +
-      '" text-anchor="middle" fill="#223651" font-size="15" font-weight="600">' +
+      (y + 4) +
+      '" text-anchor="' +
+      anchor +
+      '" fill="#dceeff" font-size="14" font-weight="600">' +
       n +
       "</text>";
   });
@@ -265,22 +289,22 @@ function radar6(series, names, cap, id) {
         vertices(v) +
         '" fill="' +
         color +
-        '" fill-opacity=".055" stroke="' +
+        '" fill-opacity=".14" stroke="' +
         color +
-        '" stroke-width="2.6" stroke-linejoin="round"/>' +
+        '" stroke-width="2.4" stroke-linejoin="round"/>' +
         v
           .map((n, i) => {
-            let [x, y] = point(i, (n * 129) / cap);
+            let [x, y] = point(i, (n * rad) / cap);
             return (
               '<circle cx="' +
               x +
               '" cy="' +
               y +
               '" r="' +
-              (4 + ix * 1.5) +
+              (3.8 + ix * 1.1) +
               '" fill="' +
               color +
-              '" stroke="#fff" stroke-width="1"><title>' +
+              '" stroke="#061022" stroke-width="1.5"><title>' +
               names[i] +
               " · " +
               name +
@@ -309,9 +333,9 @@ function profileChart6(a) {
   return (
     radar6(
       [
-        { name: "Pengalaman", color: "#3974e9", v },
-        { name: "Minat", color: "#d95660", v: b },
-        { name: "Selisih positif", color: "#459154", v: c },
+        { name: "Pengalaman", color: "#5ce1ff", v },
+        { name: "Minat", color: "#ffb454", v: b },
+        { name: "Selisih positif", color: "#5ef2c6", v: c },
       ],
       labels5,
       100,
@@ -335,12 +359,20 @@ function profileChart6(a) {
   );
 }
 function insights6(a) {
-  let d = a.details;
+  let d = a.details,
+    chosenCount = d.type.includes("?")
+      ? 4 - d.type.split("?").length + 1
+      : 4,
+    typeText = d.type.includes("?")
+      ? chosenCount === 0
+        ? "belum ada yang dipilih"
+        : d.type.replace(/\?/g, "–") + " (" + chosenCount + " dari 4 dipilih)"
+      : d.type;
   return (
     '<section class="rpanel5 ai6"><h2>Gaya kerja · ' +
     esc(
       d.type.includes("?")
-        ? 4 - d.type.split("?").length + 1 + " dari 4 preferensi dipilih"
+        ? chosenCount + " dari 4 preferensi dipilih"
         : d.type,
     ) +
     "</h2><p>" +
@@ -348,19 +380,19 @@ function insights6(a) {
     '</p><div class="read6">' +
     [
       [
-        "Data Engineering",
+        "Pemetaan Masalah & Kegiatan",
         "Masalah · " +
           opts.masalah[a.p.masalah] +
           " / Kegiatan · " +
           opts.kemampuan[a.p.kemampuan] +
           ". " +
           (d.manual
-            ? "Ada koreksi pemain."
+            ? "Ada koreksi pengguna."
             : "Kategori dicocokkan dari tulisanmu."),
       ],
-      ["Psikolog", d.summary + " Pilihanmu · " + d.type + "."],
+      ["Pola Perilaku dalam Cerita", d.summary + " Preferensi · " + typeText + "."],
       [
-        "Data Science",
+        "Fokus Pengembangan Awal",
         d.clue + " Fokus latihan · " + labels5[a.focus].toLowerCase() + ".",
       ],
     ]
@@ -376,7 +408,7 @@ function insights6(a) {
     ) +
     "</p>" +
     d.reasons.map((r) => "<p>" + esc(r) + "</p>").join("") +
-    '<p>Minat tidak menambah poin. Jika pengalaman sama rendah, minat lebih tinggi menentukan prioritas latihan. Tinjau jawaban sebelum mengunci akun jika ada kategori yang perlu dikoreksi.</p></details><p class="minor5">Tiga agen lokal memakai aturan, kosakata, dan kemiripan teks TF-IDF. Tanda ? berarti belum pasti. Preferensi terinspirasi MBTI untuk refleksi pribadi. Hasil ini tidak memberi diagnosis atau hasil MBTI resmi.</p></section>'
+    '<p>Minat tidak menambah poin. Jika pengalaman sama rendah, minat lebih tinggi menentukan prioritas latihan. Tinjau jawaban sebelum mengunci akun jika ada kategori yang perlu dikoreksi.</p></details><p class="minor5">Tiga modul lokal (penyiapan data, analisis narasi, dan pemeringkatan awal) memakai aturan, kosakata, dan kemiripan teks TF-IDF. Tanda – berarti belum pasti. Preferensi terinspirasi MBTI untuk refleksi pribadi, bukan diagnosis resmi.</p></section>'
   );
 }
 

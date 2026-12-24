@@ -654,9 +654,11 @@ const pages = {
   journal,
 };
 function draw(msg = "") {
+  const brandMark =
+    '<div class="logo"><svg viewBox="0 0 40 44" fill="none" aria-hidden="true"><path d="M20 1 36 10 32 26 25 31 30 12 20 6 10 12 15 31 8 26 4 10Z" fill="#5cd9ff"/><path d="m20 11 5 4-5 27-5-27z" fill="#a7f5ff"/><path d="M1 15 6 28 16 36 12 37 3 29zM39 15 34 28 24 36 28 37 37 29z" fill="#508efe"/></svg>RINTIS</div>';
   $("top").innerHTML =
     (blocked
-      ? logo
+      ? brandMark
       : '<button id="backQuest" data-q="back">← Dashboard</button><button data-q="assess" style="min-height:40px;padding:7px 13px;color:#ffda8c;font-size:14px">Relik AI</button>') +
     '<div class="row"><span class="tag ' +
     (mode === "latihan" ? "demo" : "") +
@@ -664,10 +666,11 @@ function draw(msg = "") {
     mode +
     "</span>" +
     (blocked
-      ? ""
-      : link("Lab Bayes", "bayesDemo") + link("Bukti usaha", "bayes")) +
-    (s.p && s.screen !== "journal" ? link("Jurnal", "journal") : "") +
-    link(mode === "latihan" ? "Ke pribadi" : "Ke latihan", "switch") +
+      ? link("Muat ulang", "refresh")
+      : link("Lab Bayes", "bayesDemo") +
+        link("Bukti usaha", "bayes") +
+        (s.p && s.screen !== "journal" ? link("Jurnal", "journal") : "") +
+        link(mode === "latihan" ? "Ke pribadi" : "Ke latihan", "switch")) +
     "</div>";
   $("alert").textContent = notice;
   const pg = s.screen;

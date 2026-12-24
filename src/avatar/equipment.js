@@ -677,7 +677,7 @@ function wardrobe() {
         )
         .join("") +
       (specials7.some((v, i) => done("r" + i))
-        ? '<label>Relik Risk Quest<select data-fit="relic" id="fitrelic7"><option value="0">Lepas relik</option>' +
+        ? '<label class="wideOpt">Relik Risk Quest<select data-fit="relic" id="fitrelic7"><option value="0">Lepas relik</option>' +
           specials7
             .map((v, i) =>
               done("r" + i)
@@ -692,7 +692,9 @@ function wardrobe() {
             )
             .join("") +
           "</select></label>"
-        : "") +
+        : '<div class="wideOpt qnote">Set awal terkunci sesuai identitas. Tantangan lapangan opsional dapat membuka relik tambahan seperti ' +
+          esc(specials7.map((v) => v.gift).join(" & ")) +
+          ".</div>") +
       '<div id="lockhint" role="status"></div>' +
       act(bt("applylook", "Pakai", "cta"), bt("close", "Kembali")) +
       "</div></div>",

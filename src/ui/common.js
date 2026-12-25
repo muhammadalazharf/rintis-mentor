@@ -168,7 +168,7 @@ function title() {
 }
 const reward = [10, 15, 25, 20, 30],
   tints = [0, 48, 147, -56],
-  aura = ["Es biru", "Amethyst", "Bara", "Zamrud"];
+  aura = ["Monarch Ungu", "Es Biru", "Blood Moon", "Zamrud"];
 
 function nextTrial() {
   let v = attributesAt(s.g, data().log);

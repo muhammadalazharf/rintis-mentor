@@ -92,11 +92,11 @@ function action(cmd) {
     return pop(
       "Panduan sistem",
       "Aturan perkembangan",
-      "<p>Setiap 100 XP menaikkan satu level. Rank E sampai A dan XP usaha hanya naik saat lima gerbang usaha terpenuhi.</p>" +
+      "<p>Setiap 100 poin menaikkan satu level. Rank E sampai A dan poin usaha hanya naik saat lima gerbang usaha terpenuhi.</p>" +
         note(
-          "Side quest memberi 25 XP. Risk Quest memberi 150 atau 225 XP dan perlengkapan 3D sekali per jenis per mode.",
+          "Side quest memberi 25 poin. Risk Quest memberi 30 poin dan satu lencana sekali per jenis per mode. Jurnal mentor memberi poin: laporan 20, angka mingguan 30, pemulihan hambatan 20, masing-masing sekali per hari. Lencana mentor baru bisa diambil setelah hasil dilaporkan dan dibuktikan dengan dua catatan berbeda.",
         ) +
-        "<p>Contoh harus berhasil diuji, masalah didukung peserta, dan biaya variabel diketahui, sesuai batas serta di bawah harga. Siapkan minimal 15 menit. Pemicu pertama adalah izin membandingkan dua contoh sebelum menawarkan. Pemicu kedua adalah permintaan rincian setelah tawaran dikirim. Simpan laporan sebelum berganti versi atau merespons. Gagal atau melewatkan tantangan tidak mengurangi XP. Mode latihan terpisah dari data pribadi.</p>" +
+        "<p>Contoh harus berhasil diuji, masalah didukung peserta, dan biaya variabel diketahui, sesuai batas serta di bawah harga. Siapkan minimal 15 menit. Pemicu pertama adalah izin membandingkan dua contoh sebelum menawarkan. Pemicu kedua adalah permintaan rincian setelah tawaran dikirim. Simpan laporan sebelum berganti versi atau merespons. Gagal atau melewatkan tantangan tidak mengurangi poin. Mode latihan terpisah dari data pribadi.</p>" +
         act(bt("tab:3", "Lihat statistik", "cta"), bt("close", "Tutup")),
     );
   if (k === "mode")

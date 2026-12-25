@@ -75,11 +75,11 @@ function chron(hist) {
   let pos = (j) => [12 + (j * 396) / (a.length - 1), 79 - (a[j].xp * 65) / max];
   let path = a.map((r, j) => pos(j).join(",")).join(" ");
   return (
-    '<div class="qchron"><div class="qrow"><b>Jejak XP</b><span class="qmono">' +
+    '<div class="qchron"><div class="qrow"><b>Jejak poin</b><span class="qmono">' +
     points() +
-    " XP · " +
+    " poin · " +
     hist.length +
-    ' bab</span></div><svg viewBox="0 0 420 95" aria-label="Grafik akumulasi XP per bab" role="img"><path d="M12 14H408M12 46H408M12 79H408" stroke="#36577c" stroke-dasharray="3 4"/><polygon points="12,79 ' +
+    ' bab</span></div><svg viewBox="0 0 420 95" aria-label="Grafik akumulasi poin per bab" role="img"><path d="M12 14H408M12 46H408M12 79H408" stroke="#36577c" stroke-dasharray="3 4"/><polygon points="12,79 ' +
     path +
     ' 408,79" fill="#1477c333"/><polyline points="' +
     path +
@@ -99,12 +99,12 @@ function chron(hist) {
           esc(r.name) +
           " · " +
           r.xp +
-          " XP</title></circle>",
+          " poin</title></circle>",
       )
       .join("") +
-    '</svg><div class="qrow"><span class="qmono">Awal · 0 XP</span><span class="qmono">Sekarang · ' +
+    '</svg><div class="qrow"><span class="qmono">Awal · 0 poin</span><span class="qmono">Sekarang · ' +
     points() +
-    " XP</span></div></div>"
+    " poin</span></div></div>"
   );
 }
 function preview5() {
@@ -147,7 +147,7 @@ function statusView() {
     .join("");
   let desc = m
     ? "Delapan pendorong motivasi berdasarkan Octalysis dari Yu-kai Chou. Nilai berasal dari refleksimu sendiri, bukan diagnosis atau skor kemampuan."
-    : "Nilai sekarang adalah titik awal ditambah poin misi dan relik. Selisih menunjukkan progres bermain. Skala grafik menyesuaikan nilai tertinggi.";
+    : "Nilai sekarang adalah titik awal ditambah poin misi dan lencana. Selisih menunjukkan progres bermain. Skala grafik menyesuaikan nilai tertinggi.";
   let base =
     m && !hist.length
       ? '<div class="qnote2">Belum ada refleksi. Isi delapan penilaian singkat untuk melihat pola motivasimu.</div>'
@@ -207,11 +207,11 @@ function statusView() {
         "</div>"
       : '<div class="qnote2">' +
         points() +
-        " XP terkumpul · Level " +
+        " poin terkumpul · Level " +
         lv() +
         " · " +
         (100 - (points() % 100)) +
-        " XP ke level berikutnya. " +
+        " poin ke level berikutnya. " +
         (nextTrial() !== undefined
           ? "Saran latihan · " + trials[nextTrial()][0] + "."
           : "Seluruh latihan dasar selesai.") +
@@ -233,7 +233,7 @@ function statusView() {
           esc(r.name) +
           "</h3><p>" +
           new Date(r.at).toLocaleString("id-ID") +
-          (m ? "" : " · " + r.xp + " XP · Rank " + level[r.g]) +
+          (m ? "" : " · " + r.xp + " poin · Rank " + level[r.g]) +
           "</p></div>" +
           (i
             ? bt("versus:" + (hist.length - 1 - i), "Bandingkan", "plain")
@@ -249,7 +249,7 @@ function survey() {
   pop(
     "Refleksi · Octalysis",
     "Apa yang memotivasimu?",
-    "<p>1 = tidak terasa · 5 = sangat terasa. Tidak ada jawaban benar atau salah, dan refleksi tidak memberi XP.</p>" +
+    "<p>1 = tidak terasa · 5 = sangat terasa. Tidak ada jawaban benar atau salah, dan refleksi tidak memberi poin.</p>" +
       qs
         .map(
           (q, i) =>

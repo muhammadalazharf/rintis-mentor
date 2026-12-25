@@ -312,9 +312,11 @@ function today8(d) {
               ? "Waktu layanan pelanggan lama bisa terganggu. Batalkan bila kapasitas berubah."
               : "Waktu membuat variasi bisa terbuang. Hentikan jika izin dicabut.",
           ) +
-          "</p><b>Relik opsional · " +
+          "</p><b>Lencana opsional · " +
           esc(sp.gift) +
-          "</b>" +
+          " · +" +
+          sp.gain +
+          " poin</b>" +
           actions8(b8("risk", "Lihat syarat"), b8("skip", "Lewati")),
         "op8",
       )

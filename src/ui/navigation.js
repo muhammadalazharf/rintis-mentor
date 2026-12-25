@@ -72,7 +72,7 @@ function edit() {
         bt("saveavatar", "Simpan", "cta"),
         bt("ward", "Perlengkapan"),
         bt("members", "Pilih pemain"),
-        bt("skill", "Aturan XP"),
+        bt("skill", "Aturan poin"),
       ),
   );
 }
@@ -133,7 +133,7 @@ function grant(id, name, sk, gain) {
       esc(name) +
       '</b><h3 class="qgold">+' +
       (dup ? 0 : gain) +
-      " XP</h3><p>" +
+      " poin</h3><p>" +
       (dup
         ? "Hadiah sudah diambil sebelumnya."
         : attr[sk] +

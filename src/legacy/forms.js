@@ -34,7 +34,7 @@ function rail(n) {
     level[s.g] +
     "</span><b>" +
     xp[s.g] +
-    ' XP usaha</b></div><div class="meter"><i style="width:' +
+    ' poin usaha</b></div><div class="meter"><i style="width:' +
     xp[s.g] +
     '%"></i></div><small>Pengalaman seluruh perjalanan</small><hr><div class="over">Misi saat ini</div>' +
     steps
@@ -53,7 +53,7 @@ function rail(n) {
       .join("") +
     "<hr><b>" +
     orders() +
-    " pesanan disepakati</b><small>XP mencatat latihan keterampilan. Pembayaran tidak diverifikasi.</small></aside>"
+    " pesanan disepakati</b><small>Poin mencatat latihan keterampilan. Pembayaran tidak diverifikasi.</small></aside>"
   );
 }
 function home() {
@@ -524,7 +524,7 @@ function result() {
     item(a) +
     '<div class="stats"><div><strong>' +
     xp[s.g] +
-    " XP</strong><small>Seluruh perjalanan</small></div><div><strong>" +
+    " poin</strong><small>Seluruh perjalanan</small></div><div><strong>" +
     (order(a.offer) ? 1 : 0) +
     "</strong><small>Pesanan di percobaan ini</small></div></div><small>Kesepakatan dicatat sendiri. Pembayaran tidak diverifikasi.</small></div>" +
     actions(
@@ -592,7 +592,7 @@ function journal() {
     mode +
     ' / Jurnal</div><h1 tabindex="-1">Apa yang sudah dipelajari?</h1><p>' +
     xp[s.g] +
-    " XP · " +
+    " poin · " +
     orders() +
     " pesanan disepakati · Pembayaran belum diverifikasi</p>" +
     actions(

@@ -30,6 +30,7 @@
     "profile/screens.js",
     "avatar/editor.js",
     "mentor/decision.js",
+    "mentor/rewards.js",
     "mentor/views.js",
     "mentor/actions.js",
     "ui/navigation.js",

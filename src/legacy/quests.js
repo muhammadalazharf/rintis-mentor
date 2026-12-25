@@ -19,7 +19,7 @@ function player() {
     lv() +
     '</b><span class="qmono">' +
     (points() % 100) +
-    " / 100 XP</span></div>" +
+    " / 100 poin</span></div>" +
     progress(points() % 100, 100) +
     '<hr><div class="qrow qattrhead"><span class="qey">Atribut pemain</span>' +
     bt("skill", "ⓘ", "plain", "Arti atribut") +
@@ -103,7 +103,7 @@ function mission() {
     esc(context7(tn)[2]) +
     '</p></div><div class="qrow"><span class="qreward">' +
     ic("xp") +
-    (i === undefined ? "Latihan ulang" : "+25 XP") +
+    (i === undefined ? "Latihan ulang" : "+25 poin") +
     "</span>" +
     bt("trial:" + tn, i === undefined ? "Ulangi" : "Latih diri") +
     "</div></div>" +
@@ -132,7 +132,7 @@ function logview() {
     impactLog() +
     '<div class="qpanel"><div class="qrow qplainpad"><h3>Catatan pemain</h3><span class="qreward">' +
     points() +
-    " XP</span></div>" +
+    " poin</span></div>" +
     (s.g
       ? '<div class="qline"><div class="qgrow"><h3>' +
         s.g +
@@ -142,7 +142,7 @@ function logview() {
         orders() +
         ' pesanan disepakati</p></div><span class="qreward">+' +
         xp[s.g] +
-        " XP</span></div>"
+        " poin</span></div>"
       : "") +
     rows
       .map(
@@ -155,7 +155,7 @@ function logview() {
           esc(r[1]) +
           '</p></div><b class="qreward">+' +
           r[2] +
-          " XP</b></div>",
+          " poin</b></div>",
       )
       .join("") +
     (!rows.length && !s.g
@@ -163,7 +163,7 @@ function logview() {
       : "") +
     '<div class="qplainpad qflex qwrap">' +
     (s.p ? bt("journal", "Jurnal usaha") : "") +
-    bt("skill", "Aturan XP") +
+    bt("skill", "Aturan poin") +
     bt("back", "Kembali") +
     "</div></div>"
   );
@@ -190,7 +190,7 @@ function route() {
           desc +
           '</p><span class="qmono">+' +
           reward[i] +
-          " XP · " +
+          " poin · " +
           attributes[sk] +
           " +2</span></div>" +
           bt("brief:" + i, "Panduan", "plain") +

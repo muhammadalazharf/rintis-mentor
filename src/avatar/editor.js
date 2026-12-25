@@ -404,7 +404,7 @@ function main3() {
     esc(guide.steps[0]) +
     '</p><div class="qloot"><span>' +
     ic("xp") +
-    (fg ? "+" + reward[e] + " XP" : xp[g] + " XP usaha") +
+    (fg ? "+" + reward[e] + " poin" : xp[g] + " poin usaha") +
     "</span><span>" +
     ic("time") +
     "± " +

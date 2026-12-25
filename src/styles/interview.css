@@ -19,7 +19,12 @@
 #arrival5 aside.scanRail5 {
   padding: 24px 22px;
   position: sticky;
-  top: 90px;
+  top: 94px;
+  background-color: #091d3c;
+  background-image:
+    var(--lum-grid-overlay),
+    linear-gradient(145deg, rgba(22, 68, 136, 0.88), rgba(7, 20, 44, 0.94));
+  background-size: 50px 50px, 100% 100%;
 }
 
 .orb5 {
@@ -50,7 +55,7 @@
   padding: 12px;
   margin-bottom: 16px;
   border: 1px solid var(--line-soft);
-  border-radius: var(--r-sm);
+  border-radius: 0;
   background: rgba(4, 12, 26, 0.72);
   font-size: 12.5px;
 }
@@ -64,7 +69,7 @@
 
 .liveScan5 span {
   color: var(--txt-mut);
-  font: 600 11.5px/1.3 var(--font-mono);
+  font: 600 12px/1.3 var(--font-mono);
   text-transform: uppercase;
   flex: none;
 }
@@ -209,15 +214,16 @@
   height: 100%;
   min-height: 48px;
   padding: 12px 14px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-sm);
-  background: var(--bg-input);
+  border: 1px solid rgba(112, 206, 255, 0.28);
+  border-radius: 0;
+  background-color: var(--bg-input);
   color: var(--txt-sub);
   font-size: 14px;
   transition:
-    border-color 0.15s ease,
-    background 0.15s ease,
-    color 0.15s ease;
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s ease;
 }
 
 #arrival5 .big5 span {
@@ -230,15 +236,17 @@
 }
 
 #arrival5 fieldset span:hover {
-  border-color: var(--line-strong);
-  background: rgba(13, 33, 62, 0.85);
+  border-color: var(--cyan-bright);
+  background-color: rgba(16, 48, 92, 0.85);
+  color: var(--txt);
+  transform: translateY(-1px);
 }
 
 #arrival5 fieldset input:checked + span {
-  border-color: var(--cyan);
-  background: rgba(16, 52, 86, 0.78);
+  border-color: var(--cyan-bright);
+  background-color: rgba(20, 64, 122, 0.82);
   color: var(--txt);
-  box-shadow: inset 0 0 0 1px rgba(92, 225, 255, 0.35);
+  box-shadow: inset 0 0 0 1px rgba(155, 238, 255, 0.42);
 }
 
 #arrival5 fieldset input:focus-visible + span {
@@ -251,12 +259,12 @@
 }
 
 .group5 i {
-  width: 15px;
-  height: 15px;
+  width: 14px;
+  height: 14px;
   flex: none;
   margin-left: auto;
   border: 1.5px solid var(--txt-mut);
-  border-radius: 50%;
+  border-radius: 0;
 }
 
 .big5 i {
@@ -266,8 +274,8 @@
 }
 
 .group5 input:checked + span i {
-  background: var(--cyan);
-  border-color: var(--cyan);
+  background: var(--cyan-bright);
+  border-color: var(--cyan-bright);
   box-shadow: inset 0 0 0 3px #072440;
 }
 
@@ -475,14 +483,36 @@
 .rpanel5,
 .lead5,
 .method5 {
+  position: relative;
   padding: 22px;
   border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  background: linear-gradient(
-    145deg,
-    rgba(11, 27, 52, 0.9),
-    rgba(5, 14, 29, 0.94)
+  border-radius: 0;
+  background-color: rgba(6, 15, 31, 0.88);
+  background-image: linear-gradient(
+    160deg,
+    rgba(12, 30, 60, 0.72),
+    rgba(4, 11, 24, 0.92)
   );
+  box-shadow: var(--shadow-win);
+  animation: lumPanelIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.rpanel5::before,
+.lead5::before,
+.method5::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(130, 214, 255, 0.12);
+  pointer-events: none;
+}
+
+.lead5 {
+  background-color: #091d3c;
+  background-image:
+    var(--lum-grid-overlay),
+    linear-gradient(145deg, rgba(22, 68, 136, 0.86), rgba(7, 20, 44, 0.94));
+  background-size: 50px 50px, 100% 100%;
 }
 
 .rhead5 {
@@ -508,8 +538,10 @@
 
 .paper6 {
   border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  background: #061122;
+  border-radius: 0;
+  background-color: #050f20;
+  background-image: var(--lum-grid);
+  background-size: 50px 50px;
   padding: 14px 16px;
   margin: 10px 0 12px;
 }

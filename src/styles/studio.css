@@ -18,11 +18,21 @@
 
 #studio nav.studioTabs4 button {
   min-height: 46px;
-  background: rgba(8, 22, 44, 0.72);
-  border: 1px solid var(--line-soft);
-  color: var(--txt-mut);
+  background-color: rgba(6, 16, 34, 0.72);
+  border: 1px solid rgba(112, 206, 255, 0.22);
+  color: var(--txt-sub);
   font-size: 14px;
-  border-radius: var(--r-sm);
+  border-radius: 0;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease;
+}
+
+#studio nav.studioTabs4 button:hover {
+  background-color: var(--royal);
+  border-color: var(--cyan-bright);
+  color: #ffffff;
 }
 
 #studio nav.studioTabs4 em {
@@ -32,13 +42,15 @@
 }
 
 #studio nav.studioTabs4 button[aria-current="step"] {
-  background: var(--cyan-dim);
-  border-color: var(--cyan);
-  color: var(--cyan-bright);
+  background-color: var(--cyan);
+  border-color: var(--cyan-bright);
+  color: #031122;
+  font-weight: 700;
 }
 
 #studio nav.studioTabs4 button.past4 {
   border-color: var(--clear-line);
+  background-color: rgba(11, 48, 52, 0.56);
   color: var(--clear);
 }
 
@@ -51,14 +63,17 @@
 
 #studio .show4 {
   position: sticky;
-  top: 88px;
+  top: 94px;
   height: clamp(500px, calc(100vh - 210px), 700px);
-  background:
+  background-color: #040b18;
+  background-image:
+    var(--lum-grid),
     radial-gradient(
       circle at 50% 45%,
-      rgba(34, 108, 178, 0.24),
-      rgba(4, 12, 26, 0.98) 70%
+      rgba(34, 108, 188, 0.3),
+      rgba(4, 11, 24, 0.98) 72%
     );
+  background-size: 50px 50px, 100% 100%;
   overflow: hidden;
 }
 
@@ -124,9 +139,10 @@
 }
 
 #studio .viewer4 button[aria-pressed="true"] {
-  background: var(--cyan-dim);
-  border-color: var(--cyan);
-  color: var(--cyan-bright);
+  background-color: var(--cyan);
+  border-color: var(--cyan-bright);
+  color: #031122;
+  font-weight: 700;
 }
 
 #studio .controls4 {
@@ -171,9 +187,10 @@
 }
 
 #studio .controls4 button[aria-pressed="true"] {
-  background: var(--cyan-dim);
-  border-color: var(--cyan);
-  color: var(--cyan-bright);
+  background-color: var(--cyan);
+  border-color: var(--cyan-bright);
+  color: #031122;
+  font-weight: 700;
 }
 
 /* Inline Presets & Sub-tabs inside Step 01 */
@@ -206,7 +223,7 @@
   aspect-ratio: 142 / 158;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: var(--r-sm);
+  border-radius: 0;
   background: var(--bg-deep);
 }
 
@@ -217,8 +234,9 @@
 }
 
 #studio .tiles6 button[aria-pressed="true"] {
-  border-color: var(--cyan);
-  box-shadow: 0 0 0 1px var(--cyan);
+  border-color: var(--cyan-bright);
+  background-color: var(--bg-deep);
+  box-shadow: 0 0 0 1px var(--cyan-bright);
 }
 
 #studio .tiles6 button[aria-pressed="true"]::after {
@@ -226,12 +244,12 @@
   position: absolute;
   right: 0;
   bottom: 0;
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   display: grid;
   place-items: center;
   background: var(--cyan);
-  color: #031326;
+  color: #031122;
   font-size: 12px;
   font-weight: 800;
 }

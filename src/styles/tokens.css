@@ -2,17 +2,19 @@
   color-scheme: dark;
   --bg-void: #030813;
   --bg-deep: #061022;
-  --bg-win: rgba(9, 22, 44, 0.86);
-  --bg-win-alt: rgba(13, 31, 59, 0.78);
-  --bg-input: #050e1f;
-  --bg-elev: #0d203d;
+  --bg-win: rgba(6, 15, 31, 0.88);
+  --bg-win-alt: rgba(10, 24, 48, 0.84);
+  --bg-input: #050d1d;
+  --bg-elev: #0c1f3d;
 
   --cyan: #5ce1ff;
   --cyan-bright: #9beeff;
-  --cyan-dim: rgba(92, 225, 255, 0.14);
-  --line: rgba(88, 198, 248, 0.26);
-  --line-soft: rgba(88, 198, 248, 0.15);
-  --line-strong: rgba(102, 224, 255, 0.6);
+  --cyan-dim: rgba(92, 225, 255, 0.15);
+  --royal: #174488;
+  --royal-bright: #2460b8;
+  --line: rgba(112, 206, 255, 0.32);
+  --line-soft: rgba(112, 206, 255, 0.16);
+  --line-strong: rgba(155, 238, 255, 0.72);
 
   --urgent: #ff647c;
   --urgent-amber: #ffb454;
@@ -28,17 +30,21 @@
   --gold: #ffd479;
 
   --txt: #eef7ff;
-  --txt-sub: #b5cae3;
-  --txt-mut: #8aa5c4;
+  --txt-sub: #bed2ea;
+  --txt-mut: #93aed0;
 
+  --font-display: "Bahnschrift", "DIN Alternate", "Franklin Gothic Medium",
+    "Arial Narrow", "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
   --font-sans: "Plus Jakarta Sans", "Inter", "SF Pro Display", "Segoe UI",
     system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", "Cascadia Mono", "SF Mono", "Consolas",
     ui-monospace, monospace;
 
-  --r-sm: 3px;
-  --r-md: 6px;
-  --r-lg: 10px;
+  --r-sm: 0px;
+  --r-md: 0px;
+  --r-lg: 0px;
+  --lum-grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50' viewBox='0 0 50 50'%3E%3Cpath d='M50 0H0v50' fill='none' stroke='%235ce1ff' stroke-opacity='0.075' stroke-width='1'/%3E%3Cpath d='M0 0h4M0 0v4M50 0h-4M0 50v-4' fill='none' stroke='%239beeff' stroke-opacity='0.28' stroke-width='1.15'/%3E%3C/svg%3E");
+  --lum-grid-overlay: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50' viewBox='0 0 50 50'%3E%3Cpath d='M50 0H0v50' fill='none' stroke='%23eef7ff' stroke-opacity='0.09' stroke-width='1'/%3E%3Cpath d='M0 0h4M0 0v4M50 0h-4M0 50v-4' fill='none' stroke='%23ffffff' stroke-opacity='0.28' stroke-width='1.15'/%3E%3C/svg%3E");
   --chamfer: polygon(
     0 0,
     calc(100% - 10px) 0,
@@ -55,8 +61,56 @@
     8px 100%,
     0 calc(100% - 8px)
   );
-  --shadow-win: 0 20px 56px rgba(1, 6, 18, 0.58),
-    inset 0 1px 0 rgba(155, 238, 255, 0.14);
+  --shadow-win: 0 22px 56px rgba(1, 5, 15, 0.62);
+}
+
+@keyframes lumPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lumFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes lumSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes lumSpinRev {
+  from {
+    transform: rotate(45deg);
+  }
+  to {
+    transform: rotate(-315deg);
+  }
+}
+
+@keyframes lumEdgeGlow {
+  0%,
+  100% {
+    opacity: 0.48;
+  }
+  50% {
+    opacity: 0.92;
+  }
 }
 
 *,
@@ -72,23 +126,25 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background:
+  background-color: var(--bg-void);
+  background-image:
+    var(--lum-grid),
     radial-gradient(
-      960px 520px at 78% -6%,
-      rgba(26, 98, 168, 0.28),
+      980px 540px at 78% -6%,
+      rgba(22, 84, 168, 0.28),
       transparent 62%
     ),
     radial-gradient(
-      760px 440px at 14% 22%,
-      rgba(16, 66, 122, 0.22),
+      780px 460px at 14% 24%,
+      rgba(14, 52, 118, 0.24),
       transparent 64%
     ),
     radial-gradient(
       ellipse at 50% 100%,
       rgba(4, 16, 36, 0.9),
       transparent 60%
-    ),
-    var(--bg-void);
+    );
+  background-size: 50px 50px, 100% 100%, 100% 100%, 100% 100%;
   color: var(--txt);
   font: 15px/1.55 var(--font-sans);
   -webkit-font-smoothing: antialiased;

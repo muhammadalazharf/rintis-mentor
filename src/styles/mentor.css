@@ -16,31 +16,47 @@
 }
 
 #mentor8 nav.mentorNav8 button {
-  min-height: 42px;
-  padding: 8px 14px;
-  background: transparent;
-  border-color: transparent;
+  min-height: 44px;
+  padding: 8px 16px;
+  background-color: rgba(6, 16, 34, 0.6);
+  border: 1px solid rgba(112, 206, 255, 0.2);
+  border-radius: 0;
   color: var(--txt-sub);
   font-size: 13.5px;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease;
 }
 
 #mentor8 nav.mentorNav8 button:hover {
-  color: var(--txt);
-  background: rgba(16, 42, 74, 0.55);
-  border-color: var(--line);
-}
-
-#mentor8 nav.mentorNav8 button.active8,
-#mentor8 .on8 {
-  background: var(--cyan-dim);
-  border-color: var(--cyan);
-  color: var(--cyan-bright);
+  color: #ffffff;
+  background-color: var(--royal);
+  border-color: var(--cyan-bright);
+  transform: none;
+  box-shadow: none;
 }
 
 #mentor8 nav.mentorNav8 button[data-m="profile"]:not(.active8) {
-  border-color: var(--line);
-  background: rgba(10, 26, 50, 0.65);
+  border-color: rgba(112, 206, 255, 0.36);
+  background-color: rgba(10, 26, 50, 0.72);
   color: var(--txt);
+}
+
+#mentor8 nav.mentorNav8 button.active8,
+#mentor8 nav.mentorNav8 button[data-m="profile"].active8,
+#mentor8 .on8 {
+  background-color: var(--cyan);
+  border-color: var(--cyan-bright);
+  color: #031122;
+  font-weight: 700;
+}
+
+#mentor8 nav.mentorNav8 button.active8:hover,
+#mentor8 nav.mentorNav8 button[data-m="profile"].active8:hover {
+  background-color: var(--cyan-bright);
+  border-color: #e4fbff;
+  color: #031122;
 }
 
 #mentor8 .scopePill8 {
@@ -152,6 +168,11 @@
   gap: 20px;
   padding: 16px;
   margin-bottom: 18px;
+  background-color: #091d3c;
+  background-image:
+    var(--lum-grid-overlay),
+    linear-gradient(135deg, rgba(22, 68, 136, 0.78), rgba(6, 15, 31, 0.94));
+  background-size: 50px 50px, 100% 100%;
 }
 
 #mentor8 .portrait9 {
@@ -159,7 +180,7 @@
   height: 160px;
   flex: none;
   border: 1px solid var(--line);
-  border-radius: var(--r-sm);
+  border-radius: 0;
   background: var(--bg-deep);
   overflow: hidden;
 }
@@ -195,19 +216,19 @@
   gap: 8px;
   padding: 16px;
   min-height: 168px;
-  background: rgba(6, 17, 36, 0.85);
+  background-color: rgba(6, 17, 36, 0.85);
 }
 
 #mentor8 .picks9 button[aria-pressed="true"] {
-  border-color: var(--cyan);
-  background: rgba(16, 52, 86, 0.82);
-  box-shadow: inset 0 0 0 1px rgba(92, 225, 255, 0.35);
+  border-color: var(--cyan-bright);
+  background-color: rgba(20, 64, 122, 0.84);
+  box-shadow: inset 0 0 0 1px rgba(155, 238, 255, 0.42);
 }
 
 #mentor8 .picks9 button.customCard9 {
   border-style: dashed;
   border-color: var(--line-strong);
-  background: rgba(10, 26, 50, 0.55);
+  background-color: rgba(10, 26, 50, 0.55);
 }
 
 #mentor8 .picks9 b {
@@ -233,18 +254,36 @@
   border-top: 1px solid var(--line-soft);
 }
 
-/* State-Reactive Directive Window (.focus8) */
-#mentor8 .focus8.urgent8 {
-  border-color: var(--urgent-line);
-  background: linear-gradient(
-    145deg,
-    rgba(42, 16, 30, 0.88),
-    rgba(9, 18, 34, 0.95)
-  );
+/* State-Reactive Directive Window (.focus8) with Lumines Grid-Gradient Overlay */
+#mentor8 .focus8 {
+  background-color: #0a2044;
+  background-image:
+    var(--lum-grid-overlay),
+    linear-gradient(
+      135deg,
+      rgba(23, 74, 148, 0.86) 0%,
+      rgba(10, 29, 62, 0.92) 56%,
+      rgba(5, 13, 28, 0.96) 100%
+    );
+  background-size: 50px 50px, 100% 100%;
+  border-color: rgba(130, 220, 255, 0.52);
 }
 
-#mentor8 .focus8.urgent8::before {
-  --br: var(--urgent);
+#mentor8 .focus8::after {
+  animation: lumEdgeGlow 4s ease-in-out infinite;
+}
+
+#mentor8 .focus8.urgent8 {
+  border-color: var(--urgent-line);
+  background-color: #261020;
+  background-image:
+    var(--lum-grid-overlay),
+    linear-gradient(135deg, rgba(96, 24, 52, 0.88), rgba(14, 18, 36, 0.95));
+  background-size: 50px 50px, 100% 100%;
+}
+
+#mentor8 .focus8.urgent8::after {
+  background: linear-gradient(90deg, transparent, var(--urgent), transparent);
 }
 
 #mentor8 .focus8.urgent8 .tag8 {
@@ -253,10 +292,15 @@
 
 #mentor8 .focus8.clear8 {
   border-color: var(--clear-line);
+  background-color: #092930;
+  background-image:
+    var(--lum-grid-overlay),
+    linear-gradient(135deg, rgba(16, 78, 86, 0.86), rgba(7, 20, 38, 0.95));
+  background-size: 50px 50px, 100% 100%;
 }
 
-#mentor8 .focus8.clear8::before {
-  --br: var(--clear);
+#mentor8 .focus8.clear8::after {
+  background: linear-gradient(90deg, transparent, var(--clear), transparent);
 }
 
 #mentor8 .memory8 {
@@ -264,7 +308,7 @@
   padding: 12px 15px;
   border-left: 3px solid var(--line-strong);
   background: rgba(6, 17, 36, 0.72);
-  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  border-radius: 0;
 }
 
 #mentor8 .memory8 p {
@@ -277,7 +321,7 @@
   margin: 16px 0;
   padding: 15px 16px;
   border: 1px solid var(--line);
-  border-radius: var(--r-sm);
+  border-radius: 0;
   background: rgba(11, 34, 62, 0.65);
 }
 
@@ -310,7 +354,7 @@
   padding: 13px 16px;
   border: 1px solid var(--clear-line);
   border-left: 3px solid var(--clear);
-  border-radius: var(--r-sm);
+  border-radius: 0;
   background: var(--clear-bg);
 }
 
@@ -336,15 +380,15 @@
 /* Risk Quest Optional Card */
 #mentor8 .op8 {
   border-color: var(--amber-line);
-  background: linear-gradient(
-    145deg,
-    rgba(46, 30, 14, 0.85),
-    rgba(9, 18, 34, 0.94)
-  );
+  background-color: #24190c;
+  background-image:
+    var(--lum-grid-overlay),
+    linear-gradient(135deg, rgba(66, 42, 16, 0.86), rgba(9, 18, 34, 0.94));
+  background-size: 50px 50px, 100% 100%;
 }
 
-#mentor8 .op8::before {
-  --br: var(--urgent-amber);
+#mentor8 .op8::after {
+  background: linear-gradient(90deg, transparent, var(--urgent-amber), transparent);
 }
 
 #mentor8 .op8 .tag8,
@@ -370,13 +414,16 @@
   height: 210px;
   margin: -24px -26px 18px;
   border-bottom: 1px solid var(--line-soft);
-  border-radius: var(--r-md) var(--r-md) 0 0;
-  background:
+  border-radius: 0;
+  background-color: var(--bg-deep);
+  background-image:
+    var(--lum-grid),
     radial-gradient(
       circle at 50% 42%,
-      rgba(32, 102, 168, 0.25),
+      rgba(32, 102, 168, 0.28),
       var(--bg-deep) 74%
     );
+  background-size: 50px 50px, 100% 100%;
   overflow: hidden;
 }
 
@@ -391,8 +438,16 @@
   height: 280px;
   margin: 12px 0 16px;
   border: 1px solid var(--line);
-  border-radius: var(--r-sm);
-  background: var(--bg-deep);
+  border-radius: 0;
+  background-color: var(--bg-deep);
+  background-image:
+    var(--lum-grid),
+    radial-gradient(
+      circle at 50% 42%,
+      rgba(32, 102, 168, 0.28),
+      var(--bg-deep) 74%
+    );
+  background-size: 50px 50px, 100% 100%;
   overflow: hidden;
 }
 
@@ -420,7 +475,7 @@
 #mentor8 .readyMeter8 i {
   display: block;
   height: 5px;
-  border-radius: 2px;
+  border-radius: 0;
   background: rgba(88, 198, 248, 0.16);
 }
 
@@ -557,33 +612,53 @@
   font-size: 13px;
 }
 
-/* Decision Log Vertical Timeline */
+/* Decision Log Vertical Timeline (Lumines /history/ square-node + branch line) */
 #mentor8 .timeline8 {
   position: relative;
   margin-top: 20px;
-  padding-left: 22px;
-  border-left: 2px solid var(--line);
+  padding-left: 26px;
+  border-left: 1px solid rgba(140, 220, 255, 0.45);
 }
 
 #mentor8 .entry8 {
   position: relative;
   padding: 14px 16px;
   margin-bottom: 14px;
-  border: 1px solid var(--line-soft);
-  border-radius: var(--r-sm);
-  background: rgba(5, 14, 30, 0.74);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background-color: rgba(5, 14, 30, 0.82);
+  transition:
+    border-color 0.18s ease,
+    transform 0.18s ease;
+}
+
+#mentor8 .entry8:hover {
+  border-color: var(--cyan-bright);
+  transform: translateX(2px);
 }
 
 #mentor8 .entry8::before {
   content: "";
   position: absolute;
-  left: -29px;
-  top: 20px;
+  left: -31px;
+  top: 19px;
   width: 10px;
   height: 10px;
-  transform: rotate(45deg);
-  background: var(--cyan);
-  border: 2px solid var(--bg-void);
+  transform: none;
+  border-radius: 0;
+  background: var(--cyan-bright);
+  border: 1px solid #030813;
+  box-shadow: 0 0 10px rgba(92, 225, 255, 0.55);
+}
+
+#mentor8 .entry8::after {
+  content: "";
+  position: absolute;
+  left: -26px;
+  top: 24px;
+  width: 26px;
+  height: 1px;
+  background: rgba(140, 220, 255, 0.45);
 }
 
 #mentor8 .entryHead8 {
@@ -597,8 +672,8 @@
 #mentor8 .badge8 {
   padding: 2px 7px;
   border: 1px solid var(--line);
-  border-radius: 2px;
-  font: 700 11px/1.3 var(--font-mono);
+  border-radius: 0;
+  font: 700 12px/1.3 var(--font-mono);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--cyan-bright);
@@ -721,9 +796,16 @@
   gap: 14px;
   align-items: center;
   padding: 12px 14px;
-  border: 1px solid var(--line-soft);
-  background: var(--bg-input);
-  clip-path: var(--chamfer-sm);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background-color: var(--bg-input);
+  transition:
+    transform 0.18s ease,
+    border-color 0.18s ease;
+}
+#mentor8 .lencana8 li:hover {
+  border-color: var(--cyan-bright);
+  transform: translateX(3px);
 }
 #mentor8 .lencana8 li > span {
   flex: none;
@@ -732,10 +814,10 @@
   display: grid;
   place-items: center;
   border: 1px solid var(--line);
+  border-radius: 0;
   background: var(--cyan-dim);
   color: var(--cyan-bright);
   font: 700 16px/1 var(--font-mono);
-  clip-path: var(--chamfer-sm);
 }
 #mentor8 .lencana8 b {
   display: block;
@@ -756,7 +838,7 @@
 }
 #mentor8 .lencana8 .dapat8 {
   border-color: var(--clear-line);
-  background: var(--clear-bg);
+  background-color: var(--clear-bg);
 }
 #mentor8 .lencana8 .dapat8 > span {
   border-color: var(--clear-line);
@@ -768,7 +850,7 @@
 }
 #mentor8 .lencana8 .siap8 {
   border-color: var(--amber-line);
-  background: var(--amber-bg);
+  background-color: var(--amber-bg);
 }
 #mentor8 .lencana8 .siap8 > span {
   border-color: var(--amber-line);

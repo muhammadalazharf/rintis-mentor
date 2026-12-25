@@ -16,21 +16,73 @@ body.hud > :is(#top, #app, #foot, #alert, #live),
   overflow: hidden;
 }
 
-/* Unified Topbar & 4-Phase Sync Stepper */
+/* Persistent Ambient Starfield & Floating Sentinel Orb */
+#lumBg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#lumOrb {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 54px;
+  height: 54px;
+  color: var(--cyan);
+  pointer-events: none;
+  z-index: 12;
+  opacity: 0.86;
+  filter: drop-shadow(0 0 14px rgba(92, 225, 255, 0.45));
+  animation: lumFloat 5.2s ease-in-out infinite;
+}
+
+#lumOrb svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#lumOrb .orbRingA {
+  transform-origin: 32px 32px;
+  animation: lumSpinSlow 24s linear infinite;
+}
+
+#lumOrb .orbRingB {
+  transform-origin: 32px 32px;
+  animation: lumSpinRev 18s linear infinite;
+}
+
+#arrival5,
+#studio,
+#qh,
+#top,
+#app,
+#foot,
+#alert {
+  position: relative;
+  z-index: 1;
+}
+
+/* Unified Topbar & 4-Phase Sync Stepper (Lumines Frosted Full-Block) */
 .sysTop {
   position: sticky;
   top: 0;
-  z-index: 20;
-  background: rgba(3, 10, 22, 0.88);
-  backdrop-filter: blur(10px);
+  z-index: 25;
+  background-color: rgba(3, 8, 19, 0.76);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--line);
 }
 
 .sysTopIn {
   width: min(1240px, 94%);
-  min-height: 70px;
+  min-height: 76px;
   margin: 0 auto;
-  padding: 10px 0;
+  padding: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -42,8 +94,9 @@ body.hud > :is(#top, #app, #foot, #alert, #live),
   display: inline-flex;
   align-items: center;
   gap: 11px;
+  font-family: var(--font-display);
   font-weight: 800;
-  font-size: 18px;
+  font-size: 19px;
   letter-spacing: 0.2em;
   line-height: 1.1;
   color: var(--txt);
@@ -60,7 +113,7 @@ body.hud > :is(#top, #app, #foot, #alert, #live),
 .sysBrand small {
   display: block;
   margin-top: 3px;
-  font: 600 11px/1.2 var(--font-mono);
+  font: 600 12px/1.2 var(--font-mono);
   letter-spacing: 0.14em;
   color: var(--cyan);
 }
@@ -68,7 +121,7 @@ body.hud > :is(#top, #app, #foot, #alert, #live),
 .phase5 {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   flex-wrap: wrap;
 }
 
@@ -76,12 +129,18 @@ body.hud > :is(#top, #app, #foot, #alert, #live),
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 10px;
-  border: 1px solid transparent;
-  border-radius: var(--r-sm);
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid rgba(112, 206, 255, 0.16);
+  border-radius: 0;
+  background-color: rgba(6, 16, 34, 0.55);
   color: var(--txt-mut);
   font: 600 12.5px/1.2 var(--font-sans);
   white-space: nowrap;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease;
 }
 
 .phase5 i {
@@ -89,34 +148,37 @@ body.hud > :is(#top, #app, #foot, #alert, #live),
   place-items: center;
   width: 24px;
   height: 24px;
-  font: 700 11px/1 var(--font-mono);
+  font: 700 12px/1 var(--font-mono);
   font-style: normal;
   border: 1px solid rgba(138, 165, 196, 0.35);
-  border-radius: var(--r-sm);
+  border-radius: 0;
   color: var(--txt-mut);
-  background: rgba(8, 22, 44, 0.7);
+  background-color: rgba(8, 22, 44, 0.85);
 }
 
 .phase5 .done5 {
+  border-color: var(--clear-line);
+  background-color: rgba(11, 48, 52, 0.52);
   color: var(--clear);
 }
 
 .phase5 .done5 i {
   border-color: var(--clear-line);
   color: var(--clear);
-  background: var(--clear-bg);
+  background-color: var(--clear-bg);
 }
 
 .phase5 .here5 {
-  color: var(--cyan-bright);
-  border-color: var(--line-strong);
-  background: var(--cyan-dim);
+  color: #031122;
+  font-weight: 700;
+  border-color: var(--cyan-bright);
+  background-color: var(--cyan);
 }
 
 .phase5 .here5 i {
-  border-color: var(--cyan);
-  color: #031326;
-  background: var(--cyan);
+  border-color: #031122;
+  color: var(--cyan-bright);
+  background-color: #031122;
 }
 
 .sysTopRight {
@@ -126,35 +188,48 @@ body.hud > :is(#top, #app, #foot, #alert, #live),
   flex-wrap: wrap;
 }
 
-/* Architect System Window Brackets & Kickers */
+/* Lumines Sharp 0px Double-Framed Panels (Solo Leveling Grading) */
 .sysWin {
   position: relative;
-  background: linear-gradient(
-    145deg,
-    rgba(11, 27, 52, 0.9),
-    rgba(5, 14, 29, 0.94)
+  background-color: rgba(6, 15, 31, 0.88);
+  background-image: linear-gradient(
+    160deg,
+    rgba(12, 30, 60, 0.72),
+    rgba(4, 11, 24, 0.92)
   );
   border: 1px solid var(--line);
-  border-radius: var(--r-md);
+  border-radius: 0;
   box-shadow: var(--shadow-win);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: lumPanelIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .sysWin::before {
   content: "";
   position: absolute;
-  inset: -1px;
+  inset: 5px;
+  border: 1px solid rgba(130, 214, 255, 0.12);
   pointer-events: none;
-  border-radius: inherit;
-  --br: var(--cyan);
-  background:
-    linear-gradient(var(--br), var(--br)) 0 0 / 20px 2px no-repeat,
-    linear-gradient(var(--br), var(--br)) 0 0 / 2px 20px no-repeat,
-    linear-gradient(var(--br), var(--br)) 100% 0 / 20px 2px no-repeat,
-    linear-gradient(var(--br), var(--br)) 100% 0 / 2px 20px no-repeat,
-    linear-gradient(var(--br), var(--br)) 0 100% / 20px 2px no-repeat,
-    linear-gradient(var(--br), var(--br)) 0 100% / 2px 20px no-repeat,
-    linear-gradient(var(--br), var(--br)) 100% 100% / 20px 2px no-repeat,
-    linear-gradient(var(--br), var(--br)) 100% 100% / 2px 20px no-repeat;
+}
+
+.sysWin::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cyan-bright), transparent);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.sysWin:hover {
+  border-color: rgba(140, 224, 255, 0.5);
 }
 
 .sysTag,
@@ -177,10 +252,9 @@ body.hud > :is(#top, #app, #foot, #alert, #live),
   content: "";
   width: 6px;
   height: 6px;
-  transform: rotate(45deg);
   background: currentColor;
   flex: none;
-  opacity: 0.9;
+  opacity: 0.92;
 }
 
 .sysTag.urgent,
@@ -198,7 +272,20 @@ body.hud > :is(#top, #app, #foot, #alert, #live),
   color: var(--clear);
 }
 
-/* Unified Buttons */
+/* Display headings */
+#arrival5 h1,
+.summary5 h1,
+#studio .head4 h1,
+#mentor8 h1,
+#mentor8 h2,
+#qd h2,
+#app h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+/* Unified Lumines 1px Hairline Ghost Buttons & Solid Block CTAs */
 :is(#arrival5, #studio, #qh, #qd, #top, #app, #foot) button {
   display: inline-flex;
   align-items: center;
@@ -207,22 +294,27 @@ body.hud > :is(#top, #app, #foot, #alert, #live),
   min-height: 44px;
   padding: 10px 16px;
   margin: 0;
-  border-radius: var(--r-sm);
-  border: 1px solid var(--line);
-  background: rgba(13, 31, 59, 0.82);
+  border-radius: 0;
+  border: 1px solid rgba(176, 226, 255, 0.62);
+  background-color: rgba(6, 16, 34, 0.8);
   color: var(--txt);
-  font: 600 14px/1.25 var(--font-sans);
+  font: 600 13.5px/1.25 var(--font-sans);
+  letter-spacing: 0.04em;
   transition:
-    background 0.16s ease,
-    border-color 0.16s ease,
-    color 0.16s ease,
-    filter 0.16s ease;
+    background-color 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
 }
 
 :is(#arrival5, #studio, #qh, #qd, #top, #app, #foot)
   button:hover:not(:disabled) {
-  background: rgba(24, 54, 94, 0.9);
-  border-color: var(--line-strong);
+  background-color: var(--royal);
+  border-color: var(--cyan-bright);
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(92, 225, 255, 0.22);
+  transform: translateY(-1px);
 }
 
 :is(#arrival5, #studio, #qh, #qd, #top, #app, #foot) button:disabled {
@@ -232,11 +324,13 @@ body.hud > :is(#top, #app, #foot, #alert, #live),
 
 :is(#arrival5, #studio, #qh, #qd, #top, #app, #foot)
   :is(button.next5, button.main4, button.prime8, button.cta, button.main) {
-  background: linear-gradient(120deg, var(--cyan-bright), var(--cyan));
-  border-color: var(--cyan-bright);
-  color: #031326;
+  background-color: var(--cyan);
+  background-image: linear-gradient(115deg, #9beeff 0%, #5ce1ff 55%, #3dc7f5 100%);
+  border-color: #c7f7ff;
+  color: #031122;
   font-weight: 700;
-  clip-path: var(--chamfer-sm);
+  letter-spacing: 0.05em;
+  border-radius: 0;
   padding: 11px 22px;
 }
 
@@ -248,9 +342,12 @@ body.hud > :is(#top, #app, #foot, #alert, #live),
     button.cta,
     button.main
   ):hover:not(:disabled) {
-  background: linear-gradient(120deg, #c2f5ff, #77e6ff);
-  border-color: #d6f8ff;
-  filter: brightness(1.04);
+  background-color: #9beeff;
+  background-image: linear-gradient(115deg, #c7f7ff 0%, #80e9ff 100%);
+  border-color: #e4fbff;
+  color: #031122;
+  box-shadow: 0 0 24px rgba(92, 225, 255, 0.45);
+  transform: translateY(-1px);
 }
 
 :is(#arrival5, #studio, #qh, #qd) svg:not(.spider6):not(.orb5) {
@@ -629,7 +726,12 @@ dialog::backdrop {
 }
 
 @media (max-width: 760px) {
+  #lumOrb {
+    display: none;
+  }
+
   .sysTopIn {
+    width: 96%;
     padding: 10px 0;
     gap: 10px;
   }
@@ -647,17 +749,19 @@ dialog::backdrop {
     order: 3;
     width: 100%;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 6px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
   }
 
   .phase5 span {
     justify-content: center;
-    padding: 6px 4px;
-    font-size: 11px;
-    gap: 5px;
+    padding: 6px 2px;
+    font-size: 12px;
+    letter-spacing: -0.025em;
+    gap: 4px;
     text-align: center;
     flex-direction: column;
+    overflow-wrap: normal;
   }
 
   .phase5 span b.phaseLabel {
@@ -665,6 +769,7 @@ dialog::backdrop {
     font-weight: 600;
     line-height: 1.15;
     white-space: normal;
+    overflow-wrap: normal;
   }
 
   #qd .qinside {

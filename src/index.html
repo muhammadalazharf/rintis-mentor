@@ -13,6 +13,37 @@
     <link rel="icon" href="/icon.svg" />
   </head>
   <body>
+    <canvas id="lumBg" aria-hidden="true"></canvas>
+    <div id="lumOrb" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none">
+        <rect
+          x="10"
+          y="10"
+          width="44"
+          height="44"
+          class="orbRingA"
+          stroke="currentColor"
+          stroke-width="1"
+        />
+        <rect
+          x="16"
+          y="16"
+          width="32"
+          height="32"
+          class="orbRingB"
+          stroke="currentColor"
+          stroke-width="1"
+          transform="rotate(45 32 32)"
+        />
+        <path
+          d="M32 14 46 32 32 50 18 32Z"
+          fill="rgba(92,225,255,0.2)"
+          stroke="#9beeff"
+          stroke-width="1.4"
+        />
+        <path d="M32 22 39 32 32 42 25 32Z" fill="#9beeff" />
+      </svg>
+    </div>
     <div id="arrival5" hidden></div>
     <div id="studio" hidden></div>
     <div id="qh" hidden></div>

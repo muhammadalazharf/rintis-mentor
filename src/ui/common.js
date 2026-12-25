@@ -219,7 +219,7 @@ const progress = (v, m) =>
   Math.min(100, (100 * v) / m) +
   '%"></i></div>';
 const art =
-  '<svg viewBox="0 0 40 44" fill="none" aria-hidden="true"><path d="M20 1 36 10 32 26 25 31 30 12 20 6 10 12 15 31 8 26 4 10Z" fill="#5cd9ff"/><path d="m20 11 5 4-5 27-5-27z" fill="#a7f5ff"/><path d="M1 15 6 28 16 36 12 37 3 29zM39 15 34 28 24 36 28 37 37 29z" fill="#508efe"/></svg>';
+  '<svg viewBox="0 0 40 44" fill="none" aria-hidden="true"><path d="M20 1 36 10 32 26 25 31 30 12 20 6 10 12 15 31 8 26 4 10Z" fill="#a283fb"/><path d="m20 11 5 4-5 27-5-27z" fill="#b8e6ff"/><path d="M1 15 6 28 16 36 12 37 3 29zM39 15 34 28 24 36 28 37 37 29z" fill="#5e1fc8"/></svg>';
 const txt = [
   ["home", "Dashboard"],
   ["route", "Jalur usaha"],

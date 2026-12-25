@@ -1441,8 +1441,8 @@ function initWorlds5() {
     scene.add(new T.HemisphereLight(0xc2dcff, 0x674769, 1.13));
     let island = group(scene),
       spin = [],
-      fog = hero ? 0x143862 : 0x0a1934;
-    scene.background = new T.Color(0x061025);
+      fog = hero ? 0x2a1452 : 0x160e2e;
+    scene.background = new T.Color(0x0d0919);
     scene.fog = new T.FogExp2(fog, hero ? 0.056 : 0.024);
     let rng = (stage + 4) * 2591;
     function rand() {
@@ -1920,7 +1920,7 @@ function initWorlds5() {
         scene.children
           .filter((m) => m.isSprite)
           .forEach((m) => (m.visible = !closeUp));
-        scene.background = new T.Color(0x061022);
+        scene.background = new T.Color(0x0d0919);
         cam.position.set(
           0,
           cy + (closeUp ? 0.045 : 0.24),
@@ -1928,8 +1928,8 @@ function initWorlds5() {
         );
         cam.lookAt(0, cy, 0);
         if (closeUp) {
-          glow(scene, 0x246ca8, 0, cy, -1.12, 3.7, 0.68);
-          glow(scene, 0x46b8e8, -0.68, cy - 0.18, -1.44, 3.5, 0.22);
+          glow(scene, 0x7c3aed, 0, cy, -1.12, 3.7, 0.7);
+          glow(scene, 0x5ce1ff, -0.68, cy - 0.18, -1.44, 3.5, 0.24);
         }
       }
     }

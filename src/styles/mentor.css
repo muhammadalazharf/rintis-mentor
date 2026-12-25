@@ -18,45 +18,59 @@
 #mentor8 nav.mentorNav8 button {
   min-height: 44px;
   padding: 8px 16px;
-  background-color: rgba(6, 16, 34, 0.6);
-  border: 1px solid rgba(112, 206, 255, 0.2);
+  background-color: rgba(16, 12, 32, 0.68);
+  border: 1px solid rgba(166, 134, 255, 0.24);
   border-radius: 0;
   color: var(--txt-sub);
   font-size: 13.5px;
   transition:
     background-color 0.18s ease,
     border-color 0.18s ease,
-    color 0.18s ease;
+    color 0.18s ease,
+    box-shadow 0.18s ease;
 }
 
 #mentor8 nav.mentorNav8 button:hover {
   color: #ffffff;
   background-color: var(--royal);
-  border-color: var(--cyan-bright);
+  border-color: var(--monarch-bright);
   transform: none;
-  box-shadow: none;
+  box-shadow: 0 0 14px rgba(139, 92, 246, 0.28);
 }
 
 #mentor8 nav.mentorNav8 button[data-m="profile"]:not(.active8) {
-  border-color: rgba(112, 206, 255, 0.36);
-  background-color: rgba(10, 26, 50, 0.72);
+  border-color: rgba(166, 134, 255, 0.42);
+  background-color: rgba(24, 16, 48, 0.78);
   color: var(--txt);
 }
 
 #mentor8 nav.mentorNav8 button.active8,
 #mentor8 nav.mentorNav8 button[data-m="profile"].active8,
 #mentor8 .on8 {
-  background-color: var(--cyan);
-  border-color: var(--cyan-bright);
-  color: #031122;
+  background-color: #b794ff;
+  background-image: linear-gradient(
+    120deg,
+    #d7c2ff 0%,
+    #a57cff 58%,
+    #77c8ff 100%
+  );
+  border-color: #e4d8ff;
+  color: #0c071b;
   font-weight: 700;
+  box-shadow: 0 0 20px rgba(154, 107, 255, 0.36);
 }
 
 #mentor8 nav.mentorNav8 button.active8:hover,
 #mentor8 nav.mentorNav8 button[data-m="profile"].active8:hover {
-  background-color: var(--cyan-bright);
-  border-color: #e4fbff;
-  color: #031122;
+  background-color: #d7c2ff;
+  background-image: linear-gradient(
+    120deg,
+    #efe7ff 0%,
+    #c3a8ff 54%,
+    #95d8ff 100%
+  );
+  border-color: #ffffff;
+  color: #0c071b;
 }
 
 #mentor8 .scopePill8 {
@@ -65,8 +79,8 @@
   gap: 6px;
   padding: 5px 10px;
   border: 1px solid var(--line);
-  border-radius: var(--r-sm);
-  background: rgba(7, 20, 40, 0.85);
+  border-radius: 0;
+  background: rgba(16, 12, 30, 0.88);
   font: 600 12px/1.2 var(--font-mono);
   color: var(--txt-sub);
   max-width: 280px;
@@ -99,7 +113,7 @@
   margin-bottom: 18px;
   border: 1px solid var(--clear-line);
   border-left: 3px solid var(--clear);
-  border-radius: var(--r-sm);
+  border-radius: 0;
   background: var(--clear-bg);
   color: #dffef4;
   font-size: 14px;
@@ -168,11 +182,16 @@
   gap: 20px;
   padding: 16px;
   margin-bottom: 18px;
-  background-color: #091d3c;
+  background-color: #160e2e;
   background-image:
     var(--lum-grid-overlay),
-    linear-gradient(135deg, rgba(22, 68, 136, 0.78), rgba(6, 15, 31, 0.94));
-  background-size: 50px 50px, 100% 100%;
+    radial-gradient(
+      circle at 92% 10%,
+      rgba(225, 85, 112, 0.2),
+      transparent 52%
+    ),
+    linear-gradient(135deg, rgba(68, 30, 140, 0.8), rgba(14, 10, 28, 0.96));
+  background-size: 50px 50px, 100% 100%, 100% 100%;
 }
 
 #mentor8 .portrait9 {
@@ -216,19 +235,26 @@
   gap: 8px;
   padding: 16px;
   min-height: 168px;
-  background-color: rgba(6, 17, 36, 0.85);
+  background-color: rgba(14, 10, 27, 0.86);
+  background-image: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(162, 131, 251, 0.14),
+    transparent 70%
+  );
 }
 
 #mentor8 .picks9 button[aria-pressed="true"] {
-  border-color: var(--cyan-bright);
-  background-color: rgba(20, 64, 122, 0.84);
-  box-shadow: inset 0 0 0 1px rgba(155, 238, 255, 0.42);
+  border-color: var(--monarch-bright);
+  background-color: rgba(61, 29, 134, 0.8);
+  box-shadow:
+    inset 0 0 0 1px rgba(196, 167, 255, 0.48),
+    0 0 20px rgba(139, 92, 246, 0.28);
 }
 
 #mentor8 .picks9 button.customCard9 {
   border-style: dashed;
   border-color: var(--line-strong);
-  background-color: rgba(10, 26, 50, 0.55);
+  background-color: rgba(24, 16, 48, 0.62);
 }
 
 #mentor8 .picks9 b {
@@ -245,7 +271,7 @@
 #mentor8 .picks9 strong {
   margin-top: auto;
   font: 700 12.5px/1.2 var(--font-mono);
-  color: var(--cyan-bright);
+  color: var(--monarch-bright);
 }
 
 #mentor8 #intake8 {
@@ -254,36 +280,52 @@
   border-top: 1px solid var(--line-soft);
 }
 
-/* State-Reactive Directive Window (.focus8) with Lumines Grid-Gradient Overlay */
+/* State-Reactive Directive Window (.focus8) with Shadow Monarch VFX */
 #mentor8 .focus8 {
-  background-color: #0a2044;
+  background-color: #160e2e;
   background-image:
     var(--lum-grid-overlay),
+    radial-gradient(
+      420px circle at var(--mx, 80%) var(--my, 15%),
+      rgba(162, 131, 251, 0.24),
+      transparent 65%
+    ),
     linear-gradient(
       135deg,
-      rgba(23, 74, 148, 0.86) 0%,
-      rgba(10, 29, 62, 0.92) 56%,
-      rgba(5, 13, 28, 0.96) 100%
+      rgba(78, 34, 162, 0.88) 0%,
+      rgba(28, 17, 56, 0.94) 55%,
+      rgba(12, 8, 24, 0.97) 100%
     );
-  background-size: 50px 50px, 100% 100%;
-  border-color: rgba(130, 220, 255, 0.52);
-}
-
-#mentor8 .focus8::after {
-  animation: lumEdgeGlow 4s ease-in-out infinite;
+  background-size: 50px 50px, 100% 100%, 100% 100%;
+  border-color: rgba(196, 167, 255, 0.56);
+  animation:
+    lumPanelIn 0.42s cubic-bezier(0.16, 1, 0.3, 1) both,
+    lumAuraPulse 5.5s ease-in-out infinite;
 }
 
 #mentor8 .focus8.urgent8 {
   border-color: var(--urgent-line);
-  background-color: #261020;
+  background-color: #290d1f;
   background-image:
     var(--lum-grid-overlay),
-    linear-gradient(135deg, rgba(96, 24, 52, 0.88), rgba(14, 18, 36, 0.95));
-  background-size: 50px 50px, 100% 100%;
+    radial-gradient(
+      360px circle at 85% 10%,
+      rgba(225, 85, 112, 0.34),
+      transparent 60%
+    ),
+    linear-gradient(135deg, rgba(116, 22, 56, 0.9), rgba(20, 11, 32, 0.96));
+  background-size: 50px 50px, 100% 100%, 100% 100%;
 }
 
 #mentor8 .focus8.urgent8::after {
-  background: linear-gradient(90deg, transparent, var(--urgent), transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(225, 85, 112, 0.45),
+    #ff9eb0,
+    transparent
+  );
+  background-size: 220% 100%;
 }
 
 #mentor8 .focus8.urgent8 .tag8 {
@@ -292,22 +334,29 @@
 
 #mentor8 .focus8.clear8 {
   border-color: var(--clear-line);
-  background-color: #092930;
+  background-color: #0d242c;
   background-image:
     var(--lum-grid-overlay),
-    linear-gradient(135deg, rgba(16, 78, 86, 0.86), rgba(7, 20, 38, 0.95));
+    linear-gradient(135deg, rgba(18, 86, 94, 0.86), rgba(16, 14, 38, 0.95));
   background-size: 50px 50px, 100% 100%;
 }
 
 #mentor8 .focus8.clear8::after {
-  background: linear-gradient(90deg, transparent, var(--clear), transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(94, 242, 198, 0.45),
+    #c4ffec,
+    transparent
+  );
+  background-size: 220% 100%;
 }
 
 #mentor8 .memory8 {
   margin: 14px 0 16px;
   padding: 12px 15px;
   border-left: 3px solid var(--line-strong);
-  background: rgba(6, 17, 36, 0.72);
+  background: rgba(14, 10, 27, 0.78);
   border-radius: 0;
 }
 
@@ -322,7 +371,7 @@
   padding: 15px 16px;
   border: 1px solid var(--line);
   border-radius: 0;
-  background: rgba(11, 34, 62, 0.65);
+  background: rgba(28, 18, 56, 0.72);
 }
 
 #mentor8 .suggest8 p:last-child {
@@ -345,7 +394,7 @@
 
 #mentor8 .steps8 span {
   font: 700 13px/1 var(--font-mono);
-  color: var(--cyan);
+  color: var(--monarch-bright);
   flex: none;
 }
 
@@ -377,18 +426,25 @@
   margin-top: 16px;
 }
 
-/* Risk Quest Optional Card */
+/* Risk Quest Optional Card (Antique Gold / Ember) */
 #mentor8 .op8 {
   border-color: var(--amber-line);
-  background-color: #24190c;
+  background-color: #261812;
   background-image:
     var(--lum-grid-overlay),
-    linear-gradient(135deg, rgba(66, 42, 16, 0.86), rgba(9, 18, 34, 0.94));
+    linear-gradient(135deg, rgba(98, 52, 24, 0.86), rgba(18, 11, 32, 0.95));
   background-size: 50px 50px, 100% 100%;
 }
 
 #mentor8 .op8::after {
-  background: linear-gradient(90deg, transparent, var(--urgent-amber), transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(244, 178, 102, 0.45),
+    #ffe1a8,
+    transparent
+  );
+  background-size: 220% 100%;
 }
 
 #mentor8 .op8 .tag8,
@@ -420,7 +476,8 @@
     var(--lum-grid),
     radial-gradient(
       circle at 50% 42%,
-      rgba(32, 102, 168, 0.28),
+      rgba(124, 58, 237, 0.34),
+      rgba(114, 200, 255, 0.08) 42%,
       var(--bg-deep) 74%
     );
   background-size: 50px 50px, 100% 100%;
@@ -444,7 +501,8 @@
     var(--lum-grid),
     radial-gradient(
       circle at 50% 42%,
-      rgba(32, 102, 168, 0.28),
+      rgba(124, 58, 237, 0.34),
+      rgba(114, 200, 255, 0.08) 42%,
       var(--bg-deep) 74%
     );
   background-size: 50px 50px, 100% 100%;
@@ -461,7 +519,7 @@
 
 #mentor8 .readyHead8 b {
   font: 700 13px/1 var(--font-mono);
-  color: var(--cyan-bright);
+  color: var(--monarch-bright);
   white-space: nowrap;
 }
 
@@ -476,12 +534,15 @@
   display: block;
   height: 5px;
   border-radius: 0;
-  background: rgba(88, 198, 248, 0.16);
+  background: rgba(166, 134, 255, 0.18);
 }
 
 #mentor8 .readyMeter8 i.lit {
-  background: var(--clear);
-  box-shadow: 0 0 8px rgba(94, 242, 198, 0.45);
+  background-color: var(--clear);
+  background-image: linear-gradient(90deg, #2dd4bf, #5ef2c6, #72c8ff);
+  background-size: 200% 100%;
+  animation: lumBarFlow 3.2s linear infinite;
+  box-shadow: 0 0 10px rgba(94, 242, 198, 0.45);
 }
 
 #mentor8 .gate8 {
@@ -529,7 +590,7 @@
   padding: 14px 16px 4px;
   border: 1px solid var(--line-soft);
   border-radius: var(--r-sm);
-  background: rgba(5, 14, 30, 0.62);
+  background: rgba(14, 10, 27, 0.68);
 }
 
 #mentor8 .groupTitle8 {
@@ -537,7 +598,7 @@
   font: 700 12px/1.2 var(--font-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--cyan);
+  color: var(--monarch-bright);
 }
 
 #mentor8 .e8 {
@@ -560,7 +621,7 @@
   height: 20px;
   margin-top: 2px;
   flex: none;
-  accent-color: var(--cyan);
+  accent-color: var(--monarch);
 }
 
 /* 2-Week Comparison Card (v -> w) */
@@ -578,13 +639,13 @@
   padding: 9px 12px;
   border: 1px solid var(--line-soft);
   border-radius: var(--r-sm);
-  background: rgba(5, 14, 30, 0.72);
+  background: rgba(14, 10, 27, 0.76);
   font-size: 13.5px;
 }
 
 #mentor8 .compareRow8 b {
   font: 700 13px/1.2 var(--font-mono);
-  color: var(--cyan-bright);
+  color: var(--monarch-bright);
   text-align: right;
 }
 
@@ -604,7 +665,7 @@
 
 #mentor8 .period8 b {
   font: 700 13px/1.3 var(--font-mono);
-  color: var(--cyan-bright);
+  color: var(--monarch-bright);
 }
 
 #mentor8 .period8 p {
@@ -617,7 +678,7 @@
   position: relative;
   margin-top: 20px;
   padding-left: 26px;
-  border-left: 1px solid rgba(140, 220, 255, 0.45);
+  border-left: 1px solid rgba(196, 167, 255, 0.45);
 }
 
 #mentor8 .entry8 {
@@ -626,15 +687,24 @@
   margin-bottom: 14px;
   border: 1px solid var(--line);
   border-radius: 0;
-  background-color: rgba(5, 14, 30, 0.82);
+  background-color: rgba(14, 10, 27, 0.84);
+  background-image: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 0%),
+    rgba(139, 92, 246, 0.14),
+    transparent 72%
+  );
   transition:
     border-color 0.18s ease,
-    transform 0.18s ease;
+    transform 0.18s ease,
+    box-shadow 0.2s ease;
 }
 
 #mentor8 .entry8:hover {
-  border-color: var(--cyan-bright);
-  transform: translateX(2px);
+  border-color: var(--monarch-bright);
+  transform: translateX(3px);
+  box-shadow:
+    0 12px 26px rgba(4, 1, 14, 0.42),
+    0 0 16px rgba(139, 92, 246, 0.14);
 }
 
 #mentor8 .entry8::before {
@@ -646,9 +716,9 @@
   height: 10px;
   transform: none;
   border-radius: 0;
-  background: var(--cyan-bright);
-  border: 1px solid #030813;
-  box-shadow: 0 0 10px rgba(92, 225, 255, 0.55);
+  background: var(--monarch-bright);
+  border: 1px solid #090712;
+  box-shadow: 0 0 12px rgba(162, 131, 251, 0.72);
 }
 
 #mentor8 .entry8::after {
@@ -658,7 +728,7 @@
   top: 24px;
   width: 26px;
   height: 1px;
-  background: rgba(140, 220, 255, 0.45);
+  background: rgba(196, 167, 255, 0.45);
 }
 
 #mentor8 .entryHead8 {
@@ -676,8 +746,8 @@
   font: 700 12px/1.3 var(--font-mono);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--cyan-bright);
-  background: var(--cyan-dim);
+  color: var(--monarch-bright);
+  background: var(--monarch-dim);
 }
 
 #mentor8 .badge8.warn {
@@ -723,7 +793,7 @@
 
 #mentor8 summary {
   cursor: pointer;
-  color: var(--cyan-bright);
+  color: var(--monarch-bright);
   font-weight: 600;
   font-size: 14px;
 }
@@ -778,7 +848,7 @@
   font-family: var(--font-mono);
   font-size: 15px;
   letter-spacing: 0.04em;
-  color: var(--cyan-bright);
+  color: var(--monarch-bright);
 }
 #mentor8 #poin8 p {
   margin: 8px 0 0;
@@ -798,14 +868,21 @@
   padding: 12px 14px;
   border: 1px solid var(--line);
   border-radius: 0;
-  background-color: var(--bg-input);
+  background-color: rgba(14, 10, 27, 0.84);
+  background-image: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 0%),
+    rgba(139, 92, 246, 0.14),
+    transparent 72%
+  );
   transition:
     transform 0.18s ease,
-    border-color 0.18s ease;
+    border-color 0.18s ease,
+    box-shadow 0.2s ease;
 }
 #mentor8 .lencana8 li:hover {
-  border-color: var(--cyan-bright);
+  border-color: var(--monarch-bright);
   transform: translateX(3px);
+  box-shadow: 0 0 16px rgba(139, 92, 246, 0.14);
 }
 #mentor8 .lencana8 li > span {
   flex: none;
@@ -815,8 +892,8 @@
   place-items: center;
   border: 1px solid var(--line);
   border-radius: 0;
-  background: var(--cyan-dim);
-  color: var(--cyan-bright);
+  background: var(--monarch-dim);
+  color: var(--monarch-bright);
   font: 700 16px/1 var(--font-mono);
 }
 #mentor8 .lencana8 b {
@@ -839,6 +916,7 @@
 #mentor8 .lencana8 .dapat8 {
   border-color: var(--clear-line);
   background-color: var(--clear-bg);
+  background-image: none;
 }
 #mentor8 .lencana8 .dapat8 > span {
   border-color: var(--clear-line);
@@ -851,6 +929,7 @@
 #mentor8 .lencana8 .siap8 {
   border-color: var(--amber-line);
   background-color: var(--amber-bg);
+  background-image: none;
 }
 #mentor8 .lencana8 .siap8 > span {
   border-color: var(--amber-line);

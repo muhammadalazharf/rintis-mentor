@@ -696,3 +696,88 @@
     flex: 1 1 140px;
   }
 }
+
+/* Poin & lencana (mentor/rewards.js) */
+#mentor8 #poin8 h3 {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  color: var(--cyan-bright);
+}
+#mentor8 #poin8 p {
+  margin: 8px 0 0;
+  color: var(--txt-sub);
+}
+#mentor8 .lencana8 {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+#mentor8 .lencana8 li {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 12px 14px;
+  border: 1px solid var(--line-soft);
+  background: var(--bg-input);
+  clip-path: var(--chamfer-sm);
+}
+#mentor8 .lencana8 li > span {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  background: var(--cyan-dim);
+  color: var(--cyan-bright);
+  font: 700 16px/1 var(--font-mono);
+  clip-path: var(--chamfer-sm);
+}
+#mentor8 .lencana8 b {
+  display: block;
+  color: var(--txt);
+  font-size: 16px;
+  line-height: 1.35;
+}
+#mentor8 .lencana8 p {
+  margin: 2px 0 4px;
+  color: var(--txt-sub);
+  font-size: 14px;
+}
+#mentor8 .lencana8 em {
+  font: 700 12px/1.4 var(--font-mono);
+  letter-spacing: 0.04em;
+  font-style: normal;
+  color: var(--txt-mut);
+}
+#mentor8 .lencana8 .dapat8 {
+  border-color: var(--clear-line);
+  background: var(--clear-bg);
+}
+#mentor8 .lencana8 .dapat8 > span {
+  border-color: var(--clear-line);
+  background: var(--clear);
+  color: var(--bg-void);
+}
+#mentor8 .lencana8 .dapat8 em {
+  color: var(--clear);
+}
+#mentor8 .lencana8 .siap8 {
+  border-color: var(--amber-line);
+  background: var(--amber-bg);
+}
+#mentor8 .lencana8 .siap8 > span {
+  border-color: var(--amber-line);
+  color: var(--gold);
+  background: transparent;
+}
+#mentor8 .lencana8 .siap8 em {
+  color: var(--gold);
+}
+#mentor8 #claim8 {
+  margin-top: 12px;
+}

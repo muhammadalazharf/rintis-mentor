@@ -64,8 +64,7 @@ function getLook() {
     let n = data().look?.[k];
     if (Number.isInteger(n) && usable4(k, n)) x[k] = n;
   }
-  let j = data().equipped7;
-  x.relic7 = [1, 2].includes(j) && done("r" + (j - 1)) ? j : 0;
+  x.relic7 = 0;
   return x;
 }
 function impact() {
@@ -396,7 +395,7 @@ function assessment() {
     "Quest penentu",
     "<p>" +
       esc(z.label || "Keputusan usaha") +
-      "</p><p>XP mencatat progres belajar. Relik dan bonus atribut hanya terbuka untuk tugas prioritas dengan bukti. Ambil hadiah sebelum memulai percobaan baru.</p>" +
+      "</p><p>Poin mencatat progres belajar. Lencana dan bonus atribut hanya terbuka untuk tugas prioritas dengan bukti. Ambil hadiah sebelum memulai percobaan baru.</p>" +
       (z.d
         ? note(
             "Bukti kelompok · " +
@@ -677,25 +676,6 @@ function wardrobe() {
             "</select></label>",
         )
         .join("") +
-      (specials7.some((v, i) => done("r" + i))
-        ? '<label class="wideOpt">Relik Risk Quest<select data-fit="relic" id="fitrelic7"><option value="0">Lepas relik</option>' +
-          specials7
-            .map((v, i) =>
-              done("r" + i)
-                ? '<option value="' +
-                  (i + 1) +
-                  '" ' +
-                  (baseLook.relic7 === i + 1 ? "selected" : "") +
-                  ">" +
-                  v.gift +
-                  "</option>"
-                : "",
-            )
-            .join("") +
-          "</select></label>"
-        : '<div class="wideOpt qnote">Set awal terkunci sesuai identitas. Tantangan lapangan opsional dapat membuka relik tambahan seperti ' +
-          esc(specials7.map((v) => v.gift).join(" & ")) +
-          ".</div>") +
       '<div id="lockhint" role="status"></div>' +
       act(bt("applylook", "Pakai", "cta"), bt("close", "Kembali")) +
       "</div></div>",
@@ -705,7 +685,6 @@ function wardrobe() {
 }
 function fitLook() {
   if (!$("forgeview")) return;
-  if ($("fitrelic7")) baseLook.relic7 = +$("fitrelic7").value;
   let locked = [];
   for (let k of ["gear", "weap"]) {
     let n = +$("fit" + k).value;
@@ -726,7 +705,6 @@ function applyLook() {
   for (let k of ["gear", "weap"]) {
     if (!usable4(k, baseLook[k])) return;
   }
-  data().equipped7 = baseLook.relic7 || 0;
   data().look = { gear: baseLook.gear, weap: baseLook.weap };
   storeQ();
   refresh();

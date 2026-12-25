@@ -116,7 +116,7 @@ function doAction(action) {
       orders() +
       " pesanan · " +
       xp[s.g] +
-      " XP\n" +
+      " poin\n" +
       Array.from(document.querySelectorAll(".entry"), (x) => x.innerText).join(
         "\n\n",
       );
@@ -269,7 +269,7 @@ function doAction(action) {
   if (act === "draft") {
     capture();
     save();
-    $("err").textContent = notice || "Draf tersimpan. XP tidak berubah.";
+    $("err").textContent = notice || "Draf tersimpan. Poin tidak berubah.";
     return;
   }
   if (act === "returnTalk") {
@@ -531,7 +531,7 @@ function doAction(action) {
   if (
     act === "retry" &&
     confirm(
-      "Arsipkan percobaan ini? XP tetap. Catatan tetap berada di kelompok asal.",
+      "Arsipkan percobaan ini? poin tetap. Catatan tetap berada di kelompok asal.",
     )
   ) {
     archive();

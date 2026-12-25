@@ -1,8 +1,8 @@
 const specials7 = [
   {
     name: "Duel dua rancangan",
-    gift: "Mahkota Surya",
-    gain: 150,
+    gift: "Dua Versi Diuji",
+    gain: 30,
     sk: 3,
     side: 5,
     signal:
@@ -28,8 +28,8 @@ const specials7 = [
   },
   {
     name: "Uji batas tawaran",
-    gift: "Sayap Fajar",
-    gain: 225,
+    gift: "Batas Tawaran Jelas",
+    gain: 30,
     sk: 1,
     side: 4,
     signal:
@@ -153,7 +153,7 @@ function banner7() {
     esc(z.signal) +
     "</p><b>+" +
     z.gain +
-    " XP · " +
+    " poin · " +
     z.gift +
     " · ± " +
     z.time +
@@ -231,12 +231,12 @@ function open7() {
       z.gift +
       " · +" +
       z.gain +
-      " XP</b><br>" +
+      " poin</b><br>" +
       attributes[z.sk] +
       " +3 · " +
       attributes[z.side] +
       " +2 · Otomatis dipakai avatar</div>" +
-      "<p>Tidak perlu belanja. Tolak atau hentikan tanpa kehilangan XP. Jika izin berakhir, hentikan kontak. Peluang berlaku hanya selama kondisi dan versi ini sama.</p>" +
+      "<p>Tidak perlu belanja. Tolak atau hentikan tanpa kehilangan poin. Jika izin berakhir, hentikan kontak. Peluang berlaku hanya selama kondisi dan versi ini sama.</p>" +
       (accepted
         ? '<div class="report7"><label>Hasil yang diamati<select id="out7"><option value="">Pilih satu hasil</option>' +
           z.results
@@ -346,7 +346,7 @@ function handle7(cmd) {
     z.gift + " terpasang",
     '<h3 class="qgold">+' +
       z.gain +
-      " XP</h3><p>" +
+      " poin</h3><p>" +
       esc(answer) +
       "</p>" +
       note(esc(feedback)) +
@@ -512,7 +512,7 @@ function trial(i) {
     note(esc(g.ctx) + " · " + esc(g.t) + "<br>" + link) +
       "<p>" +
       task +
-      " Pilih satu jawaban. Jawaban benar pertama memberi 25 XP latihan dan tidak memengaruhi catatan pelanggan.</p>" +
+      " Pilih satu jawaban. Jawaban benar pertama memberi 25 poin latihan dan tidak memengaruhi catatan pelanggan.</p>" +
       perm
         .map((n, j) =>
           bt(

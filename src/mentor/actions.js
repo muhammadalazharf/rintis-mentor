@@ -57,6 +57,7 @@ function paint8() {
       ? '<div class="flash8" role="status">' + esc(notice || flash8) + "</div>"
       : "") +
     body +
+    (screen === "today" ? panelPoin() : "") +
     "<footer>RINTIS · Pendamping berbasis aturan dan laporanmu. Data lokal di peramban ini. Unduh jurnal untuk menyimpan salinan.</footer></div></div>";
   if ($("avpreview")) Worlds.attach($("avpreview"), getLook());
   if (
@@ -106,6 +107,7 @@ function log8(d, title, obs, outcome = "", follow = true) {
   if (follow) d.entry = { obs, outcome };
 }
 function persist8(msg, next = "today") {
+  msg = [pesanPoin(), msg].filter(Boolean).join(" ");
   save();
   if (!blocked) navigate8(next, msg);
 }
@@ -144,6 +146,7 @@ h.addEventListener("click", (e) => {
   if (!cmd || !safe()) return;
   let [k, arg] = cmd.split(":"),
     d = s.desk;
+  poinAwal = points();
   if (
     starting4 ||
     !identified9() ||
@@ -180,7 +183,7 @@ h.addEventListener("click", (e) => {
     log8(
       d,
       "Peluang dilewati",
-      "Tidak ada perubahan pada pesanan atau hadiah.",
+      "Tidak ada perubahan pada pesanan atau poin.",
       "",
       false,
     );
@@ -322,6 +325,7 @@ h.addEventListener("submit", (e) => {
     d = s.desk,
     m = f.querySelector(".e8"),
     t = active9(d) && current8(d);
+  poinAwal = points();
   function fail(k, msg) {
     m.textContent = msg;
     f.elements.namedItem(k)?.focus();
@@ -483,7 +487,14 @@ h.addEventListener("submit", (e) => {
         money(w.price - w.cost) +
           " kontribusi per pesanan sebelum biaya tetap.",
       );
+      if (!edit) tandaiPoin(d, "minggu");
       return persist8("Angka diperbarui. Arahan sudah ditinjau ulang.");
+    }
+    if (f.id === "claim8") {
+      let badge = +f.dataset.badge,
+        salah = ambilLencana(badge, a.obs, a.act, !!a.real);
+      if (salah) fail("obs", salah);
+      return persist8("Selamat, lencana " + LENCANA[badge].nama + " didapat.");
     }
     if (f.id === "funnel8") {
       let c = line("channel", 1),
@@ -561,6 +572,7 @@ h.addEventListener("submit", (e) => {
     if (f.id === "unblock8") {
       if (result !== "again") d.block = null;
       log8(d, "Tinjau hambatan", obs, label);
+      if (result === "resume") tandaiPoin(d, "hambatan");
       return persist8(
         "",
         result === "review" ? "edit" : result === "again" ? "block" : "today",
@@ -591,7 +603,6 @@ h.addEventListener("submit", (e) => {
         );
       let sp = specials7[r.type];
       r.state = "closed";
-      data().equipped7 = r.type + 1;
       data().log.push({
         id: "r" + r.type,
         gain: sp.gain,
@@ -607,7 +618,9 @@ h.addEventListener("submit", (e) => {
             : "pitch";
       log8(d, "Uji lapangan · " + sp.gift, obs + " • " + dec, label);
       return persist8(
-        sp.gift + " diperoleh. Laporan tidak mengubah angka penjualan.",
+        "Lencana " +
+          sp.gift +
+          " didapat. Laporan tidak mengubah angka penjualan.",
       );
     }
     if (f.id === "report8") {
@@ -628,6 +641,7 @@ h.addEventListener("submit", (e) => {
       if (d.complaint && d.next !== "process") d.next = "service";
       if (result === "review" && t.k === "deliver") d.p.stage = "run";
       log8(d, t.title, obs, label);
+      tandaiPoin(d, "lapor", t.k, result);
       return persist8(
         "Laporan dicatat. " +
           (result === "wait"

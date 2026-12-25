@@ -396,7 +396,7 @@ function bRender(msg = "") {
   const yes = d.total < 60 ? Bayes.decide(d.y + 1, d.n) : d,
     no = d.total < 60 ? Bayes.decide(d.y, d.n + 1) : d;
   $("bMode").textContent = lab
-    ? "Eksperimen sementara · tanpa XP"
+    ? "Eksperimen sementara · tanpa poin"
     : "Level 3 · " + mode;
   const sel = lab
     ? '<div class="row">' +
@@ -554,7 +554,7 @@ function bRender(msg = "") {
     (lab
       ? "Data eksperimen dihapus saat dibuka ulang."
       : notice ||
-        "Hitungan terpisah per mode, ide, segmen dan putaran. Tidak mengubah XP, izin menawarkan, atau transaksi.") +
+        "Hitungan terpisah per mode, ide, segmen dan putaran. Tidak mengubah poin, izin menawarkan, atau transaksi.") +
     "</small></div>" +
     labCard(d) +
     "</div>";

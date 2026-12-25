@@ -145,7 +145,7 @@ function done(id) {
   return data().log.some((x) => x.id === id);
 }
 function points() {
-  return xp[s.g] + data().log.reduce((v, r) => v + r.gain, 0);
+  return xp[s.g] + poinMentor() + data().log.reduce((v, r) => v + r.gain, 0);
 }
 function lv() {
   return 1 + Math.floor(points() / 100);

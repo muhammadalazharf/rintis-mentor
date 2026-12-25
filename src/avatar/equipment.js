@@ -9,7 +9,7 @@ const prizes = [
   },
   {
     kind: "weap",
-    n: 2,
+    n: 3,
     title: "Tongkat Prisma",
     quest: "Uji kegunaan contoh",
     sk: 3,
@@ -25,7 +25,7 @@ const prizes = [
   },
   {
     kind: "weap",
-    n: 3,
+    n: 4,
     title: "Pedang Fajar",
     quest: "Validasi keputusan calon pembeli",
     sk: 5,
@@ -615,17 +615,23 @@ const options3 = {
   cut: ["Tudung", "Rambut duri", "Kuncir", "Mahkota tanduk"],
   face: ["Sawo muda", "Terang", "Cokelat", "Gelap"],
   shade: ["Perak", "Hitam", "Kastanye", "Tembaga", "Lavender"],
-  aura: ["Es biru", "Amethyst", "Bara", "Zamrud"],
+  aura: ["Monarch Ungu", "Es Biru", "Blood Moon", "Zamrud"],
   gear: [
-    "Jubah Malam",
-    "Jubah Nebula",
-    "Jubah Merah",
-    "Jubah Giok",
+    "Mantel Monarch",
+    "Mantel Crimson",
+    "Mantel Arsitek",
+    "Mantel Zamrud",
     "Jubah Penjejak",
     "Zirah Niaga",
     "Mantel Astral",
   ],
-  weap: ["Tongkat Arus", "Bilah Baja", "Tongkat Prisma", "Pedang Fajar"],
+  weap: [
+    "Belati Bayangan",
+    "Katana Bayangan",
+    "Tanpa Senjata",
+    "Tongkat Prisma",
+    "Pedang Fajar",
+  ],
 };
 const optionLabels = {
   body: "Postur",

@@ -16,7 +16,7 @@ body.hud > :is(#top, #app, #foot, #alert, #live),
   overflow: hidden;
 }
 
-/* Persistent Ambient Starfield & Floating Sentinel Orb */
+/* Persistent Ambient Starfield, Plasma Aura & Floating Sentinel Orb */
 #lumBg {
   position: fixed;
   inset: 0;
@@ -26,18 +26,53 @@ body.hud > :is(#top, #app, #foot, #alert, #live),
   z-index: 0;
 }
 
+#lumAura {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(
+      720px 360px at 50% 0%,
+      rgba(225, 85, 112, 0.14),
+      transparent 64%
+    ),
+    radial-gradient(
+      640px 520px at 8% 78%,
+      rgba(139, 92, 246, 0.16),
+      transparent 62%
+    ),
+    radial-gradient(
+      620px 520px at 92% 28%,
+      rgba(94, 31, 200, 0.16),
+      transparent 64%
+    ),
+    repeating-linear-gradient(
+      180deg,
+      rgba(196, 167, 255, 0.018) 0px,
+      rgba(196, 167, 255, 0.018) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  animation: lumAuraDrift 11s ease-in-out infinite alternate;
+}
+
 #lumOrb {
   position: fixed;
-  right: 20px;
-  bottom: 20px;
-  width: 54px;
-  height: 54px;
-  color: var(--cyan);
+  right: 12px;
+  bottom: 12px;
+  width: 38px;
+  height: 38px;
+  color: var(--monarch-bright);
   pointer-events: none;
   z-index: 12;
-  opacity: 0.86;
-  filter: drop-shadow(0 0 14px rgba(92, 225, 255, 0.45));
+  opacity: 0.84;
+  filter: drop-shadow(0 0 14px rgba(162, 131, 251, 0.62));
   animation: lumFloat 5.2s ease-in-out infinite;
+}
+
+#lumOrb.vfxBurst {
+  animation: lumOrbBurst 0.34s ease-out;
 }
 
 #lumOrb svg {
@@ -67,15 +102,36 @@ body.hud > :is(#top, #app, #foot, #alert, #live),
   z-index: 1;
 }
 
-/* Unified Topbar & 4-Phase Sync Stepper (Lumines Frosted Full-Block) */
+/* Unified Topbar & 4-Phase Sync Stepper (Shadow Monarch Frosted Full-Block) */
 .sysTop {
   position: sticky;
   top: 0;
   z-index: 25;
-  background-color: rgba(3, 8, 19, 0.76);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background-color: rgba(9, 7, 18, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--line);
+  box-shadow: 0 8px 32px rgba(5, 2, 14, 0.55);
+}
+
+.sysTop::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(139, 92, 246, 0.35) 20%,
+    #c4a7ff 50%,
+    rgba(114, 200, 255, 0.75) 68%,
+    transparent 100%
+  );
+  background-size: 220% 100%;
+  animation: lumEdgeSweep 7.5s linear infinite;
+  pointer-events: none;
 }
 
 .sysTopIn {
@@ -107,7 +163,8 @@ body.hud > :is(#top, #app, #foot, #alert, #live),
   width: 32px;
   height: 36px;
   flex: none;
-  filter: drop-shadow(0 0 8px rgba(92, 225, 255, 0.35));
+  filter: drop-shadow(0 0 10px rgba(162, 131, 251, 0.55))
+    drop-shadow(0 0 6px rgba(114, 200, 255, 0.28));
 }
 
 .sysBrand small {
@@ -115,7 +172,7 @@ body.hud > :is(#top, #app, #foot, #alert, #live),
   margin-top: 3px;
   font: 600 12px/1.2 var(--font-mono);
   letter-spacing: 0.14em;
-  color: var(--cyan);
+  color: var(--monarch-bright);
 }
 
 .phase5 {
@@ -131,16 +188,17 @@ body.hud > :is(#top, #app, #foot, #alert, #live),
   gap: 8px;
   min-height: 44px;
   padding: 8px 14px;
-  border: 1px solid rgba(112, 206, 255, 0.16);
+  border: 1px solid rgba(166, 134, 255, 0.22);
   border-radius: 0;
-  background-color: rgba(6, 16, 34, 0.55);
+  background-color: rgba(16, 12, 32, 0.68);
   color: var(--txt-mut);
   font: 600 12.5px/1.2 var(--font-sans);
   white-space: nowrap;
   transition:
     background-color 0.18s ease,
     border-color 0.18s ease,
-    color 0.18s ease;
+    color 0.18s ease,
+    box-shadow 0.18s ease;
 }
 
 .phase5 i {
@@ -150,15 +208,15 @@ body.hud > :is(#top, #app, #foot, #alert, #live),
   height: 24px;
   font: 700 12px/1 var(--font-mono);
   font-style: normal;
-  border: 1px solid rgba(138, 165, 196, 0.35);
+  border: 1px solid rgba(166, 134, 255, 0.34);
   border-radius: 0;
   color: var(--txt-mut);
-  background-color: rgba(8, 22, 44, 0.85);
+  background-color: rgba(20, 14, 42, 0.88);
 }
 
 .phase5 .done5 {
   border-color: var(--clear-line);
-  background-color: rgba(11, 48, 52, 0.52);
+  background-color: rgba(12, 46, 52, 0.56);
   color: var(--clear);
 }
 
@@ -169,16 +227,23 @@ body.hud > :is(#top, #app, #foot, #alert, #live),
 }
 
 .phase5 .here5 {
-  color: #031122;
+  color: #0c071b;
   font-weight: 700;
-  border-color: var(--cyan-bright);
-  background-color: var(--cyan);
+  border-color: #e4d8ff;
+  background-color: #b794ff;
+  background-image: linear-gradient(
+    120deg,
+    #d7c2ff 0%,
+    #a57cff 58%,
+    #77c8ff 100%
+  );
+  box-shadow: 0 0 22px rgba(154, 107, 255, 0.38);
 }
 
 .phase5 .here5 i {
-  border-color: #031122;
-  color: var(--cyan-bright);
-  background-color: #031122;
+  border-color: #0c071b;
+  color: #d7c2ff;
+  background-color: #0c071b;
 }
 
 .sysTopRight {
@@ -188,31 +253,34 @@ body.hud > :is(#top, #app, #foot, #alert, #live),
   flex-wrap: wrap;
 }
 
-/* Lumines Sharp 0px Double-Framed Panels (Solo Leveling Grading) */
+/* Reactive Sharp 0px Double-Framed Panels (Shadow Monarch Grading) */
 .sysWin {
   position: relative;
-  background-color: rgba(6, 15, 31, 0.88);
-  background-image: linear-gradient(
-    160deg,
-    rgba(12, 30, 60, 0.72),
-    rgba(4, 11, 24, 0.92)
-  );
+  background-color: rgba(16, 12, 30, 0.88);
+  background-image:
+    radial-gradient(
+      360px circle at var(--mx, 50%) var(--my, 0%),
+      rgba(162, 131, 251, 0.16),
+      rgba(114, 200, 255, 0.05) 45%,
+      transparent 72%
+    ),
+    linear-gradient(160deg, rgba(32, 22, 62, 0.78), rgba(11, 8, 22, 0.94));
   border: 1px solid var(--line);
   border-radius: 0;
   box-shadow: var(--shadow-win);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  animation: lumPanelIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: lumPanelIn 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
   transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+    border-color 0.22s ease,
+    box-shadow 0.22s ease;
 }
 
 .sysWin::before {
   content: "";
   position: absolute;
   inset: 5px;
-  border: 1px solid rgba(130, 214, 255, 0.12);
+  border: 1px solid rgba(186, 158, 255, 0.14);
   pointer-events: none;
 }
 
@@ -222,14 +290,25 @@ body.hud > :is(#top, #app, #foot, #alert, #live),
   left: 0;
   right: 0;
   top: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--cyan-bright), transparent);
-  opacity: 0.55;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(162, 131, 251, 0.25) 25%,
+    #e5dcff 50%,
+    #72c8ff 64%,
+    transparent 100%
+  );
+  background-size: 220% 100%;
+  animation: lumEdgeSweep 5.5s ease-in-out infinite;
   pointer-events: none;
 }
 
 .sysWin:hover {
-  border-color: rgba(140, 224, 255, 0.5);
+  border-color: rgba(196, 167, 255, 0.62);
+  box-shadow:
+    0 24px 64px rgba(4, 1, 16, 0.72),
+    0 0 26px rgba(139, 92, 246, 0.18);
 }
 
 .sysTag,
@@ -244,7 +323,7 @@ body.hud > :is(#top, #app, #foot, #alert, #live),
   font: 700 12px/1.35 var(--font-mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--cyan);
+  color: var(--monarch-bright);
 }
 
 .sysTag::before,
@@ -254,7 +333,7 @@ body.hud > :is(#top, #app, #foot, #alert, #live),
   height: 6px;
   background: currentColor;
   flex: none;
-  opacity: 0.92;
+  animation: lumPulseDot 3s ease-in-out infinite;
 }
 
 .sysTag.urgent,
@@ -285,7 +364,7 @@ body.hud > :is(#top, #app, #foot, #alert, #live),
   letter-spacing: 0.02em;
 }
 
-/* Unified Lumines 1px Hairline Ghost Buttons & Solid Block CTAs */
+/* Kinetic 1px Hairline Ghost Buttons & Monarch Plasma Sweep CTAs */
 :is(#arrival5, #studio, #qh, #qd, #top, #app, #foot) button {
   display: inline-flex;
   align-items: center;
@@ -295,26 +374,33 @@ body.hud > :is(#top, #app, #foot, #alert, #live),
   padding: 10px 16px;
   margin: 0;
   border-radius: 0;
-  border: 1px solid rgba(176, 226, 255, 0.62);
-  background-color: rgba(6, 16, 34, 0.8);
+  border: 1px solid rgba(196, 167, 255, 0.52);
+  background-color: rgba(18, 13, 36, 0.84);
   color: var(--txt);
   font: 600 13.5px/1.25 var(--font-sans);
   letter-spacing: 0.04em;
   transition:
-    background-color 0.18s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.18s ease,
-    color 0.18s ease,
+    background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s ease,
+    color 0.2s ease,
     transform 0.18s ease,
-    box-shadow 0.18s ease;
+    box-shadow 0.2s ease;
 }
 
 :is(#arrival5, #studio, #qh, #qd, #top, #app, #foot)
   button:hover:not(:disabled) {
   background-color: var(--royal);
-  border-color: var(--cyan-bright);
+  border-color: var(--monarch-bright);
   color: #ffffff;
-  box-shadow: 0 0 18px rgba(92, 225, 255, 0.22);
-  transform: translateY(-1px);
+  box-shadow:
+    0 0 22px rgba(139, 92, 246, 0.38),
+    inset 0 0 12px rgba(114, 200, 255, 0.16);
+  transform: translateY(-2px);
+}
+
+:is(#arrival5, #studio, #qh, #qd, #top, #app, #foot)
+  button:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
 }
 
 :is(#arrival5, #studio, #qh, #qd, #top, #app, #foot) button:disabled {
@@ -324,14 +410,38 @@ body.hud > :is(#top, #app, #foot, #alert, #live),
 
 :is(#arrival5, #studio, #qh, #qd, #top, #app, #foot)
   :is(button.next5, button.main4, button.prime8, button.cta, button.main) {
-  background-color: var(--cyan);
-  background-image: linear-gradient(115deg, #9beeff 0%, #5ce1ff 55%, #3dc7f5 100%);
-  border-color: #c7f7ff;
-  color: #031122;
+  position: relative;
+  overflow: hidden;
+  background-color: #b794ff;
+  background-image: linear-gradient(
+    115deg,
+    #e1d4ff 0%,
+    #b18bff 50%,
+    #74caff 100%
+  );
+  border-color: #ece4ff;
+  color: #0c071b;
   font-weight: 700;
   letter-spacing: 0.05em;
   border-radius: 0;
   padding: 11px 22px;
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.34);
+}
+
+:is(#arrival5, #studio, #qh, #qd, #top, #app, #foot)
+  :is(button.next5, button.main4, button.prime8, button.cta, button.main)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 48%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.52),
+    transparent
+  );
+  transform: translateX(-140%) skewX(-24deg);
+  pointer-events: none;
 }
 
 :is(#arrival5, #studio, #qh, #qd, #top, #app, #foot)
@@ -342,12 +452,30 @@ body.hud > :is(#top, #app, #foot, #alert, #live),
     button.cta,
     button.main
   ):hover:not(:disabled) {
-  background-color: #9beeff;
-  background-image: linear-gradient(115deg, #c7f7ff 0%, #80e9ff 100%);
-  border-color: #e4fbff;
-  color: #031122;
-  box-shadow: 0 0 24px rgba(92, 225, 255, 0.45);
-  transform: translateY(-1px);
+  background-color: #d7c2ff;
+  background-image: linear-gradient(
+    115deg,
+    #f0e8ff 0%,
+    #c6adff 48%,
+    #8ed5ff 100%
+  );
+  border-color: #ffffff;
+  color: #0c071b;
+  box-shadow:
+    0 0 30px rgba(162, 131, 251, 0.58),
+    0 0 12px rgba(114, 200, 255, 0.35);
+  transform: translateY(-2px);
+}
+
+:is(#arrival5, #studio, #qh, #qd, #top, #app, #foot)
+  :is(
+    button.next5,
+    button.main4,
+    button.prime8,
+    button.cta,
+    button.main
+  ):hover:not(:disabled)::after {
+  animation: lumBtnSheen 0.68s ease-out;
 }
 
 :is(#arrival5, #studio, #qh, #qd) svg:not(.spider6):not(.orb5) {
@@ -364,24 +492,26 @@ body.hud > :is(#top, #app, #foot, #alert, #live),
   min-height: 44px;
   padding: 10px 13px;
   margin-top: 6px;
-  border-radius: var(--r-sm);
+  border-radius: 0;
   border: 1px solid var(--line);
   background: var(--bg-input);
   color: var(--txt);
   font: 400 15px/1.45 var(--font-sans);
-  transition: border-color 0.15s ease;
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
 }
 
 :is(#arrival5, #studio, #qh, #qd, #app)
   :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea):focus {
   outline: none;
-  border-color: var(--cyan);
-  box-shadow: 0 0 0 2px rgba(92, 225, 255, 0.22);
+  border-color: var(--monarch-bright);
+  box-shadow: 0 0 0 2px rgba(162, 131, 251, 0.32);
 }
 
 :is(#arrival5, #studio, #qh, #qd, #app)
   :is(input, textarea)::placeholder {
-  color: #7c97b8;
+  color: #8f84b8;
 }
 
 :is(#arrival5, #studio, #qh, #qd, #app) textarea {
@@ -391,7 +521,7 @@ body.hud > :is(#top, #app, #foot, #alert, #live),
 
 :is(#arrival5, #studio, #qh, #qd, #app) [aria-invalid="true"] {
   border-color: var(--urgent) !important;
-  box-shadow: 0 0 0 2px rgba(255, 100, 124, 0.22);
+  box-shadow: 0 0 0 2px rgba(242, 85, 118, 0.28);
 }
 
 /* Unified Modal Dialogs (#qd & #bayes) */
@@ -400,17 +530,20 @@ dialog {
   max-width: 96vw;
   max-height: 92vh;
   padding: 0;
-  background: linear-gradient(155deg, #0b1b35, #050f20);
+  background-color: #110c22;
+  background-image: linear-gradient(155deg, #17112b, #0c081a);
   color: var(--txt);
   border: 1px solid var(--line-strong);
-  border-radius: var(--r-md);
-  box-shadow: 0 24px 70px rgba(0, 4, 16, 0.78);
+  border-radius: 0;
+  box-shadow:
+    0 24px 74px rgba(4, 1, 16, 0.82),
+    0 0 32px rgba(139, 92, 246, 0.16);
   font: 15px/1.55 var(--font-sans);
 }
 
 dialog::backdrop {
-  background: rgba(1, 6, 16, 0.8);
-  backdrop-filter: blur(5px);
+  background: rgba(6, 3, 14, 0.82);
+  backdrop-filter: blur(7px);
 }
 
 #qd.wide5[open] {
@@ -468,24 +601,24 @@ dialog::backdrop {
   min-width: 44px;
   min-height: 44px;
   padding: 8px 10px;
-  background: rgba(10, 26, 48, 0.65);
+  background-color: rgba(26, 18, 52, 0.78);
   border: 1px solid var(--line);
   color: var(--txt-sub);
 }
 
 #qd .plain:hover {
   color: var(--txt);
-  border-color: var(--cyan);
+  border-color: var(--monarch-bright);
 }
 
 #qd .qnote {
   margin: 14px 0;
   padding: 12px 14px;
-  border-left: 3px solid var(--cyan);
-  background: rgba(15, 42, 74, 0.55);
+  border-left: 3px solid var(--monarch-bright);
+  background: rgba(26, 18, 52, 0.78);
   color: var(--txt-sub);
   font-size: 14px;
-  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  border-radius: 0;
 }
 
 #qd .qoutline {
@@ -516,7 +649,7 @@ dialog::backdrop {
 
 #qd .qmono {
   font: 600 12.5px/1.3 var(--font-mono);
-  color: var(--cyan-bright);
+  color: var(--monarch-bright);
   letter-spacing: 0.04em;
 }
 
@@ -537,8 +670,16 @@ dialog::backdrop {
   position: relative;
   height: 360px;
   border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  background: var(--bg-deep);
+  border-radius: 0;
+  background-color: #0c081a;
+  background-image:
+    var(--lum-grid),
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(124, 58, 237, 0.28),
+      rgba(9, 7, 18, 0.96) 74%
+    );
+  background-size: 50px 50px, 100% 100%;
   overflow: hidden;
 }
 
@@ -560,9 +701,9 @@ dialog::backdrop {
   left: 50%;
   transform: translateX(-50%);
   padding: 4px 10px;
-  background: rgba(4, 12, 26, 0.86);
+  background: rgba(12, 8, 26, 0.88);
   border: 1px solid var(--line);
-  border-radius: var(--r-sm);
+  border-radius: 0;
   font: 600 12px/1.2 var(--font-mono);
   color: var(--txt-sub);
   white-space: nowrap;
@@ -648,9 +789,9 @@ dialog::backdrop {
 #top .tag {
   padding: 5px 10px;
   border: 1px solid var(--line-strong);
-  border-radius: var(--r-sm);
-  background: var(--cyan-dim);
-  color: var(--cyan-bright);
+  border-radius: 0;
+  background: var(--monarch-dim);
+  color: var(--monarch-bright);
   font: 700 12px/1.2 var(--font-mono);
   text-transform: uppercase;
   letter-spacing: 0.08em;

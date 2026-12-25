@@ -495,12 +495,12 @@ function constellation5() {
       '" transform="rotate(' +
       i * 5.625 +
       ' 150 150)" stroke="' +
-      (i % 4 ? "#3d7eb0" : "#83dbff") +
+      (i % 4 ? "#6e4fb8" : "#c4a7ff") +
       '"/>',
   ).join("");
   return (
-    '<svg class="orb5" viewBox="0 0 300 300" aria-hidden="true"><defs><radialGradient id="glow5"><stop stop-color="#81fcff" stop-opacity=".77"/><stop offset=".4" stop-color="#00a0ef" stop-opacity=".35"/><stop offset="1" stop-color="#0965bd" stop-opacity="0"/></radialGradient><linearGradient id="ice5" x1="0" y1="0" x2=".86" y2="1"><stop stop-color="#e2ffff"/><stop offset=".45" stop-color="#61eaff"/><stop offset="1" stop-color="#4163ec"/></linearGradient></defs><circle cx="150" cy="150" r="149" fill="url(#glow5)"/><g stroke="#3678ab" stroke-width=".85" fill="none"><circle cx="150" cy="150" r="138"/><circle cx="150" cy="150" r="115"/><circle cx="150" cy="150" r="88" stroke-dasharray="3 4"/><path d="M150 1v298M1 150h298M43 43l214 214M43 257L257 43"/><path d="M150 27 273 150 150 273 27 150Z"/><path d="M67 67h166v166H67z"/>' +
+    '<svg class="orb5" viewBox="0 0 300 300" aria-hidden="true"><defs><radialGradient id="glow5"><stop stop-color="#c4a7ff" stop-opacity=".82"/><stop offset=".4" stop-color="#7c3aed" stop-opacity=".38"/><stop offset="1" stop-color="#5e1fc8" stop-opacity="0"/></radialGradient><linearGradient id="ice5" x1="0" y1="0" x2=".86" y2="1"><stop stop-color="#f2ecff"/><stop offset=".45" stop-color="#a283fb"/><stop offset="1" stop-color="#72c8ff"/></linearGradient></defs><circle cx="150" cy="150" r="149" fill="url(#glow5)"/><g stroke="#6e4fb8" stroke-width=".85" fill="none"><circle cx="150" cy="150" r="138"/><circle cx="150" cy="150" r="115"/><circle cx="150" cy="150" r="88" stroke-dasharray="3 4"/><path d="M150 1v298M1 150h298M43 43l214 214M43 257L257 43"/><path d="M150 27 273 150 150 273 27 150Z"/><path d="M67 67h166v166H67z"/>' +
     ticks +
-    '</g><g fill="url(#ice5)"><path d="M150 4l5 27-5 11-5-11zM150 296l-5-27 5-11 5 11zM5 150l26-5 12 5-12 5zM295 150l-26 5-12-5 12-5z"/><path d="M150 44 216 150 150 256 84 150Z" fill="#112c60" stroke="#5cf2ff" stroke-width="1.8"/><path d="M150 60 201 150 150 241 99 150Z"/><path d="M150 60V150L99 150Z" fill="#adffff"/><path d="M150 150H201L150 241Z" fill="#235fd4"/><path d="M150 87L179 150 150 214 121 150Z" fill="#063675"/><path d="M150 100 159 141 190 150 159 159 150 200 141 159 110 150 141 141Z" fill="#d8ffff"/></g></svg>'
+    '</g><g fill="url(#ice5)"><path d="M150 4l5 27-5 11-5-11zM150 296l-5-27 5-11 5 11zM5 150l26-5 12 5-12 5zM295 150l-26 5-12-5 12-5z"/><path d="M150 44 216 150 150 256 84 150Z" fill="#1b0f38" stroke="#c4a7ff" stroke-width="1.8"/><path d="M150 60 201 150 150 241 99 150Z"/><path d="M150 60V150L99 150Z" fill="#e6dcff"/><path d="M150 150H201L150 241Z" fill="#5e1fc8"/><path d="M150 87L179 150 150 214 121 150Z" fill="#22114a"/><path d="M150 100 159 141 190 150 159 159 150 200 141 159 110 150 141 141Z" fill="#b8e6ff"/></g></svg>'
   );
 }

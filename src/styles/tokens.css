@@ -1,37 +1,46 @@
 :root {
   color-scheme: dark;
-  --bg-void: #030813;
-  --bg-deep: #061022;
-  --bg-win: rgba(6, 15, 31, 0.88);
-  --bg-win-alt: rgba(10, 24, 48, 0.84);
-  --bg-input: #050d1d;
-  --bg-elev: #0c1f3d;
+  --bg-void: #090712;
+  --bg-deep: #110d20;
+  --bg-win: rgba(16, 12, 30, 0.88);
+  --bg-win-alt: rgba(25, 19, 46, 0.84);
+  --bg-input: #0e0a1b;
+  --bg-elev: #1e1639;
 
-  --cyan: #5ce1ff;
-  --cyan-bright: #9beeff;
-  --cyan-dim: rgba(92, 225, 255, 0.15);
-  --royal: #174488;
-  --royal-bright: #2460b8;
-  --line: rgba(112, 206, 255, 0.32);
-  --line-soft: rgba(112, 206, 255, 0.16);
-  --line-strong: rgba(155, 238, 255, 0.72);
+  --monarch: #8b5cf6;
+  --monarch-deep: #5e1fc8;
+  --monarch-bright: #c4a7ff;
+  --monarch-dim: rgba(154, 107, 255, 0.17);
+  --royal: #3d1d86;
+  --royal-bright: #5e29c7;
 
-  --urgent: #ff647c;
-  --urgent-amber: #ffb454;
-  --urgent-bg: rgba(58, 18, 32, 0.82);
-  --urgent-line: rgba(255, 100, 124, 0.56);
+  --cyan: #72c8ff;
+  --cyan-bright: #b8e6ff;
+  --cyan-dim: rgba(114, 200, 255, 0.15);
 
-  --amber-bg: rgba(52, 34, 14, 0.76);
-  --amber-line: rgba(255, 180, 84, 0.55);
+  --line: rgba(166, 134, 255, 0.34);
+  --line-soft: rgba(154, 118, 255, 0.18);
+  --line-strong: rgba(206, 184, 255, 0.78);
+
+  --crimson: #e15570;
+  --ember: #ff7e47;
+  --gold: #ecc47c;
+
+  --urgent: #ff6b86;
+  --urgent-bg: rgba(68, 18, 38, 0.86);
+  --urgent-line: rgba(242, 85, 118, 0.62);
+
+  --urgent-amber: #f4b266;
+  --amber-bg: rgba(54, 30, 16, 0.82);
+  --amber-line: rgba(244, 178, 102, 0.58);
 
   --clear: #5ef2c6;
-  --clear-bg: rgba(11, 48, 52, 0.76);
-  --clear-line: rgba(94, 242, 198, 0.5);
-  --gold: #ffd479;
+  --clear-bg: rgba(12, 46, 52, 0.8);
+  --clear-line: rgba(94, 242, 198, 0.52);
 
-  --txt: #eef7ff;
-  --txt-sub: #bed2ea;
-  --txt-mut: #93aed0;
+  --txt: #f2f0ff;
+  --txt-sub: #cbc3e6;
+  --txt-mut: #a399c8;
 
   --font-display: "Bahnschrift", "DIN Alternate", "Franklin Gothic Medium",
     "Arial Narrow", "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
@@ -43,8 +52,8 @@
   --r-sm: 0px;
   --r-md: 0px;
   --r-lg: 0px;
-  --lum-grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50' viewBox='0 0 50 50'%3E%3Cpath d='M50 0H0v50' fill='none' stroke='%235ce1ff' stroke-opacity='0.075' stroke-width='1'/%3E%3Cpath d='M0 0h4M0 0v4M50 0h-4M0 50v-4' fill='none' stroke='%239beeff' stroke-opacity='0.28' stroke-width='1.15'/%3E%3C/svg%3E");
-  --lum-grid-overlay: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50' viewBox='0 0 50 50'%3E%3Cpath d='M50 0H0v50' fill='none' stroke='%23eef7ff' stroke-opacity='0.09' stroke-width='1'/%3E%3Cpath d='M0 0h4M0 0v4M50 0h-4M0 50v-4' fill='none' stroke='%23ffffff' stroke-opacity='0.28' stroke-width='1.15'/%3E%3C/svg%3E");
+  --lum-grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50' viewBox='0 0 50 50'%3E%3Cpath d='M50 0H0v50' fill='none' stroke='%238b5cf6' stroke-opacity='0.095' stroke-width='1'/%3E%3Cpath d='M0 0h4M0 0v4M50 0h-4M0 50v-4' fill='none' stroke='%23c4a7ff' stroke-opacity='0.32' stroke-width='1.15'/%3E%3C/svg%3E");
+  --lum-grid-overlay: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50' viewBox='0 0 50 50'%3E%3Cpath d='M50 0H0v50' fill='none' stroke='%23f2f0ff' stroke-opacity='0.09' stroke-width='1'/%3E%3Cpath d='M0 0h4M0 0v4M50 0h-4M0 50v-4' fill='none' stroke='%23eef7ff' stroke-opacity='0.3' stroke-width='1.15'/%3E%3C/svg%3E");
   --chamfer: polygon(
     0 0,
     calc(100% - 10px) 0,
@@ -61,27 +70,30 @@
     8px 100%,
     0 calc(100% - 8px)
   );
-  --shadow-win: 0 22px 56px rgba(1, 5, 15, 0.62);
+  --shadow-win: 0 22px 58px rgba(4, 1, 14, 0.68);
 }
 
 @keyframes lumPanelIn {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(14px) scale(0.988);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 }
 
 @keyframes lumFloat {
   0%,
   100% {
-    transform: translateY(0);
+    transform: translate(0, 0);
   }
-  50% {
-    transform: translateY(-5px);
+  33% {
+    transform: translate(-2px, -5px);
+  }
+  66% {
+    transform: translate(2px, -2px);
   }
 }
 
@@ -103,13 +115,82 @@
   }
 }
 
-@keyframes lumEdgeGlow {
+@keyframes lumEdgeSweep {
+  0% {
+    background-position: -120% 0;
+  }
+  100% {
+    background-position: 220% 0;
+  }
+}
+
+@keyframes lumAuraDrift {
+  0% {
+    opacity: 0.72;
+    transform: translate3d(-1.5%, -1%, 0) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(1.5%, 1.2%, 0) scale(1.035);
+  }
+}
+
+@keyframes lumBarFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes lumPulseDot {
   0%,
   100% {
-    opacity: 0.48;
+    box-shadow: 0 0 0 rgba(196, 167, 255, 0);
+    opacity: 0.85;
   }
   50% {
-    opacity: 0.92;
+    box-shadow: 0 0 10px currentColor;
+    opacity: 1;
+  }
+}
+
+@keyframes lumAuraPulse {
+  0%,
+  100% {
+    box-shadow:
+      0 22px 58px rgba(4, 1, 14, 0.7),
+      0 0 22px rgba(139, 92, 246, 0.14);
+  }
+  50% {
+    box-shadow:
+      0 24px 62px rgba(4, 1, 14, 0.74),
+      0 0 38px rgba(162, 131, 251, 0.28);
+  }
+}
+
+@keyframes lumOrbBurst {
+  0% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 14px rgba(162, 131, 251, 0.62));
+  }
+  45% {
+    transform: scale(1.28);
+    filter: drop-shadow(0 0 28px rgba(196, 167, 255, 0.95));
+  }
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 14px rgba(162, 131, 251, 0.62));
+  }
+}
+
+@keyframes lumBtnSheen {
+  0% {
+    transform: translateX(-140%) skewX(-24deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-24deg);
   }
 }
 
@@ -130,21 +211,31 @@ body {
   background-image:
     var(--lum-grid),
     radial-gradient(
-      980px 540px at 78% -6%,
-      rgba(22, 84, 168, 0.28),
-      transparent 62%
+      980px 480px at 52% -8%,
+      rgba(196, 44, 92, 0.22),
+      transparent 60%
     ),
     radial-gradient(
-      780px 460px at 14% 24%,
-      rgba(14, 52, 118, 0.24),
+      920px 580px at 12% 88%,
+      rgba(110, 42, 228, 0.28),
       transparent 64%
     ),
     radial-gradient(
-      ellipse at 50% 100%,
-      rgba(4, 16, 36, 0.9),
-      transparent 60%
+      880px 560px at 88% 72%,
+      rgba(74, 34, 178, 0.24),
+      transparent 64%
+    ),
+    radial-gradient(
+      680px 440px at 50% 42%,
+      rgba(72, 168, 240, 0.12),
+      transparent 68%
     );
-  background-size: 50px 50px, 100% 100%, 100% 100%, 100% 100%;
+  background-size:
+    50px 50px,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%;
   color: var(--txt);
   font: 15px/1.55 var(--font-sans);
   -webkit-font-smoothing: antialiased;
